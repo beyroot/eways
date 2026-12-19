@@ -22,5 +22,18 @@ class PublicSiteTest(unittest.TestCase):
             self.skipTest("Network feature not part of this release")
         self.assertIn("/network/",(SITE/"index.html").read_text())
         self.assertIn("/network/",(SITE/"studio/index.html").read_text())
+    def test_catalog_public_links(self):
+        catalog = json.loads((SITE/"eways/catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog["source"], "https://panel.eways.co/")
+        self.assertTrue(catalog["products"])
+        for product in catalog["products"]:
+            self.assertEqual(product["path"], f"/Store/Detail/0/{product['id']}")
+    def test_studio_catalog_public_links(self):
+        catalog = json.loads((SITE/"studio/catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog["source"], "https://panel.eways.co/")
+        self.assertTrue(catalog["products"])
+        for product in catalog["products"]:
+            self.assertEqual(product["path"], f"/Store/Detail/0/{product['id']}")
+
 if __name__=="__main__":
     unittest.main()
