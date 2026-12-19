@@ -1,5 +1,26 @@
-# Eways | ایویز
+# ایویز | Eways
 
-Source repository for the public [Eways process and warehouse visualization](https://eways3d.cv/).
+سورس و دارایی‌های [سایت نقشهٔ انبار و فرایندهای ایویز](https://eways3d.cv/).
 
-The site presents schematic layouts and process simulations, not live order, customer, or inventory data.
+- `site/`: نسخهٔ اجرایی سایت، شامل پلان، بازپخش و نمودارهای عمومی BPMN.
+- `source/`: ماژول‌های قابل‌ویرایش فرایند فروش، مدل طبقهٔ اول ساختمان ۵۱۰ و ادغام نمودارها.
+- مدل‌ها شماتیک‌اند. این ریپو به سامانهٔ سفارش یا موجودی واقعی متصل نیست.
+
+## اجرای محلی
+
+```sh
+python -m http.server 8080 --directory site
+```
+
+سپس [localhost:8080](http://localhost:8080/) را باز کنید.
+سایت به سرور برنامه، کلید API یا نصب پکیج برای پیش‌نمایش محلی نیاز ندارد.
+
+## آماده‌سازی بستهٔ انتشار
+
+```sh
+python build.py
+python -m unittest discover -s tests
+```
+
+این فرمان `dist/eways-site.zip` را با فایل‌های ریشهٔ مناسب برای Cloudflare Pages می‌سازد.
+برای انتشار از پوشهٔ `site` استفاده کنید. هیچ PDF خصوصی، دادهٔ واقعی یا فایل اعتبارنامه‌ای در ریپو نگه ندارید.

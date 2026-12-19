@@ -1,0 +1,10 @@
+@media (min-width: 601px) {
+  #destinations { width:min(790px, 100% - 32px); grid-template-columns:1.24fr 1fr .8fr 1fr; }
+}
+.floor-sales{display:none}
+[data-warehouse="510"] .floor-sales{display:flex;align-items:center;gap:12px;padding:10px 12px;font-weight:650;min-height:46px}
+.floor-sales::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.floor-sales::after{content:"‹";margin-inline-start:auto;font-size:22px;line-height:1}
+#destinations [data-page=sales]{min-height:44px}
+@media(max-width:600px){#destinations b{padding-block:3px}#destinations a{min-height:44px}}
+

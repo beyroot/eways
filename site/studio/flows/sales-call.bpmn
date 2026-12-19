@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_call" targetNamespace="urn:eways:sales:call">
+  <bpmn:process id="Process_call" name="پیشنهاد و پیگیری تلفنی" isExecutable="false">
+    <bpmn:documentation>کارشناسان دو ردیف کناری مرکز تماس برای گروهی از مغازه‌داران پیشنهاد تهیه می‌کنند یا سفارش قبلی را پی می‌گیرند. مدل توصیفی بر پایهٔ شرح واحد فروش. کدام گزینه‌ها به تأیید نیاز دارند؟ نتیجهٔ تماس و تصمیم بعدی کجا در سامانهٔ ارتباط با مشتری ثبت می‌شود؟</bpmn:documentation>
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane_0" name="کارشناس فروش">
+        <bpmn:flowNodeRef>N0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>N6</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="N0">
+      <bpmn:outgoing>F0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="N1" name="انتخاب مخاطبان">
+      <bpmn:documentation>کارشناس از دسته‌بندی و فیلترهای داشبورد برای انتخاب گروه محدودی از مغازه‌داران استفاده می‌کند.</bpmn:documentation>
+      <bpmn:incoming>F0</bpmn:incoming>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N2" name="تماس با مغازه‌دار">
+      <bpmn:documentation>موضوع تماس می‌تواند پیشنهاد خرید یا پیگیری سفارش در جریان باشد.</bpmn:documentation>
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N3" name="پیشنهاد سبد یا کالای جایگزین">
+      <bpmn:documentation>با توجه به نیاز مشتری، سبدی پیشنهاد می‌شود. برای قلم ناموجود می‌توان گزینهٔ جایگزین مطرح کرد.</bpmn:documentation>
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N4" name="بررسی گزینه‌های تخفیف یا ارسال">
+      <bpmn:documentation>این گزینه‌ها احتمالی‌اند. سطح اختیار، میزان تخفیف و تعهد ارسال مشخص نشده است.</bpmn:documentation>
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="N5" name="پیگیری سفارش در CRM">
+      <bpmn:documentation>ادامهٔ پیگیری در حوزهٔ ارتباط با مشتری است. وضعیت‌ها و قواعد ثبت نتیجه هنوز روشن نیست.</bpmn:documentation>
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="N6">
+      <bpmn:documentation>پایان بخش گزارش‌شده</bpmn:documentation>
+      <bpmn:incoming>F5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F0" sourceRef="N0" targetRef="N1" />
+    <bpmn:sequenceFlow id="F1" sourceRef="N1" targetRef="N2" />
+    <bpmn:sequenceFlow id="F2" sourceRef="N2" targetRef="N3" />
+    <bpmn:sequenceFlow id="F3" sourceRef="N3" targetRef="N4" />
+    <bpmn:sequenceFlow id="F4" sourceRef="N4" targetRef="N5" />
+    <bpmn:sequenceFlow id="F5" sourceRef="N5" targetRef="N6" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Process_call">
+      <bpmndi:BPMNShape id="DI_Lane_0" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="30" y="30" width="1550" height="184" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N0" bpmnElement="N0">
+        <dc:Bounds x="88" y="100" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N1" bpmnElement="N1">
+        <dc:Bounds x="145" y="78" width="170" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N2" bpmnElement="N2">
+        <dc:Bounds x="395" y="78" width="170" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N3" bpmnElement="N3">
+        <dc:Bounds x="645" y="78" width="170" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N4" bpmnElement="N4">
+        <dc:Bounds x="895" y="78" width="170" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N5" bpmnElement="N5">
+        <dc:Bounds x="1145" y="78" width="170" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_N6" bpmnElement="N6">
+        <dc:Bounds x="1362" y="100" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_F0" bpmnElement="F0">
+        <di:waypoint x="124" y="118" />
+        <di:waypoint x="145" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F1" bpmnElement="F1">
+        <di:waypoint x="315" y="118" />
+        <di:waypoint x="395" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F2" bpmnElement="F2">
+        <di:waypoint x="565" y="118" />
+        <di:waypoint x="645" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F3" bpmnElement="F3">
+        <di:waypoint x="815" y="118" />
+        <di:waypoint x="895" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F4" bpmnElement="F4">
+        <di:waypoint x="1065" y="118" />
+        <di:waypoint x="1145" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F5" bpmnElement="F5">
+        <di:waypoint x="1315" y="118" />
+        <di:waypoint x="1362" y="118" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

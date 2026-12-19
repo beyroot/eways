@@ -1,0 +1,632 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="intake_definitions" targetNamespace="urn:eways:warehouse:bpmn:2026-12" exporter="Eways 3D">
+  <bpmn:process id="intake_process" name="از خرید تا شارژ موجودی" isExecutable="false">
+    <bpmn:documentation>روایت میدانی ۱۷ دسامبر ۲۰۲۶. این نمودار مستند فرایند است و برای اجرای خودکار تنظیم نشده است.</bpmn:documentation>
+    <bpmn:documentation>بدون فاکتور تحویل نمی‌گیریم. پذیرشِ بخشی از یک ردیف و تعیین تکلیف بخش مغایر می‌توانند هم‌زمان انجام شوند.</bpmn:documentation>
+    <bpmn:documentation>روش اتصال سایت به سیستم انبار (دستی یا خودکار) و زمان‌بندی آن هنوز تأیید نشده است.</bpmn:documentation>
+    <bpmn:laneSet id="intake_lanes">
+      <bpmn:lane id="intake_lane_supply" name="خرید و تأمین / کارگروه">
+        <bpmn:flowNodeRef>I_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Committee</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="intake_lane_log" name="لجستیک">
+        <bpmn:flowNodeRef>I_Transport</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="intake_lane_receipt" name="دریافت و مسئول انبار">
+        <bpmn:flowNodeRef>I_Invoice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_InvoiceGate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_NoInvoice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Count</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Split</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Exception</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Escalate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_WarehouseLead</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_DecisionJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_ApprovalGate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_AdjustReturn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_ExceptionEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_AcceptPart</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="intake_lane_identify" name="تشخیص">
+        <bpmn:flowNodeRef>I_Sample</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Identify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_NewGate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_ExistingCode</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Print</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_NewCodes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_NewLocation</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="intake_lane_photo" name="عکاسی و ادیت">
+        <bpmn:flowNodeRef>I_Photograph</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_LinkPhoto</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="intake_lane_ops" name="عملیات انبار">
+        <bpmn:flowNodeRef>I_LabelJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Label</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Final</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Putaway</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_VerifyQty</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="intake_lane_systems" name="موجودی و سایت">
+        <bpmn:flowNodeRef>I_Stock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_Web</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="I_Start" name="خرید انجام شد">
+      <bpmn:outgoing>intake_flow_01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="I_Transport" name="رساندن بار به انبار">
+      <bpmn:incoming>intake_flow_01</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="I_Invoice" name="بررسی فاکتور بار">
+      <bpmn:incoming>intake_flow_02</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="I_InvoiceGate" name="فاکتور دارد؟" gatewayDirection="Diverging" default="intake_flow_04">
+      <bpmn:incoming>intake_flow_03</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_04</bpmn:outgoing>
+      <bpmn:outgoing>intake_flow_05</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="I_NoInvoice" name="بدون تحویل">
+      <bpmn:documentation>بدون فاکتور کالا تحویل گرفته نمی‌شود.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="I_Count" name="تطبیق تعداد و کنترل سلامتِ اقلام مشمول">
+      <bpmn:documentation>مثال اقلام مشمول: گلس یا کالاهای گران‌قیمت.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_05</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_06</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:inclusiveGateway id="I_Split" name="نتیجهٔ کنترل" gatewayDirection="Diverging">
+      <bpmn:incoming>intake_flow_06</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_07</bpmn:outgoing>
+      <bpmn:outgoing>intake_flow_08</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:task id="I_Exception" name="تفکیک بخش مغایر از بخش قابل پذیرش">
+      <bpmn:documentation>مغایرت تعداد یا کالای معیوب؛ مثال: ۹۹ سالم جلو می‌روند و یک معیوب جدا پیگیری می‌شود.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_07</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_09</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="I_Escalate" name="نیاز به ارجاع؟" gatewayDirection="Diverging" default="intake_flow_11">
+      <bpmn:incoming>intake_flow_09</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_10</bpmn:outgoing>
+      <bpmn:outgoing>intake_flow_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="I_Committee" name="تأیید یا رد توسط کارگروه خرید و تأمین">
+      <bpmn:documentation>برای مورد جدی، معیوبی مهم یا پذیرش تعهدآور.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_10</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="I_WarehouseLead" name="تعیین تکلیف موردی توسط مسئول انبار">
+      <bpmn:documentation>مغایرت‌های معمولی را مسئول انبار موردی تعیین تکلیف می‌کند.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_11</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="I_DecisionJoin" name="ادغام تصمیم" gatewayDirection="Converging">
+      <bpmn:incoming>intake_flow_12</bpmn:incoming>
+      <bpmn:incoming>intake_flow_13</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="I_ApprovalGate" name="پذیرش تأیید شد؟" gatewayDirection="Diverging" default="intake_flow_15">
+      <bpmn:incoming>intake_flow_14</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_15</bpmn:outgoing>
+      <bpmn:outgoing>intake_flow_17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="I_AdjustReturn" name="اصلاح تعداد یا برگشت به تأمین‌کننده">
+      <bpmn:documentation>بسته به مورد؛ فقط برای بخش تأییدنشده.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_15</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="I_ExceptionEnd" name="بخش مغایر تعیین تکلیف شد">
+      <bpmn:incoming>intake_flow_16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="I_AcceptPart" name="اعمال تأییدیهٔ پذیرش بخش مجاز">
+      <bpmn:documentation>تأییدیه مجوز ادامهٔ بخش مغایرِ پذیرفته‌شده است.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_17</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_36</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:manualTask id="I_Sample" name="نمونه‌برداری و ثبت دستی تعداد هر دسته">
+      <bpmn:documentation>یک نمونه برای هر مدل؛ تفکیک رنگ برای چاپ لیبل. در این گام برچسب چاپی هنوز چسبانده نمی‌شود.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_08</bpmn:incoming>
+      <bpmn:incoming>intake_flow_36</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_19</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:task id="I_Identify" name="تشخیص نمونه و بررسی سابقه در سیستم">
+      <bpmn:incoming>intake_flow_19</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_20</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="I_NewGate" name="کالا از قبل کد دارد؟" gatewayDirection="Diverging" default="intake_flow_23">
+      <bpmn:incoming>intake_flow_20</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_21</bpmn:outgoing>
+      <bpmn:outgoing>intake_flow_23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="I_ExistingCode" name="یافتن کد قبلی و نوشتن روی نمونه">
+      <bpmn:documentation>کد قبلی زیر تعداد با خودکار نوشته می‌شود؛ نمونه مرجع بارکد هر دسته است.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_21</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_22</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:task id="I_Print" name="چاپ بارکد به تعداد هر رنگ">
+      <bpmn:documentation>چاپ بارکد و چسباندن لیبل دو مرحله جدا هستند.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_22</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_28</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="I_NewCodes" name="اختصاص بارکد بسته و کد نمونه">
+      <bpmn:documentation>بارکد توضیح‌دار برای بسته؛ کد عددی بی‌توضیح برای نمونهٔ عکاسی.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_23</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_24</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="I_Photograph" name="عکاسی و ادیت نمونه">
+      <bpmn:documentation>نمونه با لیبل عددی به تیم عکاسی می‌رود.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_24</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_25</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="I_LinkPhoto" name="اتصال عکس‌ها به بارکد اصلی محصول">
+      <bpmn:documentation>کد نمونه عکس‌ها را به محصول درست وصل می‌کند. انتشار در سایت و جزئیاتش در این گام فرض نشده.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_25</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_26</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="I_NewLocation" name="تعیین جای خالی برای کالای جدید">
+      <bpmn:documentation>انتخاب جای خالی با تیم تشخیص است.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_26</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_27</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="I_LabelJoin" name="بازگشت به مسیر مشترک" gatewayDirection="Converging">
+      <bpmn:incoming>intake_flow_27</bpmn:incoming>
+      <bpmn:incoming>intake_flow_28</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_29</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="I_Label" name="تطبیق با نمونه و لیبل‌زنی بسته‌ها">
+      <bpmn:documentation>هر رنگ یا دسته برچسب متناسب خودش را می‌گیرد؛ سرتیفیکیت معمولاً در سیستم است.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_29</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_30</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:task id="I_Final" name="چک نهایی عملیات و اصلاح درجا">
+      <bpmn:documentation>لیبل کم یا اشتباه توسط همان نفر اصلاح می‌شود؛ برگشت فرایندی یا شاخهٔ رد ندارد.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_30</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_31</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:manualTask id="I_Putaway" name="جانمایی در قفسه">
+      <bpmn:documentation>کالای موجود در جای قبلی؛ کالای جدید در جای خالی تعیین‌شده.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_31</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_32</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:task id="I_VerifyQty" name="چک تعداد جانمایی‌شده">
+      <bpmn:incoming>intake_flow_32</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_33</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="I_Stock" name="شارژ موجودی انبار برای همان بارکد">
+      <bpmn:incoming>intake_flow_33</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_34</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="I_Web" name="افزایش موجودی سایت برای همان بارکد">
+      <bpmn:documentation>همان تعداد به موجودی سایت افزوده می‌شود؛ روش همگام‌سازی تأیید نشده است.</bpmn:documentation>
+      <bpmn:incoming>intake_flow_34</bpmn:incoming>
+      <bpmn:outgoing>intake_flow_35</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="I_End" name="ورود و شارژ کامل شد">
+      <bpmn:incoming>intake_flow_35</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="intake_flow_01" sourceRef="I_Start" targetRef="I_Transport"/>
+    <bpmn:sequenceFlow id="intake_flow_02" sourceRef="I_Transport" targetRef="I_Invoice"/>
+    <bpmn:sequenceFlow id="intake_flow_03" sourceRef="I_Invoice" targetRef="I_InvoiceGate"/>
+    <bpmn:sequenceFlow id="intake_flow_04" sourceRef="I_InvoiceGate" targetRef="I_NoInvoice" name="ندارد"/>
+    <bpmn:sequenceFlow id="intake_flow_05" sourceRef="I_InvoiceGate" targetRef="I_Count" name="دارد">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">invoicePresent</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="intake_flow_06" sourceRef="I_Count" targetRef="I_Split"/>
+    <bpmn:sequenceFlow id="intake_flow_07" sourceRef="I_Split" targetRef="I_Exception" name="بخش معیوب یا مغایر">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">hasDisputedUnits</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="intake_flow_08" sourceRef="I_Split" targetRef="I_Sample" name="بخش مجاز">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">eligibleQty &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="intake_flow_09" sourceRef="I_Exception" targetRef="I_Escalate"/>
+    <bpmn:sequenceFlow id="intake_flow_10" sourceRef="I_Escalate" targetRef="I_Committee" name="جدی / تعهدآور">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">requiresProcurementReview</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="intake_flow_11" sourceRef="I_Escalate" targetRef="I_WarehouseLead" name="مورد عادی"/>
+    <bpmn:sequenceFlow id="intake_flow_12" sourceRef="I_Committee" targetRef="I_DecisionJoin"/>
+    <bpmn:sequenceFlow id="intake_flow_13" sourceRef="I_WarehouseLead" targetRef="I_DecisionJoin"/>
+    <bpmn:sequenceFlow id="intake_flow_14" sourceRef="I_DecisionJoin" targetRef="I_ApprovalGate"/>
+    <bpmn:sequenceFlow id="intake_flow_15" sourceRef="I_ApprovalGate" targetRef="I_AdjustReturn" name="تأیید نشد"/>
+    <bpmn:sequenceFlow id="intake_flow_16" sourceRef="I_AdjustReturn" targetRef="I_ExceptionEnd"/>
+    <bpmn:sequenceFlow id="intake_flow_17" sourceRef="I_ApprovalGate" targetRef="I_AcceptPart" name="تأیید شد">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">acceptanceApproved</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="intake_flow_19" sourceRef="I_Sample" targetRef="I_Identify"/>
+    <bpmn:sequenceFlow id="intake_flow_20" sourceRef="I_Identify" targetRef="I_NewGate"/>
+    <bpmn:sequenceFlow id="intake_flow_21" sourceRef="I_NewGate" targetRef="I_ExistingCode" name="موجود">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">existingSku</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="intake_flow_22" sourceRef="I_ExistingCode" targetRef="I_Print"/>
+    <bpmn:sequenceFlow id="intake_flow_23" sourceRef="I_NewGate" targetRef="I_NewCodes" name="جدید"/>
+    <bpmn:sequenceFlow id="intake_flow_24" sourceRef="I_NewCodes" targetRef="I_Photograph"/>
+    <bpmn:sequenceFlow id="intake_flow_25" sourceRef="I_Photograph" targetRef="I_LinkPhoto"/>
+    <bpmn:sequenceFlow id="intake_flow_26" sourceRef="I_LinkPhoto" targetRef="I_NewLocation"/>
+    <bpmn:sequenceFlow id="intake_flow_27" sourceRef="I_NewLocation" targetRef="I_LabelJoin"/>
+    <bpmn:sequenceFlow id="intake_flow_28" sourceRef="I_Print" targetRef="I_LabelJoin"/>
+    <bpmn:sequenceFlow id="intake_flow_29" sourceRef="I_LabelJoin" targetRef="I_Label"/>
+    <bpmn:sequenceFlow id="intake_flow_30" sourceRef="I_Label" targetRef="I_Final"/>
+    <bpmn:sequenceFlow id="intake_flow_31" sourceRef="I_Final" targetRef="I_Putaway"/>
+    <bpmn:sequenceFlow id="intake_flow_32" sourceRef="I_Putaway" targetRef="I_VerifyQty"/>
+    <bpmn:sequenceFlow id="intake_flow_33" sourceRef="I_VerifyQty" targetRef="I_Stock"/>
+    <bpmn:sequenceFlow id="intake_flow_34" sourceRef="I_Stock" targetRef="I_Web"/>
+    <bpmn:sequenceFlow id="intake_flow_35" sourceRef="I_Web" targetRef="I_End"/>
+    <bpmn:sequenceFlow id="intake_flow_36" sourceRef="I_AcceptPart" targetRef="I_Sample" name="بخش تأییدشده"/>
+  </bpmn:process>
+  <bpmn:collaboration id="intake_collaboration">
+    <bpmn:participant id="intake_participant" name="ایویز | از خرید تا شارژ موجودی" processRef="intake_process"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="intake_diagram" name="از خرید تا شارژ موجودی">
+    <bpmndi:BPMNPlane id="intake_plane" bpmnElement="intake_collaboration">
+      <bpmndi:BPMNShape id="intake_participant_di" bpmnElement="intake_participant" isHorizontal="true">
+        <dc:Bounds x="3" y="40" width="4241" height="1008"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="intake_lane_supply_di" bpmnElement="intake_lane_supply" isHorizontal="true">
+        <dc:Bounds x="28" y="40" width="4216" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="intake_lane_log_di" bpmnElement="intake_lane_log" isHorizontal="true">
+        <dc:Bounds x="28" y="184" width="4216" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="intake_lane_receipt_di" bpmnElement="intake_lane_receipt" isHorizontal="true">
+        <dc:Bounds x="28" y="328" width="4216" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="intake_lane_identify_di" bpmnElement="intake_lane_identify" isHorizontal="true">
+        <dc:Bounds x="28" y="472" width="4216" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="intake_lane_photo_di" bpmnElement="intake_lane_photo" isHorizontal="true">
+        <dc:Bounds x="28" y="616" width="4216" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="intake_lane_ops_di" bpmnElement="intake_lane_ops" isHorizontal="true">
+        <dc:Bounds x="28" y="760" width="4216" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="intake_lane_systems_di" bpmnElement="intake_lane_systems" isHorizontal="true">
+        <dc:Bounds x="28" y="904" width="4216" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Start_di" bpmnElement="I_Start">
+        <dc:Bounds x="124.0" y="91.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="84" y="138" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Transport_di" bpmnElement="I_Transport">
+        <dc:Bounds x="269.5" y="223.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Invoice_di" bpmnElement="I_Invoice">
+        <dc:Bounds x="469.5" y="367.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_InvoiceGate_di" bpmnElement="I_InvoiceGate" isMarkerVisible="true">
+        <dc:Bounds x="718.0" y="373.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="684" y="432" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_NoInvoice_di" bpmnElement="I_NoInvoice">
+        <dc:Bounds x="924.0" y="331.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="884" y="378" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Count_di" bpmnElement="I_Count">
+        <dc:Bounds x="869.5" y="395.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Split_di" bpmnElement="I_Split">
+        <dc:Bounds x="1118.0" y="373.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1084" y="432" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Exception_di" bpmnElement="I_Exception">
+        <dc:Bounds x="1269.5" y="367.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Escalate_di" bpmnElement="I_Escalate" isMarkerVisible="true">
+        <dc:Bounds x="1518.0" y="373.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1484" y="432" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Committee_di" bpmnElement="I_Committee">
+        <dc:Bounds x="1669.5" y="79.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_WarehouseLead_di" bpmnElement="I_WarehouseLead">
+        <dc:Bounds x="1669.5" y="367.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_DecisionJoin_di" bpmnElement="I_DecisionJoin" isMarkerVisible="true">
+        <dc:Bounds x="1918.0" y="373.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1884" y="432" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_ApprovalGate_di" bpmnElement="I_ApprovalGate" isMarkerVisible="true">
+        <dc:Bounds x="2118.0" y="373.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2084" y="432" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_AdjustReturn_di" bpmnElement="I_AdjustReturn">
+        <dc:Bounds x="2269.5" y="323.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_ExceptionEnd_di" bpmnElement="I_ExceptionEnd">
+        <dc:Bounds x="2524.0" y="335.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2484" y="382" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_AcceptPart_di" bpmnElement="I_AcceptPart">
+        <dc:Bounds x="2269.5" y="398.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Sample_di" bpmnElement="I_Sample">
+        <dc:Bounds x="1269.5" y="511.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Identify_di" bpmnElement="I_Identify">
+        <dc:Bounds x="1469.5" y="511.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_NewGate_di" bpmnElement="I_NewGate" isMarkerVisible="true">
+        <dc:Bounds x="1718.0" y="517.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1684" y="576" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_ExistingCode_di" bpmnElement="I_ExistingCode">
+        <dc:Bounds x="1869.5" y="489.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Print_di" bpmnElement="I_Print">
+        <dc:Bounds x="2069.5" y="489.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_NewCodes_di" bpmnElement="I_NewCodes">
+        <dc:Bounds x="1869.5" y="557.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Photograph_di" bpmnElement="I_Photograph">
+        <dc:Bounds x="2069.5" y="655.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_LinkPhoto_di" bpmnElement="I_LinkPhoto">
+        <dc:Bounds x="2269.5" y="655.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_NewLocation_di" bpmnElement="I_NewLocation">
+        <dc:Bounds x="2469.5" y="511.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_LabelJoin_di" bpmnElement="I_LabelJoin" isMarkerVisible="true">
+        <dc:Bounds x="2718.0" y="805.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2684" y="864" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Label_di" bpmnElement="I_Label">
+        <dc:Bounds x="2869.5" y="799.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Final_di" bpmnElement="I_Final">
+        <dc:Bounds x="3069.5" y="799.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Putaway_di" bpmnElement="I_Putaway">
+        <dc:Bounds x="3269.5" y="799.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_VerifyQty_di" bpmnElement="I_VerifyQty">
+        <dc:Bounds x="3469.5" y="799.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Stock_di" bpmnElement="I_Stock">
+        <dc:Bounds x="3669.5" y="943.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_Web_di" bpmnElement="I_Web">
+        <dc:Bounds x="3869.5" y="943.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_End_di" bpmnElement="I_End">
+        <dc:Bounds x="4124.0" y="955.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4084" y="1002" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="intake_flow_01_di" bpmnElement="intake_flow_01">
+        <di:waypoint x="166" y="112"/>
+        <di:waypoint x="209" y="112"/>
+        <di:waypoint x="209" y="256"/>
+        <di:waypoint x="269" y="256"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_02_di" bpmnElement="intake_flow_02">
+        <di:waypoint x="420" y="256"/>
+        <di:waypoint x="440" y="256"/>
+        <di:waypoint x="440" y="400"/>
+        <di:waypoint x="469" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_03_di" bpmnElement="intake_flow_03">
+        <di:waypoint x="620" y="400"/>
+        <di:waypoint x="718" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_04_di" bpmnElement="intake_flow_04">
+        <di:waypoint x="772" y="400"/>
+        <di:waypoint x="835" y="400"/>
+        <di:waypoint x="835" y="352"/>
+        <di:waypoint x="924" y="352"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="824" y="330" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_05_di" bpmnElement="intake_flow_05">
+        <di:waypoint x="772" y="400"/>
+        <di:waypoint x="812" y="400"/>
+        <di:waypoint x="812" y="428"/>
+        <di:waypoint x="869" y="428"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="785" y="406" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_06_di" bpmnElement="intake_flow_06">
+        <di:waypoint x="1020" y="428"/>
+        <di:waypoint x="1061" y="428"/>
+        <di:waypoint x="1061" y="400"/>
+        <di:waypoint x="1118" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_07_di" bpmnElement="intake_flow_07">
+        <di:waypoint x="1172" y="400"/>
+        <di:waypoint x="1269" y="400"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1165" y="378" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_08_di" bpmnElement="intake_flow_08">
+        <di:waypoint x="1172" y="400"/>
+        <di:waypoint x="1212" y="400"/>
+        <di:waypoint x="1212" y="544"/>
+        <di:waypoint x="1269" y="544"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1169" y="450" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_09_di" bpmnElement="intake_flow_09">
+        <di:waypoint x="1420" y="400"/>
+        <di:waypoint x="1518" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_10_di" bpmnElement="intake_flow_10">
+        <di:waypoint x="1572" y="400"/>
+        <di:waypoint x="1612" y="400"/>
+        <di:waypoint x="1612" y="112"/>
+        <di:waypoint x="1669" y="112"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1569" y="234" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_11_di" bpmnElement="intake_flow_11">
+        <di:waypoint x="1572" y="400"/>
+        <di:waypoint x="1669" y="400"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1565" y="378" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_12_di" bpmnElement="intake_flow_12">
+        <di:waypoint x="1820" y="112"/>
+        <di:waypoint x="1861" y="112"/>
+        <di:waypoint x="1861" y="400"/>
+        <di:waypoint x="1918" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_13_di" bpmnElement="intake_flow_13">
+        <di:waypoint x="1820" y="400"/>
+        <di:waypoint x="1918" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_14_di" bpmnElement="intake_flow_14">
+        <di:waypoint x="1972" y="400"/>
+        <di:waypoint x="2118" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_15_di" bpmnElement="intake_flow_15">
+        <di:waypoint x="2172" y="400"/>
+        <di:waypoint x="2212" y="400"/>
+        <di:waypoint x="2212" y="356"/>
+        <di:waypoint x="2269" y="356"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2185" y="334" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_16_di" bpmnElement="intake_flow_16">
+        <di:waypoint x="2420" y="356"/>
+        <di:waypoint x="2524" y="356"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_17_di" bpmnElement="intake_flow_17">
+        <di:waypoint x="2172" y="400"/>
+        <di:waypoint x="2212" y="400"/>
+        <di:waypoint x="2212" y="431"/>
+        <di:waypoint x="2269" y="431"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2185" y="409" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_19_di" bpmnElement="intake_flow_19">
+        <di:waypoint x="1420" y="544"/>
+        <di:waypoint x="1469" y="544"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_20_di" bpmnElement="intake_flow_20">
+        <di:waypoint x="1620" y="544"/>
+        <di:waypoint x="1718" y="544"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_21_di" bpmnElement="intake_flow_21">
+        <di:waypoint x="1772" y="544"/>
+        <di:waypoint x="1812" y="544"/>
+        <di:waypoint x="1812" y="522"/>
+        <di:waypoint x="1869" y="522"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1785" y="500" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_22_di" bpmnElement="intake_flow_22">
+        <di:waypoint x="2020" y="522"/>
+        <di:waypoint x="2069" y="522"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_23_di" bpmnElement="intake_flow_23">
+        <di:waypoint x="1772" y="544"/>
+        <di:waypoint x="1812" y="544"/>
+        <di:waypoint x="1812" y="590"/>
+        <di:waypoint x="1869" y="590"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1785" y="568" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_24_di" bpmnElement="intake_flow_24">
+        <di:waypoint x="2020" y="590"/>
+        <di:waypoint x="2040" y="590"/>
+        <di:waypoint x="2040" y="688"/>
+        <di:waypoint x="2069" y="688"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_25_di" bpmnElement="intake_flow_25">
+        <di:waypoint x="2220" y="688"/>
+        <di:waypoint x="2269" y="688"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_26_di" bpmnElement="intake_flow_26">
+        <di:waypoint x="2420" y="688"/>
+        <di:waypoint x="2440" y="688"/>
+        <di:waypoint x="2440" y="544"/>
+        <di:waypoint x="2469" y="544"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_27_di" bpmnElement="intake_flow_27">
+        <di:waypoint x="2620" y="544"/>
+        <di:waypoint x="2661" y="544"/>
+        <di:waypoint x="2661" y="832"/>
+        <di:waypoint x="2718" y="832"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_28_di" bpmnElement="intake_flow_28">
+        <di:waypoint x="2220" y="522"/>
+        <di:waypoint x="2429" y="522"/>
+        <di:waypoint x="2429" y="832"/>
+        <di:waypoint x="2718" y="832"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_29_di" bpmnElement="intake_flow_29">
+        <di:waypoint x="2772" y="832"/>
+        <di:waypoint x="2869" y="832"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_30_di" bpmnElement="intake_flow_30">
+        <di:waypoint x="3020" y="832"/>
+        <di:waypoint x="3069" y="832"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_31_di" bpmnElement="intake_flow_31">
+        <di:waypoint x="3220" y="832"/>
+        <di:waypoint x="3269" y="832"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_32_di" bpmnElement="intake_flow_32">
+        <di:waypoint x="3420" y="832"/>
+        <di:waypoint x="3469" y="832"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_33_di" bpmnElement="intake_flow_33">
+        <di:waypoint x="3620" y="832"/>
+        <di:waypoint x="3640" y="832"/>
+        <di:waypoint x="3640" y="976"/>
+        <di:waypoint x="3669" y="976"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_34_di" bpmnElement="intake_flow_34">
+        <di:waypoint x="3820" y="976"/>
+        <di:waypoint x="3869" y="976"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_35_di" bpmnElement="intake_flow_35">
+        <di:waypoint x="4020" y="976"/>
+        <di:waypoint x="4124" y="976"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="intake_flow_36_di" bpmnElement="intake_flow_36">
+        <di:waypoint x="2420" y="431"/>
+        <di:waypoint x="2437" y="431"/>
+        <di:waypoint x="2437" y="632"/>
+        <di:waypoint x="1220" y="632"/>
+        <di:waypoint x="1220" y="544"/>
+        <di:waypoint x="1269" y="544"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1773" y="610" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbfaf7" />
+    <title>صحنهٔ عملیات | ایویز</title>
+    <link rel="icon" href="/studio/eways-logo.png" />
+  <link rel="modulepreload" href="/assets/shared-3FBIYFLQ.js"><link rel="modulepreload" href="/assets/shared-7HVHYHAE.js"><link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/workspace.css?v=9"><link rel="stylesheet" href="/studio/units.css?v=1"><style>.scope-selectors{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:6px}.scope-selectors label{display:flex;align-items:center;gap:6px;font-size:.86rem}.scope-selectors select{font:inherit;min-height:30px;padding:3px 6px;color:inherit;background:#fff;border:1px solid #9cb3c3;border-radius:4px}.scope-selectors [hidden],.scenarios [hidden],.legend[hidden]{display:none!important}#follow[hidden]{display:none!important}
+@media(max-width:860px){
+  .replay .viewbar #follow{position:static;inset:auto;z-index:auto;grid-column:1;grid-row:2;justify-self:start;}
+  .replay .viewport > :is(.viewbar,.trans,.legend){flex:none}
+}
+#labels .label.partner{color:#ffdeb0;border-style:dashed;border-color:#d6a36f;background:#282321}
+.partner-legend{color:#e9bf90;padding-inline-start:.55rem;border-inline-start:2px dashed #d6a36f}
+#motionFallback .partner-box{fill:#332c28;stroke:#ddb078;stroke-width:1.5;stroke-dasharray:4 3}
+#motionFallback .partner-icon{fill:none;stroke:#ffdfb1;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+</style><style>
+#scene .fail{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;place-items:stretch;padding:10px 14px;color:#d7e6ee;text-align:center;font-size:.82rem}
+#scene .fail[hidden]{display:none!important}
+#scene .fail p{margin:0}
+#motionFallback{min-height:0}
+#motionFallback svg{width:100%;height:100%;display:block}
+#motionFallback .trail{fill:none;stroke:#54cdff;stroke-width:3}
+#motionFallback .secondary{stroke:#9aafbf;stroke-dasharray:4 5}
+#motionFallback .station{fill:#a8bfc7}
+#motionFallback .motion-ring{fill:none;stroke:#ffc174;stroke-width:1.5}
+#motionFallback .motion-dot{fill:#fff8df;stroke:#54cdff;stroke-width:2}
+#motionFallback text{fill:#f4f6f6;font-size:13px;text-anchor:middle;paint-order:stroke;stroke:#142638;stroke-width:3px}
+#motionProgress{height:3px;background:rgba(111,156,186,.25);overflow:hidden}
+#motionProgress::after{content:"";display:block;width:100%;height:100%;transform-origin:right;transform:scaleX(var(--phase,0));background:#54cdff}
+</style><style>
+#stageChannel{display:inline-block;padding:1px 8px;margin:.3rem 0 0;border-inline-start:3px solid var(--channel,#54cdff);background:#edf2f6;color:#243e50;font-size:.77rem;font-weight:700;white-space:normal}
+#stageChannel[hidden]{display:none}
+#labels .label.exterior{border-block-start:2px solid #a8bdca}
+#motionFallback .station-box{fill:#30495f;stroke:#adbfcb;stroke-width:1.1}
+#motionFallback .motion-glyph{fill:var(--symbol);stroke:#102335;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 0 4px #10233785)}
+#motionFallback .motion-glyph[data-kind="ticket"]{stroke:#795233}
+</style></head>
+  <body class="replay">
+    <a class="skiplink" href="#main">رفتن به محتوای اصلی</a><header id="global">
+  <a class="ew-brand" href="/" aria-label="ایویز، نقشهٔ انبار"
+    ><img width="34" height="34" src="/studio/eways-dark.png" alt="" />ایویز</a
+  >
+  <nav aria-label="بخش‌های مرکز عملیات">
+    <button id="browse" aria-controls="destinations" aria-expanded="false">
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M2 5h16M2 10h16M2 15h16" />
+      </svg>
+      بخش‌ها
+    </button>
+    <div id="destinations" hidden>
+      <section>
+        <b>انبار</b><a class="tab" data-page="map" href="/#map">نقشه و جایگاه</a
+        ><a href="/?station=bench">میز تشخیص</a
+        ><a href="/?station=transfer">انتقال بین انبارها</a>
+      </section>
+      <section>
+        <b>عملیات</b><a data-page="motion" href="/operations/">بازپخش سه‌بعدی</a
+        ><a class="tab" data-page="process" href="/studio/#process">فرایندها</a>
+      </section>
+      <section><b>واحدها</b><a data-page="sales" href="/?warehouse=510&amp;zone=sales-p1">فروش</a></section>
+      <section>
+        <b>منابع</b
+        ><a class="tab" data-page="catalog" href="/studio/#catalog">کاتالوگ</a
+        ><a class="tab" data-page="docs" href="/studio/#docs">دفتر شناخت</a><a href="/survey">اسکن راهرو</a>
+      </section>
+    </div>
+  </nav>
+  <span id="where"></span>
+  <div class="quick">
+    <a href="/">نقشه</a><a href="/operations/">بازپخش عملیات</a
+    ><a href="/studio/#process">نمودار فرایند</a>
+  </div>
+</header>
+
+    <main id="main">
+      <div class="intro">
+        <h1>بازپخش عملیات</h1>
+        <p class="note">مسیرها شماتیک‌اند و داده‌ها زنده نیستند.</p>
+        <section class="scenario-rack" aria-labelledby="scenario-title">
+          <div class="scope-selectors">
+      <label for="scenarioUnit">واحد <select id="scenarioUnit"><option value="warehouse">انبار</option><option value="sales">فروش · طبقهٔ اول ۵۱۰</option></select></label>
+      <label for="salesBranch" hidden>شاخهٔ فرایند <select id="salesBranch"></select></label>
+      </div><span class="scenario-title" id="scenario-title">انتخاب سناریو</span>
+          <div
+            class="scenarios"
+            id="scenarios"
+            role="group"
+            aria-labelledby="scenario-title"
+          ></div>
+        </section>
+      </div>
+      <section class="viewport" aria-label="نمای سه‌بعدی">
+        <div class="viewbar">
+          <span id="viewTitle">نمای ارتباط دو انبار</span>
+          <button id="follow" type="button" aria-pressed="false">
+            دنبال کردن حرکت
+          </button>
+          <div class="views">
+            <button id="iso" aria-pressed="true">سه‌بعدی</button
+            ><button id="top" aria-pressed="false">از بالا</button
+            ><button id="zin" aria-label="بزرگ‌نمایی">+</button
+            ><button id="zout" aria-label="کوچک‌نمایی">−</button>
+          </div>
+        </div>
+        <div id="scene">
+          <div id="labels" class="labels" aria-hidden="true"></div>
+          <div id="fallback" class="fail" hidden>
+            <p>نمای دوبعدی جایگزین · گام‌ها و حرکت همچنان در دسترس‌اند.</p><div id="motionFallback"></div>
+          </div>
+        </div>
+        <div id="motionProgress" aria-hidden="true"></div><div class="trans">
+          <button id="play" type="button">پخش</button
+          ><button id="prev" aria-label="گام قبل">قبلی</button
+          ><button id="next" aria-label="گام بعد">بعدی</button
+          ><input
+            id="time"
+            type="range"
+            min="0"
+            value="0"
+            aria-label="موقعیت بازپخش"
+          /><select id="speed" aria-label="سرعت بازپخش">
+            <option value=".65">آرام</option>
+            <option value="1" selected>عادی</option>
+            <option value="1.6">سریع</option>
+          </select>
+        </div>
+        <div id="warehouseLegend" class="legend" aria-label="راهنمای رنگ">
+          <span><i style="--c: #f8a277"></i>انبار ۲</span
+          ><span><i style="--c: #89bbed"></i>ساختمان ۵۱۰</span
+          ><span><i style="--c: #ff963c"></i>مقصد و کنترل</span
+          ><span><i style="--c: #54cdff"></i>مسیر فعال</span>
+        </div>
+        <div id="salesLegend" class="legend" aria-label="راهنمای بازپخش فروش" hidden><span class="partner-legend">مشتری و پیمانکار ارسال · بیرون از ساختمان (شماتیک)</span>
+          <span><i style="--c:#89bbed"></i>فضای فروش</span>
+          <span><i style="--c:#ff963c"></i>گام فعال</span>
+          <span><i style="--c:#54cdff"></i>گردش اطلاعات</span><span><i style="--c:#7ee6c6"></i>تماس تلفنی</span><span><i style="--c:#eec083"></i>تیکت و ارجاع</span><span><i style="--c:#f4ab72"></i>کالا و بسته</span>
+          <span>نقاط بیرونی نمادین‌اند؛ مسیر رفت‌وآمد واقعی نیست.</span>
+        </div>
+      </section>
+      <aside class="steps" aria-labelledby="steps-label">
+        <div id="status" role="status" aria-live="polite" aria-atomic="true">
+          <div class="serial" id="serial"></div><p id="stageChannel" hidden></p>
+          <h2 id="stepTitle"></h2>
+          <p id="stepText"></p>
+        </div>
+        <details>
+          <summary>قواعد این مسیر</summary>
+          <div class="rule" id="rule"></div>
+        </details>
+        <a id="benchLink" hidden></a>
+        <h3 id="steps-label">گام‌های فرایند</h3>
+        <ol id="steps"></ol>
+        <a class="legacy" href="/studio/#process">نمودارهای فرایند</a>
+      </aside>
+    </main>
+    <script type="module" data-release="eways-r09" src="/assets/replay-motion-r09.js?v=r09m5"></script><script defer src="/studio/nav.js?v=9s"></script>
+  </body>
+</html>

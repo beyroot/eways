@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="replenishment_definitions" targetNamespace="urn:eways:warehouse:bpmn:2026-12" exporter="Eways 3D">
+  <bpmn:process id="replenishment_process" name="شارژ عادی قفسه از دپو" isExecutable="false">
+    <bpmn:documentation>دپو محل ذخیرهٔ حجم بالای اقلام تندگردش برای شارژ مکرر قفسه است؛ مبدأ سوم تکمیل سفارش نیست.</bpmn:documentation>
+    <bpmn:documentation>نبود کالا در دپو یا مغایرت با سفارش سایت برای تصمیم آتی باز مانده؛ در این نسخه فقط با نشان نیاز به تصمیم نمایش داده شده است.</bpmn:documentation>
+    <bpmn:laneSet id="replenishment_lanes">
+      <bpmn:lane id="replenishment_lane_shelf" name="عملیات قفسه">
+        <bpmn:flowNodeRef>R_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R_Refill</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="replenishment_lane_depot" name="انبار دپو">
+        <bpmn:flowNodeRef>R_Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R_Available</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R_Get</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>R_Open</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="R_Start" name="نیاز به شارژ قفسهٔ کالای پرفروش">
+      <bpmn:outgoing>replenishment_flow_01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="R_Check" name="بررسی موجودی در دپو">
+      <bpmn:incoming>replenishment_flow_01</bpmn:incoming>
+      <bpmn:outgoing>replenishment_flow_02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="R_Available" name="دپو موجودی دارد؟" gatewayDirection="Diverging" default="replenishment_flow_04">
+      <bpmn:incoming>replenishment_flow_02</bpmn:incoming>
+      <bpmn:outgoing>replenishment_flow_03</bpmn:outgoing>
+      <bpmn:outgoing>replenishment_flow_04</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="R_Get" name="برداشت از ذخیرهٔ دپو">
+      <bpmn:incoming>replenishment_flow_03</bpmn:incoming>
+      <bpmn:outgoing>replenishment_flow_05</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="R_Refill" name="شارژ قفسه">
+      <bpmn:incoming>replenishment_flow_05</bpmn:incoming>
+      <bpmn:outgoing>replenishment_flow_06</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="R_End" name="قفسه شارژ شد">
+      <bpmn:incoming>replenishment_flow_06</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="R_Open" name="کسری: تصمیم باز">
+      <bpmn:documentation>مسیر بعدی در این نسخه مشخص نیست.</bpmn:documentation>
+      <bpmn:incoming>replenishment_flow_04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="replenishment_flow_01" sourceRef="R_Start" targetRef="R_Check"/>
+    <bpmn:sequenceFlow id="replenishment_flow_02" sourceRef="R_Check" targetRef="R_Available"/>
+    <bpmn:sequenceFlow id="replenishment_flow_03" sourceRef="R_Available" targetRef="R_Get" name="دارد">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">depotQty &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="replenishment_flow_04" sourceRef="R_Available" targetRef="R_Open" name="ندارد"/>
+    <bpmn:sequenceFlow id="replenishment_flow_05" sourceRef="R_Get" targetRef="R_Refill"/>
+    <bpmn:sequenceFlow id="replenishment_flow_06" sourceRef="R_Refill" targetRef="R_End"/>
+  </bpmn:process>
+  <bpmn:collaboration id="replenishment_collaboration">
+    <bpmn:participant id="replenishment_participant" name="ایویز | شارژ عادی قفسه از دپو" processRef="replenishment_process"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="replenishment_diagram" name="شارژ عادی قفسه از دپو">
+    <bpmndi:BPMNPlane id="replenishment_plane" bpmnElement="replenishment_collaboration">
+      <bpmndi:BPMNShape id="replenishment_participant_di" bpmnElement="replenishment_participant" isHorizontal="true">
+        <dc:Bounds x="3" y="40" width="1241" height="288"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="replenishment_lane_shelf_di" bpmnElement="replenishment_lane_shelf" isHorizontal="true">
+        <dc:Bounds x="28" y="40" width="1216" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="replenishment_lane_depot_di" bpmnElement="replenishment_lane_depot" isHorizontal="true">
+        <dc:Bounds x="28" y="184" width="1216" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Start_di" bpmnElement="R_Start">
+        <dc:Bounds x="124.0" y="91.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="84" y="138" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Check_di" bpmnElement="R_Check">
+        <dc:Bounds x="269.5" y="223.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Available_di" bpmnElement="R_Available" isMarkerVisible="true">
+        <dc:Bounds x="518.0" y="229.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="484" y="288" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Get_di" bpmnElement="R_Get">
+        <dc:Bounds x="669.5" y="223.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Refill_di" bpmnElement="R_Refill">
+        <dc:Bounds x="869.5" y="79.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_End_di" bpmnElement="R_End">
+        <dc:Bounds x="1124.0" y="91.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1084" y="138" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Open_di" bpmnElement="R_Open">
+        <dc:Bounds x="724.0" y="281.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="684" y="328" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="replenishment_flow_01_di" bpmnElement="replenishment_flow_01">
+        <di:waypoint x="166" y="112"/>
+        <di:waypoint x="209" y="112"/>
+        <di:waypoint x="209" y="256"/>
+        <di:waypoint x="269" y="256"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="replenishment_flow_02_di" bpmnElement="replenishment_flow_02">
+        <di:waypoint x="420" y="256"/>
+        <di:waypoint x="518" y="256"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="replenishment_flow_03_di" bpmnElement="replenishment_flow_03">
+        <di:waypoint x="572" y="256"/>
+        <di:waypoint x="669" y="256"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="565" y="234" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="replenishment_flow_04_di" bpmnElement="replenishment_flow_04">
+        <di:waypoint x="572" y="256"/>
+        <di:waypoint x="635" y="256"/>
+        <di:waypoint x="635" y="302"/>
+        <di:waypoint x="724" y="302"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="624" y="280" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="replenishment_flow_05_di" bpmnElement="replenishment_flow_05">
+        <di:waypoint x="820" y="256"/>
+        <di:waypoint x="840" y="256"/>
+        <di:waypoint x="840" y="112"/>
+        <di:waypoint x="869" y="112"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="replenishment_flow_06_di" bpmnElement="replenishment_flow_06">
+        <di:waypoint x="1020" y="112"/>
+        <di:waypoint x="1124" y="112"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

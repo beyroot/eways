@@ -1,0 +1,1 @@
+function p(t,a,r,s,l){let e=t.querySelector(".leader")||t.appendChild(document.createElement("span"));e.className="leader",e.setAttribute("aria-hidden","true");let n=s-a,o=l-r;e.style.width=Math.hypot(n,o)+"px",e.style.transform="rotate("+Math.atan2(o,n)+"rad)"}var c=(t,a,r)=>Math.max(a,Math.min(r,t)),h=t=>1-Math.exp(-c(t,1,75)/102);export{p as a,c as b,h as c};

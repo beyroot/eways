@@ -1,0 +1,78 @@
+#sales{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:calc(100dvh - var(--head))}
+.index{background:var(--stage);color:white;padding:32px var(--pad);align-self:stretch}
+.index a{color:#e4f3ff;display:flex;gap:16px;align-items:center;min-height:44px}
+.index .back{font-size:14px;color:#bbd8ec}
+.back::before{content:"→";font-size:20px}
+.index h2{font-size:26px;margin:14px 0 22px}
+.index nav a{border-block-start:1px solid #304253;min-height:61px;padding-inline:12px;font-size:16px;font-weight:550}
+.index nav span{font-weight:450;color:#9fbfd6;font-size:14px}
+.index a[aria-current]{color:white;background:#233e56;box-shadow:inset -3px 0 #ffb164}
+.index a[aria-current] span{color:#ffbf80}
+.index a:focus-visible{outline-color:#ffca8d!important}
+.related{margin-top:36px;border-block-start:1px solid #445562;padding-top:20px}
+.related h3{font-size:14px;color:#b4c9d9;margin-bottom:10px}
+.related a{justify-content:space-between}
+.related a:after{content:"‹";color:#a7cde6;font-size:21px}
+article{max-width:1020px;margin:0 auto;width:100%;padding:clamp(24px,3.6vw,60px);min-width:0}
+.headline{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.headline h1{font-size:clamp(24px,2.35vw,34px)}
+.download{display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:8px 13px;min-height:44px;font-size:14px;border:1px solid #9bb6ce;border-radius:var(--edge);font-weight:600}
+.download:hover{background:var(--light)}
+.intro{font-size:17px;margin-top:12px;color:#264358;max-width:73ch}
+.basis{color:var(--sub);font-size:14px;border-bottom:1px solid var(--line);margin:6px 0 23px;padding-bottom:18px}
+.ladder{list-style:none;padding:0}
+.ladder li{position:relative;padding:0 40px 21px 0}
+.ladder li:last-child{padding-bottom:0}
+.ladder li:before{content:"";position:absolute;right:5px;top:7px;width:11px;height:11px;background:white;border:2px solid var(--blue);border-radius:50%;z-index:1}
+.ladder li:after{content:"";position:absolute;right:12px;top:13px;height:100%;width:1px;background:#81b3dc}
+.ladder li:last-child:after{display:none}
+.ladder li:first-child:before{background:var(--blue)}
+.ladder .exclusiveGateway:before,.ladder .gap:before{border-color:#ac5919;border-radius:1px;transform:rotate(45deg);background:#ffddb5}
+.ladder .role{color:var(--blue);font-size:14px;font-weight:600}
+.ladder .gap .role,.ladder .exclusiveGateway .role{color:#8a460e}
+.ladder h3{font-size:18px;font-weight:720}
+.ladder p,footer p{color:#395266;font-size:15px}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.fork section{border-top:2px solid #4791c6;padding-top:12px}
+.fork h2,footer h2{font-size:18px;margin-bottom:15px}
+.decision{margin-top:22px}
+.decision section:first-child{border-color:#ca7831}
+.decision h2{min-height:3.5em}
+.fork .ladder li{padding-inline-start:30px}
+.fork h3{font-size:16px}
+.option{border-inline-start:3px solid #d79151;padding:10px 14px;background:#fff6ea;margin:13px 0 0;color:#793c09}
+footer{margin-top:28px;padding:18px 0 10px;border-top:1px solid var(--line)}
+footer h2{margin-bottom:4px}
+footer a{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1080px){
+ .fork{grid-template-columns:1fr}
+ .decision h2{min-height:0}
+}
+@media(max-width:860px){
+ #sales{display:flex;flex-direction:column}
+ .index{display:contents}
+ .index .back,.index h2,.index nav,.related{background:var(--stage);color:white}
+ .index .back{padding-inline:16px}
+ .index h2{display:none}
+ .index nav{display:grid;grid-template-columns:1fr 1fr;padding:0 10px 11px;gap:4px}
+ .index nav a{padding:6px 8px;gap:6px;font-size:14px;min-height:44px}
+ .index nav span{display:none}
+ .related{order:3;margin:0;padding:16px 22px}
+ article{padding:22px 16px}
+ .headline{gap:8px}
+ .headline h1{font-size:22px}
+ .download{font-size:13px;padding:6px 9px}
+ .intro{font-size:15px}
+ .ladder li{padding-inline-start:31px}
+ .ladder h3{font-size:17px}
+}
+@media print{#global,.index,.download{display:none}#sales{display:block}article{padding:0}.ladder li{break-inside:avoid}}
+
+footer a{margin-inline-end:22px}
+.return{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.return h2{font-size:18px;margin-bottom:6px}
+.return a{display:inline-block;padding:9px 0}
+@media(min-width:1180px){.payment .fork{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.payment .fork h2{min-height:0}}
+@media(max-width:1179px){.payment .fork{grid-template-columns:1fr}}
+@media(max-width:860px){}
+

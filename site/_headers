@@ -1,0 +1,14 @@
+/
+  Cache-Control: no-cache
+/studio/
+  Cache-Control: no-cache
+/operations/
+  Cache-Control: no-cache
+/sales/*
+  Cache-Control: no-cache
+/*
+  X-Eways-Release: r09
+  X-Eways-Unit: sales-plan-studio
+  X-Eways-Motion: r09m5
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

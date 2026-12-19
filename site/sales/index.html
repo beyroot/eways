@@ -1,0 +1,124 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واحد فروش در طبقهٔ اول ساختمان ۵۱۰ | ایویز</title>
+<link rel="canonical" href="https://eways3d.cv/sales/">
+<link rel="icon" href="/studio/eways-logo.png">
+<link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/workspace.css?v=9"><link rel="stylesheet" href="/studio/units.css?v=1">
+<link rel="stylesheet" href="/sales/plan.css?v=2">
+<script>
+    (() => {
+      const q = new URLSearchParams(location.search);
+      if (q.get('view') === 'research') return;
+      const target = new URL('/', location.href);
+      target.searchParams.set('warehouse','510');
+      target.searchParams.set('zone','sales-p1');
+      if (q.get('room')) target.searchParams.set('room',q.get('room'));
+      location.replace(target.href);
+    })();
+    </script></head>
+<body class="sales-page">
+<a class="skiplink" href="#main">رفتن به محتوای اصلی</a><header id="global">
+  <a class="ew-brand" href="/" aria-label="ایویز، نقشهٔ انبار"
+    ><img width="34" height="34" src="/studio/eways-dark.png" alt="" />ایویز</a
+  >
+  <nav aria-label="بخش‌های مرکز عملیات">
+    <button id="browse" aria-controls="destinations" aria-expanded="false">
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M2 5h16M2 10h16M2 15h16" />
+      </svg>
+      بخش‌ها
+    </button>
+    <div id="destinations" hidden>
+      <section>
+        <b>انبار</b><a class="tab" data-page="map" href="/#map">نقشه و جایگاه</a
+        ><a href="/?station=bench">میز تشخیص</a
+        ><a href="/?station=transfer">انتقال بین انبارها</a>
+      </section>
+      <section>
+        <b>عملیات</b><a data-page="motion" href="/operations/">بازپخش سه‌بعدی</a
+        ><a class="tab" data-page="process" href="/studio/#process">فرایندها</a>
+      </section>
+      <section><b>واحدها</b><a data-page="sales" href="/?warehouse=510&amp;zone=sales-p1">فروش</a></section>
+      <section>
+        <b>منابع</b
+        ><a class="tab" data-page="catalog" href="/studio/#catalog">کاتالوگ</a
+        ><a class="tab" data-page="docs" href="/studio/#docs">دفتر شناخت</a><a href="/survey">اسکن راهرو</a>
+      </section>
+    </div>
+  </nav>
+  <span id="where"></span>
+  <div class="quick">
+    <a href="/">نقشه</a><a href="/operations/">بازپخش عملیات</a
+    ><a href="/studio/#process">نمودار فرایند</a>
+  </div>
+</header>
+<main id="main">
+<section id="sales" aria-labelledby="salesTitle">
+  <div class="floorTitle">
+    <a href="/?warehouse=510">ساختمان ۵۱۰</a> <span aria-hidden="true">/</span> طبقهٔ اول
+    <h1 id="salesTitle">واحد فروش</h1>
+    <div class="switch" aria-label="بخش‌های فروش" role="group">
+      <a class="seeFlows" href="/?warehouse=510&amp;zone=sales-p1">پلان طبقه</a><button aria-controls="spaces" hidden style="display:none" tabindex="-1">فضاها</button>
+      <a class="seeFlows" href="/studio/?flow=sales-order#process">فرایندها</a><a class="seeFlows" href="/operations/?scenario=sales-order">بازپخش سه‌بعدی</a>
+      <button aria-controls="research" aria-pressed="false">شواهد</button>
+    </div>
+  </div>
+  <div class="plot" hidden style="display:none">
+    <div class="bar">
+      <div role="group" aria-label="نوع نمایش">
+        <button id="three" aria-pressed="true">سه‌بعدی</button><button id="flat" aria-pressed="false">از بالا</button>
+      </div>
+      <button id="clear" disabled>نمای کامل</button>
+    </div>
+    <div id="floorScene" role="group" aria-label="چیدمان شماتیک طبقهٔ اول">
+      <svg id="architecture" aria-hidden="true"></svg>
+      <div id="callouts"></div>
+    </div>
+    <p class="footnote">پلان شماتیک است. وسایل نمادین‌اند و تعداد افراد را نشان نمی‌دهند.</p>
+  </div>
+  <div class="reading">
+    <div id="spaces">
+      <div class="context" aria-live="polite" aria-atomic="true">
+        <h2 id="focusTitle">شناخت اولیه</h2>
+        <p id="focusBody">برای دیدن جای هر نقش، نام آن را روی پلان یا در فهرست انتخاب کنید.</p><nav id="roomFlows" aria-label="فرایندهای مرتبط"></nav>
+      </div>
+      <div class="directory"><h2>فضاهای فروش</h2><div id="staffList"></div>
+      <h2>واحد مجاور</h2><div id="nextDoor"></div></div>
+    </div>
+    <article id="research" hidden>
+      <h2>مستندات رسمی ایویز</h2>
+      <p class="date">بررسی منابع عمومی در <time datetime="2026-12-19">۱۹ دسامبر ۲۰۲۶</time></p>
+      <p><a href="https://eways.co/">سایت ایویز</a> فروش عمدهٔ لوازم جانبی موبایل و رایانه را معرفی می‌کند. از همین صفحه می‌توان به <a href="https://panel.eways.co/">پنل فروشگاه</a> و <a href="https://panel.eways.co/pwa">وب‌اپ</a> رسید.</p>
+      <p><a href="https://panel.eways.co/user/about">راهنمای پنل</a> از تماس برای تکمیل ثبت‌نام و احراز هویت، انتخاب کالا و پرداخت اینترنتی می‌گوید. در متن عمومی پنل، نقش تیم فروش در این مراحل توضیح داده نشده است.</p>
+      <p><a href="https://panel.eways.co/store/categorylist/4014/">فهرست عمومی کالا</a> مدل و رنگ کالا را نمایش می‌دهد. از روی آن نمی‌توان موجودی قفسه یا اختیار تخفیف را تعیین کرد.</p>
+      <h2>پلان اعلام‌شده</h2>
+      <p><a href="https://panel.eways.co/user/contactUs">نشانی رسمی دفتر</a> ساختمان ۵۱۰ و طبقهٔ اول را تأیید می‌کند. جای نسبی نقش‌ها از طرح اعلام‌شده است. چپ و راست از دید خواننده‌اند.</p>
+      <h2>شرح واحد فروش</h2>
+      <p>شش <a href="/sales/flows/order/">فرایند فروش</a> بر پایهٔ توضیحات واحد ترسیم شده‌اند. اطلاع‌رسانی عمومی با ستاد است و کارشناسان دو سمت پلان تماس‌های فروش را پی می‌گیرند. رسیدگی به مغایرت پس از تحویل، جدا از کنترل‌های پیش از ارسال است.</p>
+      <h2>نیازمند مشاهده و مصاحبه</h2>
+      <ol>
+        <li>سه نوبت دریافت فهرست پرداخت ناموفق در چه ساعت‌هایی است؟</li>
+        <li>تهیه و تأیید بنر «شکار» با چه کسی است؟</li>
+        <li>در یک تغییر قیمت یا تخفیف، چه کسی تصمیم می‌گیرد و تأیید کجا ثبت می‌شود؟</li>
+        <li>نتیجهٔ تماس در کدام بخش سامانهٔ ارتباط با مشتری ثبت می‌شود؟</li>
+        <li>اگر شواهد کافی نباشد چه کسی ادامهٔ بررسی مغایرت را بر عهده می‌گیرد؟</li>
+      </ol>
+      <h2>مرز فروش و انبار</h2>
+      <p>در <a href="/studio/#process">نمودارهای انبار</a> مسیر ارسال با رسیدن سفارش آغاز می‌شود. طبق شرح واحد فروش، سفارش معتبر با پرداخت موفق خودکار و بدون تأیید دستی فروش به انبار می‌رسد. <a href="/sales/flows/payment/">پیگیری پرداخت ناموفق</a> مسیر جداگانه‌ای دارد.</p>
+    </article>
+  </div>
+</section>
+</main>
+<script defer src="/studio/nav.js?v=9s"></script><script type="module" src="/sales/plan.js?v=2"></script>
+</body></html>

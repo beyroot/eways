@@ -1,0 +1,75 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لغو و برگشت وجه | فرایندهای فروش ایویز</title>
+<link rel="canonical" href="https://eways3d.cv/sales/flows/refund/">
+<link rel="icon" href="/studio/eways-logo.png">
+<link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/workspace.css?v=9">
+<link rel="stylesheet" href="/studio/units.css?v=1">
+<link rel="stylesheet" href="/sales/flows/reader.css?v=2">
+</head>
+<body><a class="skiplink" href="#main">رفتن به محتوای اصلی</a><header id="global">
+  <a class="ew-brand" href="/" aria-label="ایویز، نقشهٔ انبار"
+    ><img width="34" height="34" src="/studio/eways-dark.png" alt="" />ایویز</a
+  >
+  <nav aria-label="بخش‌های مرکز عملیات">
+    <button id="browse" aria-controls="destinations" aria-expanded="false">
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M2 5h16M2 10h16M2 15h16" />
+      </svg>
+      بخش‌ها
+    </button>
+    <div id="destinations" hidden>
+      <section>
+        <b>انبار</b><a class="tab" data-page="map" href="/#map">نقشه و جایگاه</a
+        ><a href="/?station=bench">میز تشخیص</a
+        ><a href="/?station=transfer">انتقال بین انبارها</a>
+      </section>
+      <section>
+        <b>عملیات</b><a data-page="motion" href="/operations/">بازپخش سه‌بعدی</a
+        ><a class="tab" data-page="process" href="/studio/#process">فرایندها</a>
+      </section>
+      <section><b>واحدها</b><a data-page="sales" href="/?warehouse=510&amp;zone=sales-p1">فروش</a></section>
+      <section>
+        <b>منابع</b
+        ><a class="tab" data-page="catalog" href="/studio/#catalog">کاتالوگ</a
+        ><a class="tab" data-page="docs" href="/studio/#docs">دفتر شناخت</a><a href="/survey">اسکن راهرو</a>
+      </section>
+    </div>
+  </nav>
+  <span id="where"></span>
+  <div class="quick">
+    <a href="/">نقشه</a><a href="/operations/">بازپخش عملیات</a
+    ><a href="/studio/#process">نمودار فرایند</a>
+  </div>
+</header>
+<main id="main"><section id="sales" aria-label="فرایندهای فروش">
+<aside class="index">
+ <a class="back" href="/sales/">بازگشت به پلان فروش</a>
+ <h2>فرایندهای فروش</h2>
+ <nav aria-label="انتخاب فرایند"><a href="/sales/flows/order/" ><span>۰۱</span>از سفارش تا انبار</a><a href="/sales/flows/payment/" ><span>۰۲</span>پیگیری پرداخت ناموفق</a><a href="/sales/flows/news/" ><span>۰۳</span>اطلاع‌رسانی عمومی</a><a href="/sales/flows/call/" ><span>۰۴</span>پیشنهاد و پیگیری تلفنی</a><a href="/sales/flows/claim/" ><span>۰۵</span>مغایرت پس از تحویل</a><a href="/sales/flows/refund/" aria-current="page"><span>۰۶</span>لغو و برگشت وجه</a></nav>
+ <div class="related"><h3>جایگاه روی پلان</h3><a href="/sales/?room=staff">کارشناسان ستادی</a></div>
+</aside>
+<article class="refund">
+ <header class="headline"><h1>لغو و برگشت وجه</h1>
+ <a class="download" href="/sales/flows/refund.bpmn" download="Eways-Sales-refund.bpmn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>دانلود <bdi>BPMN 2.0</bdi></a></header>
+ <p><a class="download" href="/operations/?scenario=sales-refund">بازپخش سه‌بعدی این فرایند</a></p>
+ <p class="intro">در مسیر لغو سفارش پرداخت‌شده نمی‌توان فقط یک قلم را کم کرد. در صورت لغو، کل سفارش لغو می‌شود و کل مبلغ آن باید به مشتری برگردد.</p>
+ <p class="basis">بر پایهٔ شرح واحد فروش · برای بازبینی</p>
+ <ol class="ladder"><li class="task"><div class="role">مشتری کسب‌وکاری</div><h3>درخواست لغو کل سفارش پرداخت‌شده</h3><p>این مسیر به لغو کل سفارش مربوط است و از رسیدگی به کسری پس از تحویل جداست.</p></li><li class="exclusiveGateway"><div class="role">مشتری کسب‌وکاری</div><h3>مشتری کدام روش برگشت را درخواست می‌کند؟</h3><p>دو روش برای برگشت مبلغ سفارش وجود دارد.</p></li></ol><div class="fork decision"><section><h2>اعتبار ریالی پنل</h2><ol class="ladder"><li class="task"><div class="role">کارشناسان ستادی</div><h3>شارژ حساب کاربری پس از تأییدها</h3><p>کارشناسان ستادی پس از تأییدهای لازم، مبلغ سفارش را به اعتبار ریالی پنل مشتری اضافه می‌کنند. جزئیات تأییدها هنوز روشن نیست.</p></li></ol></section><section><h2>واریز وجه</h2><ol class="ladder"><li class="task"><div class="role">کارشناسان ستادی</div><h3>تطبیق اطلاعات پرداخت اولیه</h3><p>ستاد تطبیق اطلاعات پرداخت اولیه را بررسی می‌کند. مسیر عدم تطابق هنوز مشخص نشده است.</p></li><li class="task"><div class="role">کارشناسان ستادی</div><h3>ارجاع به مالی پس از تطبیق</h3><p>با تأیید تطابق، ستاد درخواست را به واحد مالی می‌سپارد. دامنهٔ فروش در این نقطه تمام می‌شود. مراحل مالی و زمان واریز مشخص نشده‌اند.</p></li></ol></section></div>
+ 
+ <footer><h2>پرسش باز</h2><p>تأییدهای اعتبار پنل با چه کسانی و به چه ترتیبی است؟ در صورت عدم تطابق، پرونده به کجا ارجاع می‌شود؟</p>
+ 
+ <a href="/sales/?view=research">منابع عمومی و حدود اطلاعات</a></footer>
+</article>
+</section></main>
+<script defer src="/studio/nav.js?v=9s"></script></body></html>

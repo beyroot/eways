@@ -1,0 +1,13 @@
+body[data-warehouse="510"][data-spatial-view="zone"] .office-role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:5px}
+.office-role-grid button{width:100%;justify-content:flex-start;min-height:36px}
+.office-role-grid button[aria-pressed="true"]{border-color:#ad703a;background:#ffecd5;color:#603917}
+.office-role-info:not(:empty){background:#e9f0f5;color:#183149;border-radius:8px;padding:8px;margin-block:6px;font-size:.87rem}
+.office-role-info p{margin:4px 0 8px}
+.office-links{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding:3px 0}
+.office-links a{color:#07577e;text-decoration:underline;text-underline-offset:3px}
+.tag3d[data-office-room]{font-size:clamp(10px,1.25vw,12px)}
+.tag3d[data-office-room][aria-pressed="true"]{border-color:#f1ba78}
+#officeFallback:not([hidden]){display:grid;place-items:center;position:absolute;inset:0;padding:16px 45px}
+#officeFallback svg{display:block;max-height:100%;width:100%;max-width:760px}
+
+.office-research{display:inline-flex;align-items:center;min-height:42px;color:#125476;font-size:.88rem;text-decoration:underline;text-underline-offset:4px}

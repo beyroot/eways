@@ -1,0 +1,52 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ایویز | اسکن راهرو</title><link rel="stylesheet" href="/fonts/workspace.css?v=9"><link rel="stylesheet" href="/studio/units.css?v=1"><style>
+#main{display:block;height:auto;margin:auto;padding:22px 4vw;max-width:1300px}body{overflow:auto}#main .bar,.scan-meta{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-block:14px}
+#scanTools{justify-content:flex-start}#scanTools button{border:1px solid #b7c6cf;padding:6px 12px;border-radius:5px}#scanTools button[aria-pressed=true]{color:white;background:#075477}
+.scan canvas,.scan img{display:block;width:100%;height:clamp(320px,52vw,560px);touch-action:none;object-fit:contain;background:#091729}.scan canvas[hidden],.scan img[hidden]{display:none}.scan canvas{cursor:grab}h1{font-size:25px}.scan-meta{font-size:14px}
+</style><body><a class="skiplink" href="#main">رفتن به محتوای اصلی</a><header id="global">
+  <a class="ew-brand" href="/" aria-label="ایویز، نقشهٔ انبار"
+    ><img width="34" height="34" src="/studio/eways-dark.png" alt="" />ایویز</a
+  >
+  <nav aria-label="بخش‌های مرکز عملیات">
+    <button id="browse" aria-controls="destinations" aria-expanded="false">
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M2 5h16M2 10h16M2 15h16" />
+      </svg>
+      بخش‌ها
+    </button>
+    <div id="destinations" hidden>
+      <section>
+        <b>انبار</b><a class="tab" data-page="map" href="/#map">نقشه و جایگاه</a
+        ><a href="/?station=bench">میز تشخیص</a
+        ><a href="/?station=transfer">انتقال بین انبارها</a>
+      </section>
+      <section>
+        <b>عملیات</b><a data-page="motion" href="/operations/">بازپخش سه‌بعدی</a
+        ><a class="tab" data-page="process" href="/studio/#process">فرایندها</a>
+      </section>
+      <section><b>واحدها</b><a data-page="sales" href="/?warehouse=510&amp;zone=sales-p1">فروش</a></section>
+      <section>
+        <b>منابع</b
+        ><a class="tab" data-page="catalog" href="/studio/#catalog">کاتالوگ</a
+        ><a class="tab" data-page="docs" href="/studio/#docs">دفتر شناخت</a><a href="/survey">اسکن راهرو</a>
+      </section>
+    </div>
+  </nav>
+  <span id="where"></span>
+  <div class="quick">
+    <a href="/">نقشه</a><a href="/operations/">بازپخش عملیات</a
+    ><a href="/studio/#process">نمودار فرایند</a>
+  </div>
+</header><main id="main"><section class="card scan" id="actual-scan" aria-labelledby="scanHeading">
+<div class="bar"><div><div class="eyebrow">اسکن واقعی · یک راهرو</div><h1 id="scanHeading">راهروی اسکن‌شده</h1></div><span class="chip">محل راهرو روی پلان تأیید نشده است.</span></div>
+<div class="scan-meta controls scan-tools" id="scanTools"><button id="scanColor" aria-pressed="true">ابرنقاط رنگی</button><button id="scanMesh" aria-pressed="false">مدل سطحی</button><button id="scanTop">نمای بالا</button><button id="scanReset">نمای اولیه</button><button id="scanPlus" aria-label="بزرگ‌نمایی">+</button><button id="scanMinus" aria-label="کوچک‌نمایی">−</button></div>
+<canvas id="scanCanvas" hidden tabindex="0" aria-label="مدل قابل چرخش یک راهرو"></canvas><img id="scanImage" src="scan/preview.webp" alt="پیش‌نمایش اسکن رنگی یک راهرو" width="1160" height="640">
+<div class="scan-meta"><span class="muted" id="scanInfo" role="status">در حال بارگذاری مدل سه‌بعدی…</span><span class="muted">برای چرخش بکش؛ برای زوم دو انگشت یا دکمه‌ها را بزن.</span></div>
+</section></main><script defer src="/studio/nav.js?v=9s"></script><script defer src="/scan/viewer.js"></script></body></html>

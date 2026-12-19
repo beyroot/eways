@@ -1,0 +1,477 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="fulfillment_definitions" targetNamespace="urn:eways:warehouse:bpmn:2026-12" exporter="Eways 3D">
+  <bpmn:process id="fulfillment_process" name="از سفارش تا ارسال" isExecutable="false">
+    <bpmn:documentation>این فرایند با رسیدن سفارش آغاز می‌شود، نه با شارژ موجودی. سناریوهای تأییدشده: فقط انبار ۲، و سفارش ترکیبی انبار ۲ و ۵۱۰.</bpmn:documentation>
+    <bpmn:documentation>فریز محل انتظار فیزیکی در ۵۱۰ است؛ وضعیت سیستمی برای آن فرض نشده. کنترل کیفیت دو انبار تیم و معیار جدا دارد.</bpmn:documentation>
+    <bpmn:documentation>سفارش فقط ۵۱۰ و روش رسیدگی به کسری قطعی/مغایرت سایت در این گفت‌وگو تعیین نشده‌اند.</bpmn:documentation>
+    <bpmn:laneSet id="fulfillment_lanes">
+      <bpmn:lane id="fulfillment_lane_order" name="سفارش و برگهٔ برداشت">
+        <bpmn:flowNodeRef>F_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_List</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_Scope</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_Fork</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="fulfillment_lane_w2" name="انبار ۲ / جمع‌آوری">
+        <bpmn:flowNodeRef>F_Pick2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_Transfer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_Pick2Join</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="fulfillment_lane_qc2" name="انبار ۲ / کنترل کیفیت">
+        <bpmn:flowNodeRef>F_QC2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_QC2Gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_NoExit2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_AfterQC2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="fulfillment_lane_w510" name="۵۱۰ / جمع‌آوری و فریز">
+        <bpmn:flowNodeRef>F_Pick510</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_Freeze</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_MergeGate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_Merge</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="fulfillment_lane_qc510" name="۵۱۰ / کنترل کیفیت">
+        <bpmn:flowNodeRef>F_QC510</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_QC510Gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_NoExit510</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="fulfillment_lane_ship" name="بسته‌بندی و ارسال">
+        <bpmn:flowNodeRef>F_LocalPack</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_Pack510</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_DeliveryJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_Delivery</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>F_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="F_Start" name="سفارش رسید">
+      <bpmn:outgoing>fulfillment_flow_01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="F_List" name="خواندن لیست برداشت و مبدأ اقلام">
+      <bpmn:documentation>روی برگهٔ برداشت ۵۱۰ سفارش ترکیبی «دارای کالا در انبار ۲» نوشته می‌شود.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_01</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="F_Scope" name="مبدأ اقلام سفارش؟" gatewayDirection="Diverging">
+      <bpmn:incoming>fulfillment_flow_02</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_03</bpmn:outgoing>
+      <bpmn:outgoing>fulfillment_flow_04</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="F_Pick2" name="جمع‌آوری اقلام انبار ۲">
+      <bpmn:documentation>اگر قفسهٔ کالای پرفروش خالی است، شارژ معمول از دپو فرایندی جداست.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_06</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_08</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:task id="F_QC2" name="کنترل کیفیت و تیک انبار ۲">
+      <bpmn:documentation>این کنترل توسط تیم انبار ۲ انجام می‌شود و پیش‌شرط خروج از همان انبار است.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_08</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_09</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="F_QC2Gate" name="QC انبار ۲ تأیید شد؟" gatewayDirection="Diverging" default="fulfillment_flow_10">
+      <bpmn:incoming>fulfillment_flow_09</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_10</bpmn:outgoing>
+      <bpmn:outgoing>fulfillment_flow_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="F_NoExit2" name="بدون خروج از انبار ۲">
+      <bpmn:documentation>مسیر اصلاح یا ادامهٔ این مورد هنوز تعیین نشده است.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="F_AfterQC2" name="سفارش ترکیبی است؟" gatewayDirection="Diverging">
+      <bpmn:incoming>fulfillment_flow_11</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_12</bpmn:outgoing>
+      <bpmn:outgoing>fulfillment_flow_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:manualTask id="F_LocalPack" name="بسته‌بندی در انبار ۲">
+      <bpmn:documentation>بدون انتقال به ۵۱۰.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_12</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_23</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="F_Transfer" name="انتقال اقلام انبار ۲ با سبد فلزی">
+      <bpmn:documentation>انتقال پس از تیک QC انبار ۲ انجام می‌شود.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_13</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_14</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:parallelGateway id="F_Fork" name="برداشت از دو انبار" gatewayDirection="Diverging">
+      <bpmn:incoming>fulfillment_flow_04</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_05</bpmn:outgoing>
+      <bpmn:outgoing>fulfillment_flow_07</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:manualTask id="F_Pick510" name="برداشت اقلام ۵۱۰ طبق برگهٔ ترکیبی">
+      <bpmn:incoming>fulfillment_flow_07</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_15</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="F_Freeze" name="نگهداری اقلام ۵۱۰ در محل فریز">
+      <bpmn:documentation>اقلام آمادهٔ ۵۱۰ تا رسیدن سبد انبار ۲ وارد QC نهایی نمی‌شوند.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_15</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_16</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:parallelGateway id="F_MergeGate" name="انتظار برای رسیدن هر دو بخش" gatewayDirection="Converging">
+      <bpmn:incoming>fulfillment_flow_14</bpmn:incoming>
+      <bpmn:incoming>fulfillment_flow_16</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_17</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:manualTask id="F_Merge" name="ترکیب اقلام همان سفارش">
+      <bpmn:incoming>fulfillment_flow_17</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_18</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:task id="F_QC510" name="کنترل کیفیت و تیک ۵۱۰">
+      <bpmn:documentation>QC ۵۱۰ توسط تیم خودش پس از ترکیب انجام می‌شود؛ مستقل از QC انبار ۲.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_18</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_19</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="F_QC510Gate" name="QC ۵۱۰ تأیید شد؟" gatewayDirection="Diverging" default="fulfillment_flow_20">
+      <bpmn:incoming>fulfillment_flow_19</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_20</bpmn:outgoing>
+      <bpmn:outgoing>fulfillment_flow_21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="F_NoExit510" name="بدون خروج از ۵۱۰">
+      <bpmn:documentation>مسیر اصلاح یا ادامهٔ این مورد هنوز تعیین نشده است.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_20</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:manualTask id="F_Pack510" name="تکمیل بسته‌بندی در ۵۱۰">
+      <bpmn:incoming>fulfillment_flow_21</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_22</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:exclusiveGateway id="F_DeliveryJoin" name="بسته آماده تحویل" gatewayDirection="Converging">
+      <bpmn:incoming>fulfillment_flow_22</bpmn:incoming>
+      <bpmn:incoming>fulfillment_flow_23</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="F_Delivery" name="تحویل از مسیر ارسال یا حضوری">
+      <bpmn:documentation>بنا به سفارش: پست، ماهکس، پیک یا تحویل حضوری؛ قواعد انتخاب کانال تأیید نشده.</bpmn:documentation>
+      <bpmn:incoming>fulfillment_flow_24</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_25</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="F_End" name="سفارش تحویل مسیر ارسال شد">
+      <bpmn:incoming>fulfillment_flow_25</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="F_Pick2Join" name="ورود به برداشت انبار ۲" gatewayDirection="Converging">
+      <bpmn:incoming>fulfillment_flow_03</bpmn:incoming>
+      <bpmn:incoming>fulfillment_flow_05</bpmn:incoming>
+      <bpmn:outgoing>fulfillment_flow_06</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="fulfillment_flow_01" sourceRef="F_Start" targetRef="F_List"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_02" sourceRef="F_List" targetRef="F_Scope"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_03" sourceRef="F_Scope" targetRef="F_Pick2Join" name="فقط انبار ۲">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">origin == warehouse2</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="fulfillment_flow_04" sourceRef="F_Scope" targetRef="F_Fork" name="ترکیبی">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">origin == mixed</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="fulfillment_flow_05" sourceRef="F_Fork" targetRef="F_Pick2Join"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_06" sourceRef="F_Pick2Join" targetRef="F_Pick2"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_07" sourceRef="F_Fork" targetRef="F_Pick510"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_08" sourceRef="F_Pick2" targetRef="F_QC2"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_09" sourceRef="F_QC2" targetRef="F_QC2Gate"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_10" sourceRef="F_QC2Gate" targetRef="F_NoExit2" name="تأیید نشد"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_11" sourceRef="F_QC2Gate" targetRef="F_AfterQC2" name="تأیید شد">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">qc2Approved</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="fulfillment_flow_12" sourceRef="F_AfterQC2" targetRef="F_LocalPack" name="فقط انبار ۲">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">origin == warehouse2</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="fulfillment_flow_13" sourceRef="F_AfterQC2" targetRef="F_Transfer" name="ترکیبی">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">origin == mixed</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="fulfillment_flow_14" sourceRef="F_Transfer" targetRef="F_MergeGate" name="سبد رسیده"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_15" sourceRef="F_Pick510" targetRef="F_Freeze"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_16" sourceRef="F_Freeze" targetRef="F_MergeGate" name="اقلام ۵۱۰ آماده"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_17" sourceRef="F_MergeGate" targetRef="F_Merge"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_18" sourceRef="F_Merge" targetRef="F_QC510"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_19" sourceRef="F_QC510" targetRef="F_QC510Gate"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_20" sourceRef="F_QC510Gate" targetRef="F_NoExit510" name="تأیید نشد"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_21" sourceRef="F_QC510Gate" targetRef="F_Pack510" name="تأیید شد">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">qc510Approved</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="fulfillment_flow_22" sourceRef="F_Pack510" targetRef="F_DeliveryJoin"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_23" sourceRef="F_LocalPack" targetRef="F_DeliveryJoin"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_24" sourceRef="F_DeliveryJoin" targetRef="F_Delivery"/>
+    <bpmn:sequenceFlow id="fulfillment_flow_25" sourceRef="F_Delivery" targetRef="F_End"/>
+  </bpmn:process>
+  <bpmn:collaboration id="fulfillment_collaboration">
+    <bpmn:participant id="fulfillment_participant" name="ایویز | از سفارش تا ارسال" processRef="fulfillment_process"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="fulfillment_diagram" name="از سفارش تا ارسال">
+    <bpmndi:BPMNPlane id="fulfillment_plane" bpmnElement="fulfillment_collaboration">
+      <bpmndi:BPMNShape id="fulfillment_participant_di" bpmnElement="fulfillment_participant" isHorizontal="true">
+        <dc:Bounds x="3" y="40" width="3441" height="864"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fulfillment_lane_order_di" bpmnElement="fulfillment_lane_order" isHorizontal="true">
+        <dc:Bounds x="28" y="40" width="3416" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fulfillment_lane_w2_di" bpmnElement="fulfillment_lane_w2" isHorizontal="true">
+        <dc:Bounds x="28" y="184" width="3416" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fulfillment_lane_qc2_di" bpmnElement="fulfillment_lane_qc2" isHorizontal="true">
+        <dc:Bounds x="28" y="328" width="3416" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fulfillment_lane_w510_di" bpmnElement="fulfillment_lane_w510" isHorizontal="true">
+        <dc:Bounds x="28" y="472" width="3416" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fulfillment_lane_qc510_di" bpmnElement="fulfillment_lane_qc510" isHorizontal="true">
+        <dc:Bounds x="28" y="616" width="3416" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fulfillment_lane_ship_di" bpmnElement="fulfillment_lane_ship" isHorizontal="true">
+        <dc:Bounds x="28" y="760" width="3416" height="144"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Start_di" bpmnElement="F_Start">
+        <dc:Bounds x="124.0" y="91.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="84" y="138" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_List_di" bpmnElement="F_List">
+        <dc:Bounds x="269.5" y="79.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Scope_di" bpmnElement="F_Scope" isMarkerVisible="true">
+        <dc:Bounds x="518.0" y="85.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="484" y="144" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Pick2_di" bpmnElement="F_Pick2">
+        <dc:Bounds x="869.5" y="223.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_QC2_di" bpmnElement="F_QC2">
+        <dc:Bounds x="1069.5" y="367.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_QC2Gate_di" bpmnElement="F_QC2Gate" isMarkerVisible="true">
+        <dc:Bounds x="1318.0" y="373.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1284" y="432" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_NoExit2_di" bpmnElement="F_NoExit2">
+        <dc:Bounds x="1524.0" y="334.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1484" y="381" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_AfterQC2_di" bpmnElement="F_AfterQC2" isMarkerVisible="true">
+        <dc:Bounds x="1518.0" y="408.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1484" y="467" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_LocalPack_di" bpmnElement="F_LocalPack">
+        <dc:Bounds x="2069.5" y="799.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Transfer_di" bpmnElement="F_Transfer">
+        <dc:Bounds x="1669.5" y="223.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Fork_di" bpmnElement="F_Fork">
+        <dc:Bounds x="718.0" y="85.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="684" y="144" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Pick510_di" bpmnElement="F_Pick510">
+        <dc:Bounds x="1269.5" y="511.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Freeze_di" bpmnElement="F_Freeze">
+        <dc:Bounds x="1669.5" y="511.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_MergeGate_di" bpmnElement="F_MergeGate">
+        <dc:Bounds x="1918.0" y="517.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1884" y="576" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Merge_di" bpmnElement="F_Merge">
+        <dc:Bounds x="2069.5" y="511.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_QC510_di" bpmnElement="F_QC510">
+        <dc:Bounds x="2269.5" y="655.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_QC510Gate_di" bpmnElement="F_QC510Gate" isMarkerVisible="true">
+        <dc:Bounds x="2518.0" y="661.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2484" y="720" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_NoExit510_di" bpmnElement="F_NoExit510">
+        <dc:Bounds x="2724.0" y="631.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2684" y="678" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Pack510_di" bpmnElement="F_Pack510">
+        <dc:Bounds x="2669.5" y="799.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_DeliveryJoin_di" bpmnElement="F_DeliveryJoin" isMarkerVisible="true">
+        <dc:Bounds x="2918.0" y="805.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2884" y="864" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Delivery_di" bpmnElement="F_Delivery">
+        <dc:Bounds x="3069.5" y="799.0" width="151" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_End_di" bpmnElement="F_End">
+        <dc:Bounds x="3324.0" y="811.0" width="42" height="42"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3284" y="858" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Pick2Join_di" bpmnElement="F_Pick2Join" isMarkerVisible="true">
+        <dc:Bounds x="718.0" y="229.0" width="54" height="54"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="684" y="288" width="122" height="37"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="fulfillment_flow_01_di" bpmnElement="fulfillment_flow_01">
+        <di:waypoint x="166" y="112"/>
+        <di:waypoint x="269" y="112"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_02_di" bpmnElement="fulfillment_flow_02">
+        <di:waypoint x="420" y="112"/>
+        <di:waypoint x="518" y="112"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_03_di" bpmnElement="fulfillment_flow_03">
+        <di:waypoint x="572" y="112"/>
+        <di:waypoint x="633" y="112"/>
+        <di:waypoint x="633" y="256"/>
+        <di:waypoint x="718" y="256"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="620" y="234" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_04_di" bpmnElement="fulfillment_flow_04">
+        <di:waypoint x="572" y="112"/>
+        <di:waypoint x="718" y="112"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="590" y="90" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_05_di" bpmnElement="fulfillment_flow_05">
+        <di:waypoint x="745" y="139"/>
+        <di:waypoint x="745" y="229"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_06_di" bpmnElement="fulfillment_flow_06">
+        <di:waypoint x="772" y="256"/>
+        <di:waypoint x="869" y="256"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_07_di" bpmnElement="fulfillment_flow_07">
+        <di:waypoint x="772" y="112"/>
+        <di:waypoint x="1047" y="112"/>
+        <di:waypoint x="1047" y="544"/>
+        <di:waypoint x="1269" y="544"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_08_di" bpmnElement="fulfillment_flow_08">
+        <di:waypoint x="1020" y="256"/>
+        <di:waypoint x="1040" y="256"/>
+        <di:waypoint x="1040" y="400"/>
+        <di:waypoint x="1069" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_09_di" bpmnElement="fulfillment_flow_09">
+        <di:waypoint x="1220" y="400"/>
+        <di:waypoint x="1318" y="400"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_10_di" bpmnElement="fulfillment_flow_10">
+        <di:waypoint x="1372" y="400"/>
+        <di:waypoint x="1435" y="400"/>
+        <di:waypoint x="1435" y="355"/>
+        <di:waypoint x="1524" y="355"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1424" y="333" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_11_di" bpmnElement="fulfillment_flow_11">
+        <di:waypoint x="1372" y="400"/>
+        <di:waypoint x="1433" y="400"/>
+        <di:waypoint x="1433" y="435"/>
+        <di:waypoint x="1518" y="435"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1420" y="413" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_12_di" bpmnElement="fulfillment_flow_12">
+        <di:waypoint x="1572" y="435"/>
+        <di:waypoint x="1857" y="435"/>
+        <di:waypoint x="1857" y="832"/>
+        <di:waypoint x="2069" y="832"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1659" y="413" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_13_di" bpmnElement="fulfillment_flow_13">
+        <di:waypoint x="1572" y="435"/>
+        <di:waypoint x="1612" y="435"/>
+        <di:waypoint x="1612" y="256"/>
+        <di:waypoint x="1669" y="256"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1569" y="323" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_14_di" bpmnElement="fulfillment_flow_14">
+        <di:waypoint x="1820" y="256"/>
+        <di:waypoint x="1861" y="256"/>
+        <di:waypoint x="1861" y="544"/>
+        <di:waypoint x="1918" y="544"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1818" y="378" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_15_di" bpmnElement="fulfillment_flow_15">
+        <di:waypoint x="1420" y="544"/>
+        <di:waypoint x="1669" y="544"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_16_di" bpmnElement="fulfillment_flow_16">
+        <di:waypoint x="1820" y="544"/>
+        <di:waypoint x="1918" y="544"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1814" y="522" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_17_di" bpmnElement="fulfillment_flow_17">
+        <di:waypoint x="1972" y="544"/>
+        <di:waypoint x="2069" y="544"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_18_di" bpmnElement="fulfillment_flow_18">
+        <di:waypoint x="2220" y="544"/>
+        <di:waypoint x="2240" y="544"/>
+        <di:waypoint x="2240" y="688"/>
+        <di:waypoint x="2269" y="688"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_19_di" bpmnElement="fulfillment_flow_19">
+        <di:waypoint x="2420" y="688"/>
+        <di:waypoint x="2518" y="688"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_20_di" bpmnElement="fulfillment_flow_20">
+        <di:waypoint x="2572" y="688"/>
+        <di:waypoint x="2635" y="688"/>
+        <di:waypoint x="2635" y="652"/>
+        <di:waypoint x="2724" y="652"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2624" y="630" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_21_di" bpmnElement="fulfillment_flow_21">
+        <di:waypoint x="2572" y="688"/>
+        <di:waypoint x="2612" y="688"/>
+        <di:waypoint x="2612" y="832"/>
+        <di:waypoint x="2669" y="832"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2569" y="738" width="110" height="19"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_22_di" bpmnElement="fulfillment_flow_22">
+        <di:waypoint x="2820" y="832"/>
+        <di:waypoint x="2918" y="832"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_23_di" bpmnElement="fulfillment_flow_23">
+        <di:waypoint x="2220" y="832"/>
+        <di:waypoint x="2255" y="832"/>
+        <di:waypoint x="2255" y="876"/>
+        <di:waypoint x="2870" y="876"/>
+        <di:waypoint x="2870" y="832"/>
+        <di:waypoint x="2918" y="832"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_24_di" bpmnElement="fulfillment_flow_24">
+        <di:waypoint x="2972" y="832"/>
+        <di:waypoint x="3069" y="832"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fulfillment_flow_25_di" bpmnElement="fulfillment_flow_25">
+        <di:waypoint x="3220" y="832"/>
+        <di:waypoint x="3324" y="832"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
