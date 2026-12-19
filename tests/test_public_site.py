@@ -34,6 +34,10 @@ class PublicSiteTest(unittest.TestCase):
         self.assertTrue(catalog["products"])
         for product in catalog["products"]:
             self.assertEqual(product["path"], f"/Store/Detail/0/{product['id']}")
+    def test_studio_catalog_renderer_uses_public_host(self):
+        script = next((SITE / "assets").glob("map-*.js")).read_text(encoding="utf-8")
+        self.assertIn('https://panel.eways.co', script)
+        self.assertNotIn('https://org.eways.co', script)
 
 if __name__=="__main__":
     unittest.main()
