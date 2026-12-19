@@ -1,0 +1,4 @@
+
+#networkCallout{display:none;margin:1rem auto 1.5rem;padding:1rem 1.2rem;border:1px solid #b9ceda;border-inline-start:4px solid #11678b;background:#f3f7fa;color:#2d4b5c;max-width:1480px;text-align:start}
+#process:not([hidden])+ #networkCallout{display:block}
+#networkCallout a{color:#084f74;font-weight:750;font-size:1.04rem;text-decoration-thickness:.08em;text-underline-offset:.25em} #networkCallout p{margin:.25rem 0 0;font-size:.9rem}

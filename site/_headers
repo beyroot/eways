@@ -12,3 +12,7 @@
   X-Eways-Motion: r09m5
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+/network/
+  Cache-Control: no-cache
+  X-Eways-Atlas: network-01
