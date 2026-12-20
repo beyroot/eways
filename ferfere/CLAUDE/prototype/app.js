@@ -275,7 +275,59 @@
   }
 
   /* ---------- render ---------- */
+  /* ---------- desktop category tabs + mega menu ---------- */
+  const CAT_SECTION = { "گوشی موبایل": "گوشی موبایل", "هدفون و هندزفری": "هدفون بی سیم", "پاوربانک": "پاوربانک", "ساعت هوشمند": "ساعت هوشمند", "قاب گوشی": "قاب گوشی موبایل" };
+  const BLADE = ["var(--sky-deep)", "var(--pom-deep)", "var(--blade-2)", "var(--blade-3)"];
+  const catUrl = (path) => "https://ferfere.com" + path;
+  const catNav = $("#catnav"), mega = $("#mega");
+  const wide = window.matchMedia("(min-width: 900px)");
+  let megaFeed = null, megaAt = -1, megaTimer = 0;
+  if (catNav) {
+    const dealsLabel = catNav.dataset.deals === "#gifts" ? "هدیه‌های جشنواره" : "تخفیف‌های امروز";
+    catNav.innerHTML =
+      `<li><button type="button" class="all" aria-expanded="false" aria-controls="mega" data-i="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>همهٔ دسته‌ها</button></li>` +
+      CATS.map(([name, ic, path], i) => `<li><a href="${esc(catUrl(path))}" data-i="${i}" style="--c:${BLADE[i % 4]}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg>${name}</a></li>`).join("") +
+      `<li class="deal-li"><a class="deal" href="${esc(catNav.dataset.deals)}">${dealsLabel}</a></li>`;
+  }
+  const megaHTML = (i) => {
+    const [name, ic, path] = CATS[i];
+    const sec = CAT_SECTION[name];
+    const rows = megaFeed && sec ? megaFeed.rows.filter((r) => r[1] === sec && r[5] > 0).sort((a, b) => offPct(b) - offPct(a)).slice(0, 4) : [];
+    const icon = (c) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c]}</svg>`;
+    const list = `<ul class="mega-cats">${CATS.map(([n, c, p], k) =>
+      `<li><a href="${esc(catUrl(p))}" data-m="${k}" style="--c:${BLADE[k % 4]}"${k === i ? ' aria-current="true"' : ""}>${icon(c)}${n}</a></li>`).join("")}</ul>`;
+    const body = rows.length
+      ? `<div class="mega-grid">${rows.map((r) => `<a class="mega-item" style="--c:${BLADE[i % 4]}" href="${esc(megaFeed.productBase + r[3])}"><span class="pic">${img(megaFeed, r) || icon(ic)}</span><span class="nm">${esc(r[2])}</span><b>${fa(r[5])} تومان</b></a>`).join("")}</div>`
+      : `<div class="mega-empty">${icon(ic)}<p>همهٔ مدل‌های ${name} با قیمت عمده و ارسال همان‌روز تهران.</p><a href="${esc(catUrl(path))}">دیدن ${name}</a></div>`;
+    return list + `<div class="mega-body"><div class="mega-head"><h3>${rows.length ? "پرتخفیف‌ترین‌های " + name : name}</h3><a href="${esc(catUrl(path))}">همهٔ ${name}</a></div>${body}</div>`;
+  };
+  const openMega = (i) => {
+    if (!mega || !wide.matches) return;
+    clearTimeout(megaTimer);
+    if (megaAt !== i) { mega.innerHTML = megaHTML(i); megaAt = i; }
+    mega.hidden = false;
+    catNav.querySelectorAll("a[data-i]").forEach((el) => el.setAttribute("aria-expanded", String(Number(el.dataset.i) === i)));
+    catNav.querySelector(".all").setAttribute("aria-expanded", "true");
+  };
+  const closeMega = (now) => {
+    clearTimeout(megaTimer);
+    const go = () => { if (!mega) return; mega.hidden = true; megaAt = -1; catNav.querySelectorAll("[aria-expanded]").forEach((el) => el.setAttribute("aria-expanded", "false")); };
+    now ? go() : (megaTimer = setTimeout(go, 220));
+  };
+  if (catNav && mega) {
+    const navBox = catNav.parentElement;
+    catNav.addEventListener("mouseover", (e) => { const a = e.target.closest("a[data-i]"); if (a) { clearTimeout(megaTimer); megaTimer = setTimeout(() => openMega(Number(a.dataset.i)), 110); } });
+    catNav.addEventListener("focusin", (e) => { const a = e.target.closest("a[data-i]"); if (a) openMega(Number(a.dataset.i)); });
+    catNav.querySelector(".all").addEventListener("click", () => (mega.hidden ? openMega(0) : closeMega(true)));
+    mega.addEventListener("mouseover", (e) => { clearTimeout(megaTimer); const a = e.target.closest("a[data-m]"); if (a && Number(a.dataset.m) !== megaAt) openMega(Number(a.dataset.m)); });
+    navBox.addEventListener("mouseleave", () => closeMega(false));
+    navBox.addEventListener("focusout", (e) => { if (!navBox.contains(e.relatedTarget)) closeMega(true); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !mega.hidden) { const back = catNav.querySelector(`a[data-i="${megaAt}"]`); closeMega(true); back && back.focus({ preventScroll: true }); } });
+    wide.addEventListener?.("change", () => closeMega(true));
+  }
+
   function render(feed, mode) {
+    megaFeed = feed;
     const rows = feed.rows.filter((r) => r[5] > 0);
     const when = new Date(feed.capturedAt).toLocaleString("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "medium", timeStyle: "short" });
     $$(".data-state[data-live]").forEach((s) => {

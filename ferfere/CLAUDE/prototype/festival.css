@@ -100,3 +100,7 @@ body{background:var(--paper)}
 /* support turns gold-candle */
 .support{background:var(--gold)}
 @media (prefers-reduced-motion:reduce){#snow{display:none}}
+
+/* festival tabs */
+[data-theme=festival] .catnav-row .deal{color:var(--pom)}
+[data-theme=festival] .mega-head a,[data-theme=festival] .mega-empty a{color:var(--pom)}
