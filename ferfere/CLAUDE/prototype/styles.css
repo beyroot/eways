@@ -41,7 +41,7 @@ svg .b0{fill:var(--blade-0)}svg .b1{fill:var(--blade-1)}svg .b2{fill:var(--blade
 @keyframes ticker{to{transform:translateX(50%)}}
 
 /* header */
-.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px var(--pad);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:center;padding:10px var(--pad);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none}
 .mark{width:36px;height:36px}
 .wordmark{font-weight:900;font-size:var(--t-xl);letter-spacing:-.01em}
@@ -57,7 +57,7 @@ svg .b0{fill:var(--blade-0)}svg .b1{fill:var(--blade-1)}svg .b2{fill:var(--blade
 .ghost:hover{background:var(--line)}
 .cart{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--white);border:1.5px solid var(--line)}
 @media (max-width:719px){
-  .top{grid-template-columns:auto auto;grid-template-areas:"brand actions" "search search"}
+  .top{grid-template-columns:auto auto 1fr;grid-template-areas:"menu brand actions" "search search search"}
   .brand{grid-area:brand}.top-actions{grid-area:actions;justify-self:end}.search{grid-area:search;max-width:none}
   .ghost{display:none}
 }
@@ -262,3 +262,50 @@ svg .b0{fill:var(--blade-0)}svg .b1{fill:var(--blade-1)}svg .b2{fill:var(--blade
 .spin-me{transform-box:fill-box;transform-origin:center}
 
 .proto-note{grid-column:1/-1;margin:8px 0 0;font-size:var(--t-xs);opacity:.75}
+
+/* ---------- v3: main menu ---------- */
+
+html:has(dialog[open]){overflow:hidden}
+html:has(dialog[open]) body{padding-right:var(--sbw,0)} /* the scrollbar's width, so the page does not jump */
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 18px;border:1.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:800 var(--t-s)/1 "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.menu-btn:hover{background:var(--ink);color:#fff}
+.menu-btn[hidden]{display:none}
+.menu-btn svg,.menu svg:not(.mark){width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.menu{position:fixed;inset:0 0 0 auto;margin:0;width:min(400px,88vw);height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:var(--white);color:var(--ink);overflow:hidden;border-start-end-radius:var(--r-l);border-end-end-radius:var(--r-l);transform:translateX(100%);transition:transform .38s var(--ease-wind),overlay .38s allow-discrete,display .38s allow-discrete}
+.menu[open]{display:flex;flex-direction:column;transform:none}
+@starting-style{.menu[open]{transform:translateX(100%)}}
+.menu::backdrop{background:rgba(22,19,63,.55)}
+.m-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.m-head h2{font-size:var(--t-l);font-weight:900;flex:1}
+.m-close{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:inherit;cursor:pointer}
+.m-close:hover{background:var(--line)}
+.m-scroll{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;padding:8px 10px}
+.m-list,.m-links,.m-subs{list-style:none;margin:0;padding:0}
+.m-row,.menu summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 8px;border-radius:var(--r-m);font-weight:700;text-decoration:none;cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";width:9px;height:9px;margin-inline:auto 6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ease-wind)}
+.menu details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.m-row:hover,.menu summary:hover{background:var(--paper)}
+.menu :focus-visible{outline-offset:-3px}
+.m-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--paper)}
+.m-row.featured{color:#C8173F}
+.m-body{padding:2px 58px 14px 8px}
+.m-subs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.m-subs a{display:flex;align-items:center;min-height:44px;font-size:var(--t-s);text-decoration:none}
+.m-subs a:hover,.m-links a:hover{text-decoration:underline}
+.m-all{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:var(--t-s);color:var(--sky-deep)}
+.m-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.m-pick p,.m-pick .btn{grid-column:1/-1;margin:0}
+.m-pick .btn{font-family:inherit;font-size:var(--t-m);cursor:pointer}
+.m-pick p{font-size:var(--t-s);color:var(--mute)}
+.m-pick label{display:grid;gap:4px;font-size:var(--t-xs);font-weight:700;min-width:0}
+.m-pick select{font:600 1rem/1.4 "Vazirmatn",Tahoma,sans-serif;color:inherit;min-height:46px;width:100%;padding:0 10px;border:1.5px solid var(--line);border-radius:var(--r-m);background:var(--white)}
+.m-links{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;padding:8px;border-top:1px solid var(--line)}
+.m-links a{display:flex;align-items:center;min-height:44px;font-size:var(--t-s);font-weight:600;text-decoration:none}
+.m-call{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 20px env(safe-area-inset-bottom);background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.menu .m-call:focus-visible{outline-color:#fff}
+@media (max-width:719px){
+  .menu-btn{grid-area:menu;width:44px;padding:0;justify-content:center}
+  .menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+@media (max-width:363px){.top .switch{display:none}} /* still reachable from the menu */

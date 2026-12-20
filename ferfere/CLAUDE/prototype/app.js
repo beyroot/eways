@@ -133,6 +133,10 @@
     bank: '<rect x="5" y="6" width="12" height="14" rx="2"/><path d="M17 11h2v4h-2M10 10l-2 4h4l-2 4"/>',
     speaker: '<rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="7" r="1.3"/>',
     health: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    glass: '<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="m9 12 6-6M9 17l6-6"/>',
+    pods: '<rect x="4" y="5" width="16" height="14" rx="6"/><path d="M4 11h16M12 14.5h.01"/>',
+    laptop: '<rect x="5" y="4.5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19"/>',
+    home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z"/>',
     gift: '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9Zm0 0c2-4 6-4 6-1.5S14 9 12 9Z"/>',
   };
   const CATS = [
@@ -149,6 +153,69 @@
   ];
   if ($("#cats")) $("#cats").innerHTML = CATS.map(([name, ic, path]) =>
     `<li><a href="https://ferfere.com${path}"><span class="cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg></span>${name}</a></li>`).join("");
+
+  /* ---------- main menu: the eleven sections of ferfere.com (data/menu.js) in a side panel ---------- */
+  // Native <dialog>: focus trap, Esc and focus return come from the browser.
+  function buildMenu() {
+    const openers = $$("[data-menu-open]");
+    if (!window.FF_MENU || !window.HTMLDialogElement) { $$("button[data-menu-open]").forEach((b) => (b.hidden = true)); return; }
+    const SITE = "https://ferfere.com";
+    const festival = document.documentElement.dataset.theme === "festival";
+    const ico = (name) => `<span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg></span>`;
+    const picker = (s, i) => `
+      <form class="m-pick" data-pick="${i}">
+        <p>مدل گوشی‌ات را انتخاب کن</p>
+        <label>برند<select data-brand>${s.models.map((b, k) => `<option value="${k}">${esc(b[0])}</option>`).join("")}</select></label>
+        <label>سری<select data-series></select></label>
+        <button class="btn primary" type="submit">دیدن کالاها</button>
+      </form>`;
+    const section = (s, i) => (s.subs || s.models) ? `
+      <li><details name="ff-menu"><summary>${ico(s.icon)}<span>${esc(s.name)}</span></summary>
+        <div class="m-body">${s.models ? picker(s, i) : `<ul class="m-subs">${s.subs.map(([t, p]) => `<li><a href="${esc(SITE + p)}">${esc(t)}</a></li>`).join("")}</ul>`}
+          <a class="m-all" href="${esc(SITE + s.path)}">همهٔ کالاهای ${esc(s.name)}</a></div>
+      </details></li>` : `
+      <li><a class="m-row${s.featured ? " featured" : ""}" href="${esc(SITE + s.path)}">${ico(s.icon)}<span>${esc(s.name)}</span></a></li>`;
+
+    const dlg = document.createElement("dialog");
+    dlg.id = "menu";
+    dlg.className = "menu";
+    dlg.setAttribute("aria-labelledby", "menu-title");
+    dlg.innerHTML = `
+      <div class="m-head">
+        <svg class="mark" viewBox="-110 -110 220 220" aria-hidden="true"><use href="#pinwheel"/></svg>
+        <h2 id="menu-title">منوی فرفره</h2>
+        <button type="button" class="m-close" aria-label="بستن منو" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <nav class="m-scroll" aria-label="منوی اصلی">
+        <ul class="m-list">${window.FF_MENU.map(section).join("")}</ul>
+        <ul class="m-links">
+          <li><a href="${SITE}/login">ورود یا ثبت‌نام</a></li>
+          <li><a href="${SITE}/order/history">پیگیری سفارش</a></li>
+          <li><a href="${SITE}/posting-methods">روش‌های ارسال</a></li>
+          <li><a href="${festival ? "index.html" : "festival.html"}">${festival ? "نسخهٔ اصلی" : "نسخهٔ جشنواره"}</a></li>
+        </ul>
+      </nav>
+      <a class="m-call" href="tel:+98216424">پشتیبانی <b dir="ltr">021 6424</b></a>`;
+    document.body.append(dlg);
+
+    $$(".m-pick", dlg).forEach((f) => {
+      const { models, path } = window.FF_MENU[+f.dataset.pick];
+      const brand = $("[data-brand]", f), series = $("[data-series]", f);
+      const fill = () => {
+        const b = models[+brand.value];
+        series.innerHTML = `<option value="${esc(b[1])}">همهٔ مدل‌ها</option>` + b[2].map(([t, p]) => `<option value="${esc(p)}">${esc(t)}</option>`).join("");
+      };
+      brand.addEventListener("change", fill); fill();
+      f.addEventListener("submit", (e) => { e.preventDefault(); location.href = SITE + (series.value || path); });
+    });
+
+    const state = (on) => openers.forEach((b) => b.matches("button") && b.setAttribute("aria-expanded", String(on)));
+    openers.forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); document.documentElement.style.setProperty("--sbw", innerWidth - document.documentElement.clientWidth + "px"); dlg.showModal(); state(true); }));
+    $(".m-close", dlg).addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // the backdrop
+    dlg.addEventListener("close", () => state(false));
+  }
+  buildMenu();
 
   /* ---------- products ---------- */
   const SECTION_ICON = { "هدفون بی سیم": "buds", "گوشی موبایل": "phone", "پاوربانک": "bank", "ساعت هوشمند": "watch", "قاب گوشی موبایل": "case", "ابزار سلامت": "health" };
