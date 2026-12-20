@@ -1,29 +1,30 @@
-/* Ferfere homepage prototype. Live data: GET /api/live (tools/serve.mjs, read-only proxy to ferfere.com).
-   Fallback: window.FF_SNAPSHOT (data/snapshot.js). No numbers are invented: every price shown comes from one of those two. */
+/* Ferfere homepage prototype — shared by index.html (main) and festival.html (Yalda + Christmas sale).
+   Live data: GET /api/live (tools/serve.mjs, read-only proxy to ferfere.com). Fallback: window.FF_SNAPSHOT.
+   No numbers are invented: every price, discount and "from" figure is computed from one of those two sources. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fa = (n) => Number(n).toLocaleString("fa-IR");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  /* ---------- Tehran time ---------- */
+  function tehran(date = new Date()) {
+    const p = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tehran", hour12: false, weekday: "short", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(date);
+    const g = (t) => p.find((x) => x.type === t).value;
+    return { wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(g("weekday")), y: +g("year"), mo: +g("month"), d: +g("day"), h: +g("hour") % 24, m: +g("minute") };
+  }
 
   /* ---------- same-day delivery clock (rules from ferfere.com/posting-methods) ---------- */
-  // Sat–Wed: orders before 16:00 arrive the same day. Thu: before 12:00. Fri: no delivery.
-  // Official holidays are not known to this prototype (see docs/deep-dive.md, open questions).
-  const CUTOFF = { 6: 16, 0: 16, 1: 16, 2: 16, 3: 16, 4: 12, 5: null }; // JS getDay(): 0=Sun … 6=Sat
+  // Sat–Wed: orders before 16:00 arrive the same day. Thu: before 12:00. Fri: no delivery. Holidays: unknown here.
+  const CUTOFF = { 6: 16, 0: 16, 1: 16, 2: 16, 3: 16, 4: 12, 5: null };
   const DAY = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
-  function tehranNow() {
-    const p = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tehran", hour12: false, weekday: "short", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(new Date());
-    const get = (t) => p.find((x) => x.type === t).value;
-    const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
-    return { wd, h: +get("hour") % 24, m: +get("minute"), s: +get("second") };
-  }
   function tickClock() {
     const el = $("#clock");
-    const t = tehranNow();
-    const cut = CUTOFF[t.wd];
-    const nowMin = t.h * 60 + t.m;
-    if (cut !== null && nowMin < cut * 60) {
-      const left = cut * 60 - nowMin;
-      const hh = Math.floor(left / 60), mm = left % 60;
+    if (!el) return;
+    const t = tehran(), cut = CUTOFF[t.wd], now = t.h * 60 + t.m;
+    if (cut !== null && now < cut * 60) {
+      const left = cut * 60 - now, hh = Math.floor(left / 60), mm = left % 60;
       el.classList.remove("closed");
       el.innerHTML = `ارسال همان‌روز تهران: <b>${hh ? fa(hh) + " ساعت و " : ""}${fa(mm)} دقیقه</b> فرصت داری`;
     } else {
@@ -33,15 +34,43 @@
       el.textContent = `سفارش‌های الان ${DAY[d]} تحویل می‌شوند`;
     }
   }
-  tickClock();
-  setInterval(tickClock, 20000);
+
+  /* ---------- festival countdowns: Yalda night (30 Azar 1405 = 21 Dec 2026) and Christmas ---------- */
+  const EVENTS = [
+    { name: "شب یلدا", at: Date.UTC(2026, 11, 21, 13, 25) }, // ~16:55 Tehran, sunset
+    { name: "کریسمس", at: Date.UTC(2026, 11, 24, 20, 30) },  // 25 Dec 00:00 Tehran
+  ];
+  function tickFestival() {
+    const box = $("#fest-count");
+    if (!box) return;
+    const now = Date.now();
+    const ev = EVENTS.find((e) => e.at > now);
+    const note = $("#gift-note");
+    if (!ev) { box.innerHTML = '<span class="cd-label">جشنواره در جریان است</span>'; return; }
+    const s = Math.floor((ev.at - now) / 1000);
+    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+    const cell = (v, l) => `<span class="cd"><b>${fa(String(v).padStart(2, "0"))}</b><small>${l}</small></span>`;
+    box.innerHTML = `<span class="cd-label">تا ${ev.name}</span>${d ? cell(d, "روز") : ""}${cell(h, "ساعت")}${cell(m, "دقیقه")}`;
+    if (!note) return;
+    if (ev.name === "شب یلدا") {
+      const t = tehran(), cut = CUTOFF[t.wd], nowMin = t.h * 60 + t.m;
+      const yaldaDay = t.mo === 12 && t.d === 21;
+      note.textContent = yaldaDay && cut !== null && nowMin < cut * 60
+        ? "هدیه‌ای که تا ساعت ۱۶ امروز سفارش بدهی، قبل از شب یلدا در تهران می‌رسد."
+        : "سفارش‌های تهران تا ساعت ۱۶ دوشنبه ۳۰ آذر، قبل از شب یلدا می‌رسند.";
+    } else {
+      note.textContent = "سفارش‌های تهران تا ساعت ۱۶ هر روز کاری، همان روز می‌رسند.";
+    }
+  }
+  tickClock(); tickFestival();
+  setInterval(() => { tickClock(); tickFestival(); }, 20000);
 
   /* ---------- ticker: duplicate content for a seamless loop ---------- */
   const tr = $(".ticker-track");
-  tr.innerHTML += tr.innerHTML;
+  if (tr) tr.innerHTML += tr.innerHTML;
 
-  /* ---------- pinwheel: spins with scroll, points at the promise you hover ---------- */
-  const wheel = $("#wheel");
+  /* ---------- pinwheels: spin with scroll; the hero one points at the promise you hover ---------- */
+  const wheels = $$(".spin-me");
   let angle = 0, velocity = 0.35, last = scrollY, target = null;
   function spin() {
     const dy = scrollY - last; last = scrollY;
@@ -49,24 +78,47 @@
       velocity += (0.35 + Math.min(Math.abs(dy), 80) * 0.12 - velocity) * 0.08;
       angle = (angle + velocity) % 360;
     } else {
-      const diff = ((target - angle + 540) % 360) - 180;
-      angle += diff * 0.12;
+      angle += (((target - angle + 540) % 360) - 180) * 0.12;
     }
-    wheel.style.transform = `rotate(${angle}deg)`;
+    wheels.forEach((w, i) => (w.style.transform = `rotate(${i % 2 ? -angle * 1.4 : angle}deg)`));
     requestAnimationFrame(spin);
   }
   if (!reduce) requestAnimationFrame(spin);
-  document.querySelectorAll(".promise").forEach((card) => {
+  const hero = $("#wheel");
+  $$(".promise").forEach((card) => {
     const i = +card.dataset.blade;
     const on = () => {
-      target = -i * 90 + 45; // bring the blade to the top-right
-      wheel.classList.add("focus");
-      wheel.querySelectorAll("path").forEach((p, k) => p.classList.toggle("on", k === i));
+      target = -i * 90 + 45;
+      hero?.classList.add("focus");
+      hero?.querySelectorAll("path").forEach((p, k) => p.classList.toggle("on", k === i));
     };
-    const off = () => { target = null; wheel.classList.remove("focus"); };
+    const off = () => { target = null; hero?.classList.remove("focus"); };
     card.addEventListener("pointerenter", on); card.addEventListener("pointerleave", off);
     card.addEventListener("focusin", on); card.addEventListener("focusout", off);
   });
+
+  /* ---------- snow (festival only): a light canvas, off with reduced motion ---------- */
+  const snow = $("#snow");
+  if (snow && !reduce) {
+    const ctx = snow.getContext("2d");
+    let W, H, flakes;
+    const size = () => {
+      const k = devicePixelRatio || 1;
+      W = snow.width = snow.offsetWidth * k; H = snow.height = snow.offsetHeight * k;
+      flakes = Array.from({ length: Math.round(W / (16 * k)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 2 + .6) * k, v: (Math.random() * .6 + .25) * k, s: Math.random() * 6 }));
+    };
+    size(); addEventListener("resize", size);
+    (function fall(t) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,247,240,.8)";
+      for (const f of flakes) {
+        f.y += f.v; f.x += Math.sin(t / 1400 + f.s) * .4;
+        if (f.y > H) { f.y = -4; f.x = Math.random() * W; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(fall);
+    })(0);
+  }
 
   /* ---------- categories (real category pages on ferfere.com) ---------- */
   const ICON = {
@@ -80,6 +132,8 @@
     mouse: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v3"/>',
     bank: '<rect x="5" y="6" width="12" height="14" rx="2"/><path d="M17 11h2v4h-2M10 10l-2 4h4l-2 4"/>',
     speaker: '<rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="7" r="1.3"/>',
+    health: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    gift: '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9Zm0 0c2-4 6-4 6-1.5S14 9 12 9Z"/>',
   };
   const CATS = [
     ["گوشی موبایل", "phone", "/category/گوشی-موبایل"],
@@ -93,65 +147,179 @@
     ["ماوس", "mouse", "/category/ماوس"],
     ["اسپیکر", "speaker", "/search?q=" + encodeURIComponent("اسپیکر")],
   ];
-  $("#cats").innerHTML = CATS.map(([name, ic, path]) =>
+  if ($("#cats")) $("#cats").innerHTML = CATS.map(([name, ic, path]) =>
     `<li><a href="https://ferfere.com${path}"><span class="cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg></span>${name}</a></li>`).join("");
 
   /* ---------- products ---------- */
-  const SECTION_ICON = { "هدفون بی سیم": "buds", "گوشی موبایل": "phone", "پاوربانک": "bank", "ساعت هوشمند": "watch", "قاب گوشی موبایل": "case" };
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const SECTION_ICON = { "هدفون بی سیم": "buds", "گوشی موبایل": "phone", "پاوربانک": "bank", "ساعت هوشمند": "watch", "قاب گوشی موبایل": "case", "ابزار سلامت": "health" };
+  const iconFor = (sec) => ICON[SECTION_ICON[sec] || "gift"];
+  const offPct = (r) => (r[6] > r[5] ? r[7] || Math.round((1 - r[5] / r[6]) * 100) : 0);
+  const img = (feed, r) => `<img src="${esc(feed.imageBase + r[4])}" alt="" loading="lazy" decoding="async" width="320" height="320" onerror="this.remove()">`;
+  const ph = (sec, stroke = "#16133F") => `<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.4" aria-hidden="true">${iconFor(sec)}</svg>`;
 
   function card(r, feed) {
-    const [id, sec, name, slug, img, price, old, off] = r;
-    const showOld = old > price; // the source sometimes lists an "old" price below the current one; hide it then
-    const pct = showOld ? off || Math.round((1 - price / old) * 100) : 0;
-    const ph = `<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="#16133F" stroke-width="1.4">${ICON[SECTION_ICON[sec] || "bank"]}</svg>`;
+    const [id, sec, name, slug, , price, old] = r;
+    const pct = offPct(r);
     return `<li><a class="card" href="${esc(feed.productBase + slug)}" data-id="${esc(id)}">
-      <div class="pic">${pct ? `<span class="off">٪${fa(pct)}</span>` : ""}
-        ${ph}<img src="${esc(feed.imageBase + img)}" alt="" loading="lazy" decoding="async" width="320" height="320" onerror="this.remove()">
-      </div>
+      <div class="pic">${pct ? `<span class="off">٪${fa(pct)}</span>` : ""}${ph(sec)}${img(feed, r)}</div>
       <div class="body">
         <h3>${esc(name)}</h3>
         <span class="fast">پیک همان‌روز تهران</span>
         <div class="price">
-          ${showOld ? `<span class="was">${fa(old)}</span>` : ""}
+          ${old > price ? `<span class="was">${fa(old)}</span>` : ""}
           <span class="now">${fa(price)}<small>تومان</small></span>
         </div>
       </div></a></li>`;
   }
+  const skeletons = (n) => Array.from({ length: n }, () => '<li class="skeleton" aria-hidden="true"></li>').join("");
+  $$(".rail[data-fill]").forEach((u) => (u.innerHTML = skeletons(6)));
 
-  function skeletons(n) { return Array.from({ length: n }, () => '<li class="skeleton" aria-hidden="true"></li>').join(""); }
-  $("#rail-deals").innerHTML = skeletons(6);
+  /* ---------- showcase banners: built from real products of each section ---------- */
+  const SHOWS = [
+    { sec: "پاوربانک", title: "شارژ همراهت، همیشه پر.", text: "پاوربانک‌های ۱۰ تا ۵۰ هزار میلی‌آمپر، با پیک همان‌روز.", path: "/category/پاوربانک", tone: "s0" },
+    { sec: "ساعت هوشمند", title: "ساعتی که پا به پایت می‌آید.", text: "از اپل‌واچ تا مچ‌بند شیائومی، این هفته در فرفره.", path: "/category/خرید-ساعت-و-مچ-بند-هوشمند", tone: "s2" },
+    { sec: "هدفون بی سیم", title: "صدا، بدون سیم.", text: "ایرپاد، انکر، یوگرین و مدل‌های اقتصادی.", path: "/category/هدفون-هدست-هندزفری", tone: "s1" },
+  ];
+  function buildShowcase(feed, groups) {
+    const box = $("#showcase");
+    if (!box) return;
+    const slides = SHOWS.filter((s) => groups[s.sec]?.length).map((s, i) => {
+      const rows = groups[s.sec];
+      const min = Math.min(...rows.map((r) => r[5]));
+      const maxOff = Math.max(0, ...rows.map(offPct));
+      const top = [...rows].sort((a, b) => offPct(b) - offPct(a)).slice(0, 3);
+      return `<article class="slide ${s.tone}" aria-roledescription="اسلاید" aria-label="${esc(s.sec)}">
+        <div class="slide-copy">
+          <h3>${s.title}</h3>
+          <p>${s.text}</p>
+          <p class="slide-facts"><span>از <b>${fa(min)}</b> تومان</span>${maxOff ? `<span>تا <b>٪${fa(maxOff)}</b> تخفیف</span>` : ""}</p>
+          <a class="btn light" href="https://ferfere.com${s.path}">دیدن همه</a>
+        </div>
+        <div class="slide-stage" aria-hidden="true">
+          <svg class="slide-blade spin-me" viewBox="-110 -110 220 220"><use href="#pinwheel"/></svg>
+          ${top.map((r, k) => `<figure class="float f${k}">${ph(s.sec)}${img(feed, r)}</figure>`).join("")}
+        </div>
+      </article>`;
+    });
+    box.innerHTML = `<div class="slides" tabindex="0" aria-label="ویترین، با فلش‌ها ورق بزن">${slides.join("")}</div>
+      <div class="dots" role="tablist" aria-label="اسلایدهای ویترین">${slides.map((_, i) => `<button role="tab" aria-label="اسلاید ${fa(i + 1)}" data-i="${i}"></button>`).join("")}</div>`;
+    const track = $(".slides", box), dots = $$(".dots button", box);
+    let i = 0, timer;
+    const mark = () => dots.forEach((d, k) => d.setAttribute("aria-selected", k === i));
+    const go = (n, smooth = true) => {
+      i = (n + slides.length) % slides.length;
+      track.scrollTo({ left: -i * track.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto" });
+      mark();
+    };
+    const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(i + 1), 6500); };
+    dots.forEach((d) => d.addEventListener("click", () => { go(+d.dataset.i); restart(); }));
+    track.addEventListener("scroll", () => {
+      const n = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
+      if (n !== i) { i = n; mark(); }
+    }, { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { go(i + 1); restart(); }
+      if (e.key === "ArrowRight") { go(i - 1); restart(); }
+    });
+    box.addEventListener("pointerenter", () => clearInterval(timer));
+    box.addEventListener("pointerleave", restart);
+    box.addEventListener("focusin", () => clearInterval(timer));
+    go(0, false); restart();
+    wheels.push(...$$(".spin-me", box));
+  }
 
+  /* ---------- festival: gift price bands and the Yalda fal ---------- */
+  const BANDS = [
+    { id: "b1", label: "هدیه زیر ۵ میلیون", test: (p) => p < 5e6 },
+    { id: "b2", label: "۵ تا ۲۰ میلیون", test: (p) => p >= 5e6 && p < 2e7 },
+    { id: "b3", label: "هدیهٔ ویژه، بالای ۲۰ میلیون", test: (p) => p >= 2e7 },
+  ];
+  function buildBands(feed, rows) {
+    const tabs = $("#band-tabs"), rail = $("#band-rail");
+    if (!tabs || !rail) return;
+    const pick = (b) => {
+      const list = rows.filter((r) => b.test(r[5])).sort((a, c) => offPct(c) - offPct(a)).slice(0, 12);
+      rail.innerHTML = list.map((r) => card(r, feed)).join("") || '<li class="empty">کالایی در این بازه نیست.</li>';
+      $$("button", tabs).forEach((t) => t.setAttribute("aria-selected", t.dataset.id === b.id));
+    };
+    tabs.innerHTML = BANDS.map((b) => `<button role="tab" data-id="${b.id}">${b.label} <small>${fa(rows.filter((r) => b.test(r[5])).length)} کالا</small></button>`).join("");
+    $$("button", tabs).forEach((t) => t.addEventListener("click", () => pick(BANDS.find((b) => b.id === t.dataset.id))));
+    pick(BANDS[0]);
+  }
+  // Couplets from the Divan of Hafez (public domain). The suggested gift is a real discounted product.
+  const FAL = [
+    ["یوسف گم‌گشته بازآید به کنعان غم مخور", "کلبهٔ احزان شود روزی گلستان غم مخور"],
+    ["بیا تا گل برافشانیم و می در ساغر اندازیم", "فلک را سقف بشکافیم و طرحی نو دراندازیم"],
+    ["الا یا ایها الساقی ادر کاسا و ناولها", "که عشق آسان نمود اول ولی افتاد مشکل‌ها"],
+    ["صبا به لطف بگو آن غزال رعنا را", "که سر به کوه و بیابان تو داده‌ای ما را"],
+    ["دوش دیدم که ملائک در میخانه زدند", "گل آدم بسرشتند و به پیمانه زدند"],
+  ];
+  function buildFal(feed, rows) {
+    const btn = $("#fal-btn"), out = $("#fal-out");
+    if (!btn || !out) return;
+    const gifts = rows.filter((r) => offPct(r) > 0);
+    btn.addEventListener("click", () => {
+      const [a, b] = FAL[Math.floor(Math.random() * FAL.length)];
+      const g = gifts[Math.floor(Math.random() * gifts.length)];
+      out.hidden = false;
+      out.classList.remove("open"); void out.offsetWidth; out.classList.add("open");
+      out.innerHTML = `<blockquote><p>${a}</p><p>${b}</p><cite>حافظ</cite></blockquote>
+        ${g ? `<a class="fal-gift" href="${esc(feed.productBase + g[3])}">
+          <span class="fal-pic">${ph(g[1], "#160B24")}${img(feed, g)}</span>
+          <span><small>هدیهٔ پیشنهادی فالت</small><b>${esc(g[2])}</b><em>${fa(g[5])} تومان، ٪${fa(offPct(g))} تخفیف</em></span></a>` : ""}`;
+      btn.textContent = "یک فال دیگر";
+    });
+  }
+
+  /* ---------- render ---------- */
   function render(feed, mode) {
     const rows = feed.rows.filter((r) => r[5] > 0);
-    const state = $("#data-state");
     const when = new Date(feed.capturedAt).toLocaleString("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "medium", timeStyle: "short" });
-    state.className = "data-state " + (mode === "live" ? "live" : "snap");
-    state.textContent = mode === "live" ? `قیمت‌های زنده از فرفره، ${when}` : `قیمت‌های ثبت‌شده از فرفره، ${when}`;
+    $$(".data-state[data-live]").forEach((s) => {
+      s.className = "data-state " + (mode === "live" ? "live" : "snap");
+      s.textContent = mode === "live" ? `قیمت‌های زنده از فرفره، ${when}` : `قیمت‌های ثبت‌شده از فرفره، ${when}`;
+    });
 
-    const deals = rows.filter((r) => r[6] > r[5]).sort((a, b) => (1 - a[5] / a[6]) < (1 - b[5] / b[6]) ? 1 : -1).slice(0, 12);
-    $("#rail-deals").innerHTML = deals.map((r) => card(r, feed)).join("");
+    const discounted = rows.filter((r) => r[6] > r[5]);
+    const deals = [...discounted].sort((a, b) => offPct(b) - offPct(a)).slice(0, 12);
+    $$(".rail[data-fill=deals]").forEach((u) => (u.innerHTML = deals.map((r) => card(r, feed)).join("")));
+    const maxOff = Math.max(0, ...rows.map(offPct));
+    $$("[data-max-off]").forEach((el) => (el.textContent = "٪" + fa(maxOff)));
+    $$("[data-count]").forEach((el) => (el.textContent = fa(discounted.length)));
 
     const order = [], groups = {};
     rows.forEach((r) => { const s = r[1] || "پیشنهادها"; if (!groups[s]) { groups[s] = []; order.push(s); } groups[s].push(r); });
-    $("#rails").innerHTML = order.map((s, i) => `
+    buildShowcase(feed, groups);
+    buildBands(feed, rows);
+    buildFal(feed, rows);
+    if ($("#rails")) $("#rails").innerHTML = order.map((s, i) => `
       <section class="rail-block" aria-labelledby="rail-${i}">
         <div class="rail-head"><h2 class="h-section" id="rail-${i}">${esc(s)}</h2></div>
         <ul class="rail">${groups[s].slice(0, 14).map((r) => card(r, feed)).join("")}</ul>
       </section>`).join("");
 
     // discount pulse: average discount per section, only from products that carry a real old price
-    const stats = order.map((s) => {
-      const d = groups[s].filter((r) => r[6] > r[5]).map((r) => (1 - r[5] / r[6]) * 100);
-      return { s, avg: d.length ? d.reduce((a, b) => a + b, 0) / d.length : 0, n: d.length, total: groups[s].length };
-    }).filter((x) => x.n).sort((a, b) => b.avg - a.avg);
-    const max = Math.max(...stats.map((x) => x.avg), 1);
     const bars = $("#bars");
-    bars.innerHTML = stats.map((x) => `<div class="bar"><span>${esc(x.s)}</span>
-      <span class="track"><span class="fill" style="width:${(x.avg / max) * 100}%"></span></span>
-      <span class="val">٪${fa(x.avg.toFixed(1))}</span></div>`).join("") +
-      `<p class="data-state">${fa(stats.reduce((a, x) => a + x.n, 0))} کالای تخفیف‌دار از ${fa(rows.length)} کالای صفحهٔ اصلی</p>`;
-    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { bars.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(bars);
+    if (bars) {
+      const stats = order.map((s) => {
+        const d = groups[s].filter((r) => r[6] > r[5]).map((r) => (1 - r[5] / r[6]) * 100);
+        return { s, avg: d.length ? d.reduce((a, b) => a + b, 0) / d.length : 0, n: d.length };
+      }).filter((x) => x.n).sort((a, b) => b.avg - a.avg);
+      const max = Math.max(...stats.map((x) => x.avg), 1);
+      bars.innerHTML = stats.map((x) => `<div class="bar"><span>${esc(x.s)}</span>
+        <span class="track"><span class="fill" style="width:${(x.avg / max) * 100}%"></span></span>
+        <span class="val">٪${fa(x.avg.toFixed(1))}</span></div>`).join("") +
+        `<p class="data-state">${fa(discounted.length)} کالای تخفیف‌دار از ${fa(rows.length)} کالای صفحهٔ اصلی</p>`;
+      new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { bars.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(bars);
+    }
+  }
+
+  /* one reveal, once, for blocks marked .reveal */
+  if (!reduce && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-reveal");
+    setTimeout(() => $$(".reveal").forEach((el) => el.classList.add("seen")), 4000); // never leave content hidden
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { threshold: .12 });
+    $$(".reveal").forEach((el) => io.observe(el));
   }
 
   async function load() {
@@ -165,7 +333,7 @@
       render(feed, "live");
     } catch {
       if (window.FF_SNAPSHOT) render(window.FF_SNAPSHOT, "snapshot");
-      else $("#data-state").textContent = "قیمت‌ها خوانده نشد. صفحه را دوباره باز کن.";
+      else $$(".data-state[data-live]").forEach((s) => (s.textContent = "قیمت‌ها خوانده نشد. صفحه را دوباره باز کن."));
     }
   }
   load();

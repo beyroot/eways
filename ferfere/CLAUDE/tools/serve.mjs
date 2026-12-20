@@ -31,6 +31,7 @@ createServer(async (req, res) => {
   }
   let path = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, "");
   if (!path || path.endsWith("/")) path += "index.html";
+  if (!extname(path)) path += ".html"; // /festival -> festival.html, same as the Cloudflare deploy
   const file = join(root, path);
   if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
   try {
