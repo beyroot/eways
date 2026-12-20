@@ -154,7 +154,10 @@
   const SECTION_ICON = { "هدفون بی سیم": "buds", "گوشی موبایل": "phone", "پاوربانک": "bank", "ساعت هوشمند": "watch", "قاب گوشی موبایل": "case", "ابزار سلامت": "health" };
   const iconFor = (sec) => ICON[SECTION_ICON[sec] || "gift"];
   const offPct = (r) => (r[6] > r[5] ? r[7] || Math.round((1 - r[5] / r[6]) * 100) : 0);
-  const img = (feed, r) => `<img src="${esc(feed.imageBase + r[4])}" alt="" loading="lazy" decoding="async" width="320" height="320" onerror="this.remove()">`;
+  const img = (feed, r) => {
+    const src = window.FF_IMG ? window.FF_IMG(r[4]) : (window.FF_IMG_BASE || feed.imageBase) + r[4];
+    return src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" width="320" height="320" onerror="this.remove()">` : "";
+  };
   const ph = (sec, stroke = "#16133F") => `<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.4" aria-hidden="true">${iconFor(sec)}</svg>`;
 
   function card(r, feed) {
@@ -326,6 +329,8 @@
     try {
       const ac = new AbortController();
       setTimeout(() => ac.abort(), 7000);
+      // the live proxy runs only on the local server (tools/serve.mjs) and the Cloudflare Worker
+      if (window.FF_STATIC) throw new Error("static host");
       const r = await fetch("/api/live", { signal: ac.signal });
       if (!r.ok) throw new Error(r.status);
       const feed = await r.json();
