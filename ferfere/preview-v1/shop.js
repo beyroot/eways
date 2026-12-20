@@ -14,14 +14,32 @@ const icons = {
 };
 const icon = type => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[type]}"/></svg>`;
 document.querySelectorAll('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
-const cats = [
-  ['موبایل','0-5','گوشی-موبایل','#e7efff'],
-  ['هدفون','1-5','هدفون-هدست-هندزفری','#ffecda'],
-  ['ساعت هوشمند','2-0','ساعت-هوشمند','#daf7f1'],
-  ['پاوربانک','3-0','پاوربانک','#f3eaff'],
-  ['اسپیکر','4-4','اسپیکر-2','#ffebed'],
-  ['لپ‌تاپ','5-1','لپ-تاپ','#e0f3ff']
-];
+const cats = snapshot.categories.map(c=>[c.label,c.imageId,c.slug,c.accent]);
+const {home, shipping:delivery, returns}=snapshot.services;
+const faNumber=new Intl.NumberFormat('fa-IR');
+const faDate=new Intl.DateTimeFormat('fa-IR',{timeZone:snapshot.timeZone,day:'numeric',month:'long',year:'numeric'});
+const faTime=new Intl.DateTimeFormat('fa-IR',{timeZone:snapshot.timeZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function dateText(iso,exact=false){
+ const d=new Date(iso);
+ return `<time datetime="${iso}">${faDate.format(d)}${exact?'، ساعت '+faTime.format(d)+' تهران':''}</time>`;
+}
+function offer(p,exact=false){
+ const priced=p.purchaseState==='purchase_control'&&Number.isSafeInteger(p.priceToman)&&p.priceToman>0&&p.variantKey&&p.sku;
+ const was=p.previousPriceToman>p.priceToman&&priced;
+ const price=priced?`<b class="money">${faNumber.format(p.priceToman)} <small>تومان</small></b>`:'<b class="noPrice">قیمت ثبت نشد</b>';
+ const state=priced?'امکان افزودن به سبد داشت':p.purchaseState==='unavailable'?'ناموجود بود':'وضعیت خرید نامشخص بود';
+ return `<span class="record">
+ <span class="variant">${p.color? p.color+' · '+p.warranty:'رنگ و گارانتی نامشخص'}</span>
+ <span class="before">${was? 'قیمت قبل <del>'+faNumber.format(p.previousPriceToman)+'</del> تومان':''}</span>
+ ${price}
+ <span class="stamp">نمونهٔ ثبت‌شده در ${dateText(p.retrievedAt,exact)}</span>
+ <span class="status ${priced?'':'inactive'}">${state}</span>
+ <span class="final">قیمت و موجودی نهایی در فرفره</span></span>`;
+}
+$('#sales').innerHTML=`<h3>پشتیبانی و فروش</h3><p>${home.hours}</p><a dir="ltr" href="tel:${home.salesPhone}">${home.salesPhone.replace(/\d/g,n=>'۰۱۲۳۴۵۶۷۸۹'[n])}</a> · <a dir="ltr" href="mailto:${home.email}">${home.email}</a>`;
+$('#returns').innerHTML=`<h3>خدمات پس از فروش</h3><p>${returns.hours}</p><a dir="ltr" href="tel:${returns.phone}">${returns.phone.replace(/\d/g,n=>'۰۱۲۳۴۵۶۷۸۹'[n])}</a> · <a href="${returns.url}" target="_blank" rel="noopener">شرایط بازگشت</a><p>${returns.notice}</p>`;
+$('#delivery').innerHTML=`<h3>ارسال سفارش</h3><p>تهران با ${delivery.tehran} و سایر شهرها با ${delivery.other}</p><p>${delivery.notice}</p><a href="${delivery.url}" target="_blank" rel="noopener">راهنمای رسمی ارسال</a>`;
+$('#updated').innerHTML='نمونهٔ اطلاعات عمومی فرفره در '+dateText(home.retrievedAt)+' · بدون اتصال زنده';
 $('.cats').innerHTML=cats.map(([name,img,slug,color],i)=>`<button data-category="${i}" aria-pressed="false"><span style="background:${color}"><img src="${img}.webp" alt=""></span>${name}</button>`).join('');
 const query=$('#query'), dialog=$('dialog'), grid=$('#grid'), browse=$('#browse'), more=$('#more');
 const cities=['تهران','کرج','اصفهان','شیراز','مشهد','تبریز','رشت','قم','اهواز','سایر شهرها'];
@@ -40,15 +58,15 @@ function show(view, scroll=true){
  if(view==='saved'){title='علاقه‌مندی‌ها';list=list.filter(p=>saved.has(p.id));more.textContent='همهٔ کالاها'}
  if(typeof view==='number'){
   title=cats[view][0];
-  list=list.filter(p=>Number(p.id[0])===view);
-  browse.href='https://ferfere.com/category/'+cats[view][2];
+  list=list.filter(p=>p.categoryId===view);
+  browse.href=snapshot.categories[view].url;
   browse.textContent='همهٔ محصولات این دسته در فرفره';
   browse.hidden=false;
  }
  if(view==='search'){
   title='نتایج جستجو';
   const terms=query.value.trim().split(/\s+/).map(normalize);
-  list=list.filter(p=>terms.every(t=>normalize([p.title,p.name,p.model,cats[p.id[0]][0],cats[p.id[0]][2]].join(' ')).includes(t)));
+  list=list.filter(p=>terms.every(t=>normalize([p.title,p.name,p.model,p.color,p.warranty,p.sku,cats[p.categoryId][0],cats[p.categoryId][2]].join(' ')).includes(t)));
   browse.href='https://ferfere.com/filtersearch?q='+encodeURIComponent(query.value.trim());
   browse.textContent='جستجو در فروشگاه اصلی فرفره';
   browse.hidden=false;
@@ -58,11 +76,11 @@ function show(view, scroll=true){
  document.querySelectorAll('.cats button').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.category)===view));
  grid.innerHTML=list.map(p=>`<article>
  <button class="fav" data-fav="${p.id}" aria-label="پسندیدن ${p.model}" aria-pressed="${saved.has(p.id)}">${icon('heart')}</button>
- <button class="product" data-id="${p.id}"><img src="${p.id}.webp" alt=""><strong>${p.name}</strong><bdi dir="ltr">${p.model}</bdi><span>مشاهده جزئیات</span></button>
+ <button class="product" data-id="${p.id}"><img src="${p.image.file}" alt=""><strong>${p.name}</strong><bdi dir="ltr">${p.model}</bdi>${offer(p)}<span class="action">مشاهده جزئیات</span></button>
  </article>`).join('')||`<p class="empty">${view==='saved'?'برای ذخیرهٔ یک کالا، قلب روی کارت آن را بزنید.':'در کالاهای منتخب نتیجه‌ای پیدا نشد.'}</p>`;
  if(scroll){$('#heading').focus({preventScroll:true});$('#products').scrollIntoView()}
 }
-const shipping=()=>city?`<b>ارسال به ${city} با ${city==='تهران'?'پیک':'پست'}</b><p>زمان تحویل و هزینهٔ ارسال برای این مقصد هنوز تأیید نشده‌اند.</p>`:'برای بررسی روش ارسال، شهر مقصد را انتخاب کنید.';
+const shipping=()=>city?`<b>ارسال به ${city} با ${city==='تهران'?delivery.tehran:delivery.other}</b><p>${delivery.notice}</p>`:'برای بررسی روش ارسال، شهر مقصد را انتخاب کنید.';
 function openPanel(html){
  $('.body').innerHTML=html;
  if(!dialog.open)dialog.showModal();
@@ -73,14 +91,20 @@ function destination(){
  openPanel(`<h2 tabindex="-1" id="dialog-title">انتخاب شهر مقصد</h2>
  <div class="cities">${cities.map(c=>`<button aria-pressed="${city===c}" data-place="${c}">${c}</button>`).join('')}</div>
  <div class="notice" aria-live="polite">${shipping()}</div>
- <a href="https://ferfere.com/posting-methods" target="_blank" rel="noopener">روش‌های ارسال فرفره</a>
+ <a href="${delivery.url}" target="_blank" rel="noopener">روش‌های ارسال فرفره</a>
  <button class="primary" data-done>${detail?'بازگشت به کالا':'بستن و ادامه'}</button>`);
 }
 function showDetails(p){
  detail=p;
- openPanel(`<img class="large" src="${p.id}.webp" alt=""><h2 id="dialog-title" tabindex="-1">${p.title}</h2>
+ openPanel(`<img class="large" src="${p.image.file}" alt=""><h2 id="dialog-title" tabindex="-1">${p.title}</h2>
+ <div class="detailData">
+ <p>${p.categoryPath.join(' / ')} · ${p.sku?'کد کالا <bdi>'+p.sku+'</bdi>':'کد کالا نامشخص'}</p>
+ ${offer(p,true)}
+ ${p.notes.map(n=>'<p class="reason">'+n+'</p>').join('')}
+ <p>تصویر از صفحهٔ کالا است. رنگ عکس را با گزینهٔ ثبت‌شده بررسی کنید.</p>
+ </div>
  <div class="notice">${shipping()} <button data-city>${city?'تغییر شهر':'انتخاب شهر'}</button></div>
- <a class="primary" href="${p.url}" target="_blank" rel="noopener">قیمت و موجودی در فرفره</a><button data-return>بازگشت به فهرست</button>`);
+ <a class="primary" href="${p.url}" target="_blank" rel="noopener">بررسی در فروشگاه اصلی فرفره</a><button data-return>بازگشت به فهرست</button>`);
 }
 document.addEventListener('click',event=>{
  const el=event.target.closest('button,a');
