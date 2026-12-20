@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>فرفره | دنیای دیجیتال</title>
+<link rel="preload" as="font" href="vazir.woff2" type="font/woff2" crossorigin>
+<link href="style.css" rel="stylesheet">
+<script src="items.js" defer></script><script src="shop.js" defer></script>
+</head>
+<body id="home">
+<a class="skip" href="#products">رفتن به کالاها</a>
+<header>
+<div class="wrap bar">
+<a href="#home" class="brand" data-home><img src="logo.png" width="121" alt="فرفره"></a>
+<form role="search"><button aria-label="جستجو" data-icon="search"></button><input id="query" type="search" placeholder="جستجو در فرفره…" aria-label="جستجوی کالا و مدل" autocomplete="off"></form>
+<button class="city" data-city data-icon="pin"><span>انتخاب شهر</span><i data-icon="down"></i></button>
+<button class="saved" data-icon="heart" data-saved>علاقه‌مندی‌ها</button>
+</div>
+<nav class="wrap topnav" aria-label="میان‌برها">
+<a href="#categories" data-icon="grid">دسته‌بندی کالاها</a>
+<a href="#products" data-all data-icon="spark">منتخب فرفره</a>
+<button data-city data-icon="truck">راهنمای ارسال</button>
+<a href="https://ferfere.com/shipping-returns" target="_blank" rel="noopener" data-icon="undo">بازگشت کالا</a>
+<a class="official" href="https://ferfere.com/" target="_blank" rel="noopener">فروشگاه اصلی فرفره</a>
+</nav>
+</header>
+<main class="wrap">
+<section class="hero">
+<div class="pitch">
+<div class="kicker" data-icon="wave">دنیای صدا</div>
+<h1>با ریتم <em>خودت</em> گوش بده</h1>
+<p>هدفون و هندزفری برای کار، ورزش و سفر</p>
+<button class="cta" data-category="1">دیدن هدفون‌ها</button>
+</div>
+</section>
+<section id="categories" aria-label="دسته‌بندی کالاها"><div class="cats"></div></section>
+<section id="products">
+<div class="heading"><h2 id="heading" tabindex="-1" aria-live="polite">منتخب فرفره</h2><button id="more">نمایش همه</button></div>
+<div id="grid"></div>
+<a id="browse" target="_blank" rel="noopener" hidden></a>
+</section>
+</main>
+<footer><div class="wrap"><p>پیش‌نمایش فرفره • قیمت و موجودی را در فروشگاه اصلی بررسی کنید.</p><a href="https://ferfere.com/" target="_blank" rel="noopener">ورود به فروشگاه فرفره</a></div></footer>
+<nav class="mobile" aria-label="منوی پایین">
+<a href="#home" data-home data-icon="house">خانه</a>
+<a href="#categories" data-icon="grid">دسته‌ها</a>
+<button data-saved data-icon="heart">علاقه‌مندی‌ها</button>
+<button data-city data-icon="truck">ارسال</button>
+</nav>
+<dialog aria-labelledby="dialog-title"><form method="dialog"><button data-icon="close" aria-label="بستن"></button></form><div class="body"></div></dialog>
+</body></html>
