@@ -457,3 +457,9 @@ html.still .reveal{opacity:1!important;translate:none!important}
 .cat-tiles .t-pic{height:150px;aspect-ratio:auto;overflow:hidden}
 .cat-tiles .t-pic img{height:100%;width:auto;max-width:86%;max-height:100%}
 @media (max-width:899px){.cat-tiles .t-pic,.cat-tiles .tile:first-child .t-pic{height:120px}}
+.eta-city{position:absolute;top:22px;inset-inline-end:24px;display:flex;background:var(--paper);border-radius:999px;padding:3px}
+.eta-city button{font:inherit;font-size:var(--t-xs);font-weight:800;border:0;background:transparent;color:var(--mute);padding:6px 12px;border-radius:999px;cursor:pointer;transition:background var(--m-fast),color var(--m-fast)}
+.eta-city button[aria-pressed=true]{background:var(--ink);color:#fff}
+.eta-band.other .eta-now svg{animation-duration:12s}
+.card .fast:not(.today){color:var(--sky-deep)}
+@media (max-width:899px){.eta-city{position:static;margin:0 0 12px;width:max-content}}

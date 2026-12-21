@@ -51,15 +51,23 @@
   // Sat–Wed: orders before 16:00 arrive the same day. Thu: before 12:00. Fri: no delivery. Holidays: unknown here.
   const CUTOFF = { 6: 16, 0: 16, 1: 16, 2: 16, 3: 16, 4: 12, 5: null };
   const DAY = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
-  /* when an order placed now arrives, from the same cutoff rules */
+  /* when an order placed now arrives. Ferfere's rule (Soroush, Dec 21): Tehran and Karaj the same day, at most 5 hours
+     after the order; every other city in one day. The same-day window follows the site's cutoffs above. */
+  let city = "thr";
+  try { city = localStorage.getItem("ffCity") || "thr"; } catch {}
+  const hm = (min) => `${fa(Math.floor(min / 60) % 24)}:${String(min % 60).padStart(2, "0").replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d])}`;
   function eta() {
     const t = tehran(), cut = CUTOFF[t.wd], now = t.h * 60 + t.m;
-    if (cut !== null && now < cut * 60) return { today: true, txt: "امروز می‌رسد", left: cut * 60 - now, cut };
+    if (city !== "thr") return { today: false, other: true, txt: "ارسال یک‌روزه" };
+    if (cut !== null && now < cut * 60) return { today: true, txt: `تا ساعت ${hm(now + 300)} می‌رسد`, by: hm(now + 300), left: cut * 60 - now, cut };
     let d = (t.wd + 1) % 7;
     while (CUTOFF[d] === null) d = (d + 1) % 7;
     return { today: false, txt: (d === (t.wd + 1) % 7 ? "فردا" : DAY[d]) + " می‌رسد", day: DAY[d], next: d === (t.wd + 1) % 7 };
   }
-  const tickEta = () => { const e = eta(); document.querySelectorAll("[data-eta]").forEach((el) => { el.textContent = e.txt; el.classList.toggle("today", e.today); }); };
+  const tickEta = () => { const e = eta(); document.querySelectorAll("[data-eta]").forEach((el) => { el.textContent = e.txt; el.classList.toggle("today", e.today); }); document.dispatchEvent(new CustomEvent("ff:eta")); };
+  const setCity = (c) => { city = c; try { localStorage.setItem("ffCity", c); } catch {} document.querySelectorAll("[data-city]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.city === c))); tickEta(); };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-city]"); if (b) setCity(b.dataset.city); });
+  document.querySelectorAll("[data-city]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.city === city)));
   setInterval(tickEta, 30000);
   function tickClock() {
     const el = $("#clock");
@@ -68,7 +76,7 @@
     if (cut !== null && now < cut * 60) {
       const left = cut * 60 - now, hh = Math.floor(left / 60), mm = left % 60;
       el.classList.remove("closed");
-      el.innerHTML = `ارسال همان‌روز تهران: <b>${hh ? fa(hh) + " ساعت و " : ""}${fa(mm)} دقیقه</b> فرصت داری`;
+      el.innerHTML = `ارسال همان‌روز تهران و کرج: <b>${hh ? fa(hh) + " ساعت و " : ""}${fa(mm)} دقیقه</b> فرصت داری`;
     } else {
       let d = (t.wd + 1) % 7;
       while (CUTOFF[d] === null) d = (d + 1) % 7;
@@ -98,10 +106,10 @@
       const t = tehran(), cut = CUTOFF[t.wd], nowMin = t.h * 60 + t.m;
       const yaldaDay = t.mo === 12 && t.d === 21;
       note.textContent = yaldaDay && cut !== null && nowMin < cut * 60
-        ? "هدیه‌ای که تا ساعت ۱۶ امروز سفارش بدهی، قبل از شب یلدا در تهران می‌رسد."
-        : "سفارش‌های تهران تا ساعت ۱۶ دوشنبه ۳۰ آذر، قبل از شب یلدا می‌رسند.";
+        ? "هدیه‌ای که تا ساعت ۱۶ امروز سفارش بدهی، قبل از شب یلدا در تهران و کرج می‌رسد."
+        : "سفارش‌های تهران و کرج تا ساعت ۱۶ دوشنبه ۳۰ آذر، قبل از شب یلدا می‌رسند.";
     } else {
-      note.textContent = "سفارش‌های تهران تا ساعت ۱۶ هر روز کاری، همان روز می‌رسند.";
+      note.textContent = "سفارش‌های تهران و کرج تا ساعت ۱۶ هر روز کاری، همان روز می‌رسند.";
     }
   }
   tickClock(); tickFestival();
@@ -401,7 +409,7 @@
       `<li><a href="${esc(catUrl(p))}" data-m="${k}" style="--c:${BLADE[k % 4]}"${k === i ? ' aria-current="true"' : ""}>${icon(c)}${n}</a></li>`).join("")}</ul>`;
     const body = rows.length
       ? `<div class="mega-grid">${rows.map((r) => { const p = offPct(r); return `<a class="mega-item" style="--c:${BLADE[i % 4]}" href="${esc(megaFeed.productBase + r[3])}"><span class="pic">${img(megaFeed, r) || icon(ic)}</span><span class="mi-txt"><span class="nm">${esc(r[2])}</span><span class="mi-price"><b>${fa(r[5])}</b> تومان${p ? `<i>٪${fa(p)}</i>` : ""}</span></span></a>`; }).join("")}</div>`
-      : `<div class="mega-empty">${icon(ic)}<p>همهٔ مدل‌های ${name} با قیمت عمده و ارسال همان‌روز تهران.</p><a href="${esc(catUrl(path))}">دیدن ${name}</a></div>`;
+      : `<div class="mega-empty">${icon(ic)}<p>همهٔ مدل‌های ${name} با قیمت عمده؛ تهران و کرج همان‌روز، بقیهٔ شهرها یک‌روزه.</p><a href="${esc(catUrl(path))}">دیدن ${name}</a></div>`;
     return list + `<div class="mega-body"><div class="mega-head"><h3>${rows.length ? "پرتخفیف‌ترین‌های " + name : name}</h3><a href="${esc(catUrl(path))}">همهٔ ${name}</a></div>${body}</div>`;
   };
   const openMega = (i) => {
@@ -498,6 +506,6 @@
     }
   }
   // shared helpers for page-specific scripts (main.js); render() announces each feed with ff:feed
-  window.FF_API = { fa, esc, tehran, CUTOFF, DAY, eta, offPct, ICON, iconFor, reduce, img: (feed, r) => img(feed, r), card: (r, feed) => card(r, feed) };
+  window.FF_API = { fa, esc, tehran, CUTOFF, DAY, eta, hm, getCity: () => city, offPct, ICON, iconFor, reduce, img: (feed, r) => img(feed, r), card: (r, feed) => card(r, feed) };
   load();
 })();
