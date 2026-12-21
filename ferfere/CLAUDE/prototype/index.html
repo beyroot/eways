@@ -7,6 +7,7 @@
 <meta name="description" content="پروتوتایپ بازطراحی صفحه اصلی فرفره: ارسال همان‌روز در تهران، قیمت از منبع عمده و پشتیبانی سریع.">
 <meta name="theme-color" content="#16133F">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="main.css">
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a>
@@ -46,19 +47,68 @@
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="clock" id="clock" aria-live="polite">در حال محاسبهٔ زمان ارسال امروز…</p>
-      <h1 id="hero-title">امروز سفارش بده،<br>امروز تحویل بگیر.</h1>
-      <p class="lede">فرفره کالا را مستقیم از انبار عمده‌فروشی برمی‌دارد و با پیک همان‌روز به خانه‌ات در تهران می‌رساند. بدون واسطه، بدون انتظار.</p>
-      <div class="hero-cta">
-        <a class="btn primary" href="#deals">تخفیف‌های امروز</a>
-        <a class="btn quiet" href="#promises">چرا فرفره؟</a>
-      </div>
+  <section class="stage" id="stage" aria-roledescription="carousel" aria-label="بنرهای ویژهٔ فرفره">
+    <div class="stage-track" id="stage-track">
+      <article class="sx sx0 on" aria-roledescription="slide" aria-label="بنر ۱ از ۴">
+        <div class="sx-copy">
+          <p class="sx-kicker">پیک همان‌روز تهران</p>
+          <h1 class="sx-title" id="hero-title"><span>امروز سفارش بده،</span><span>امروز تحویل بگیر.</span></h1>
+          <div class="sameday" id="sameday" aria-live="off"><span class="sd-label">در حال محاسبهٔ زمان ارسال امروز…</span></div>
+          <div class="sx-cta"><a class="btn sun" href="#deals">خرید با تحویل امروز</a><a class="btn line" href="https://ferfere.com/posting-methods">قوانین ارسال</a></div>
+        </div>
+        <div class="sx-art art-city" aria-hidden="true">
+          <svg class="big-wheel spin-me" viewBox="-120 -120 240 240"><use href="#pinwheel"/><circle r="9" class="pin"/></svg>
+          <svg class="city2" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax meet">
+            <g class="sky-far"><rect x="20" y="120" width="40" height="140"/><rect x="70" y="90" width="34" height="170"/><rect x="420" y="110" width="44" height="150"/><rect x="480" y="140" width="56" height="120"/><rect x="548" y="100" width="36" height="160"/></g>
+            <g class="sky-near"><path d="M296 10h8l4 120h-16z"/><ellipse cx="300" cy="128" rx="26" ry="14"/><path d="M282 140h36l12 120h-60z"/><rect x="120" y="150" width="60" height="110"/><rect x="190" y="176" width="44" height="84"/><rect x="350" y="160" width="56" height="100"/></g>
+            <rect class="road" x="0" y="246" width="600" height="14"/>
+            <g class="dashes"><path d="M0 253h40M80 253h40M160 253h40M240 253h40M320 253h40M400 253h40M480 253h40M560 253h40M640 253h40"/></g>
+          </svg>
+          <svg class="rider2" viewBox="-70 -70 140 90"><g class="speed"><path d="M-66-30h34M-70-18h40M-62-6h30"/></g><circle cx="-22" cy="8" r="13" class="tire"/><circle cx="38" cy="8" r="13" class="tire"/><path d="M-22 8 0-20h26l12 28M14-20l-6-14h-12" class="frame"/><rect x="10" y="-56" width="32" height="26" rx="5" class="box"/><path d="M22-56v26" class="box-line"/><circle cx="0" cy="-44" r="8" class="head"/></svg>
+        </div>
+      </article>
+      <article class="sx sx1" aria-roledescription="slide" aria-label="بنر ۲ از ۴">
+        <div class="sx-copy">
+          <p class="sx-kicker">پاوربانک</p>
+          <h2 class="sx-title"><span>شارژ کامل،</span><span>تا <em data-sec-off="پاوربانک">…</em> ارزان‌تر.</span></h2>
+          <p class="sx-sub">از <b data-sec-min="پاوربانک">…</b> تومان، مستقیم از انبار عمده.</p>
+          <div class="sx-cta"><a class="btn light" href="https://ferfere.com/category/پاوربانک">همهٔ پاوربانک‌ها</a></div>
+        </div>
+        <div class="sx-art art-fan" aria-hidden="true">
+          <div class="charge"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="plate p0" data-sec="پاوربانک" data-k="0"></div><div class="plate p1" data-sec="پاوربانک" data-k="1"></div><div class="plate p2" data-sec="پاوربانک" data-k="2"></div>
+        </div>
+      </article>
+      <article class="sx sx2" aria-roledescription="slide" aria-label="بنر ۳ از ۴">
+        <div class="sx-copy">
+          <p class="sx-kicker">هدفون بی‌سیم</p>
+          <h2 class="sx-title"><span>صدای بی‌سیم،</span><span>قیمت عمده.</span></h2>
+          <p class="sx-sub">ایرپاد، انکر، یوگرین و اوی؛ تا <b data-sec-off="هدفون بی سیم">…</b> تخفیف.</p>
+          <div class="sx-cta"><a class="btn light" href="https://ferfere.com/category/هدفون-هدست-هندزفری">همهٔ هدفون‌ها</a></div>
+        </div>
+        <div class="sx-art art-wave" aria-hidden="true">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <div class="plate p0" data-sec="هدفون بی سیم" data-k="0"></div><div class="plate p1" data-sec="هدفون بی سیم" data-k="1"></div><div class="plate p2" data-sec="هدفون بی سیم" data-k="2"></div>
+        </div>
+      </article>
+      <article class="sx sx3" aria-roledescription="slide" aria-label="بنر ۴ از ۴">
+        <div class="sx-copy">
+          <p class="sx-kicker">ساعت هوشمند</p>
+          <h2 class="sx-title"><span>وقتش رسیده،</span><span>مچت هوشمند شود.</span></h2>
+          <p class="sx-sub">از <b data-sec-min="ساعت هوشمند">…</b> تومان، با ارسال همان‌روز تهران.</p>
+          <div class="sx-cta"><a class="btn light" href="https://ferfere.com/category/خرید-ساعت-و-مچ-بند-هوشمند">همهٔ ساعت‌ها</a></div>
+        </div>
+        <div class="sx-art art-dial" aria-hidden="true">
+          <svg class="dial" viewBox="-100 -100 200 200"><circle r="92" class="dial-ring"/><g class="ticks"></g></svg>
+          <div class="plate p0" data-sec="ساعت هوشمند" data-k="0"></div><div class="plate p1" data-sec="ساعت هوشمند" data-k="1"></div><div class="plate p2" data-sec="ساعت هوشمند" data-k="2"></div>
+        </div>
+      </article>
     </div>
-    <div class="hero-wheel" aria-hidden="true">
-      <svg id="wheel" class="spin-me" viewBox="-120 -120 240 240"><use href="#pinwheel"/><circle r="9" class="pin"/></svg>
-      <div class="stick"></div>
+    <div class="stage-ui">
+      <button type="button" class="st-btn st-prev" aria-label="بنر قبلی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="st-dots" role="group" aria-label="انتخاب بنر"></div>
+      <button type="button" class="st-btn st-play" aria-label="توقف چرخش بنرها" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+      <button type="button" class="st-btn st-next" aria-label="بنر بعدی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
     </div>
   </section>
 
@@ -85,21 +135,26 @@
     </article>
   </section>
 
-  <section class="showcase-wrap" aria-label="ویترین">
-    <div id="showcase" class="showcase"></div>
-  </section>
-
   <section class="cats" aria-labelledby="cats-title">
     <h2 id="cats-title" class="h-section">دسته‌ها</h2>
     <ul class="cat-row" id="cats"></ul>
   </section>
 
-  <section class="rail-block deals" id="deals" aria-labelledby="deals-title">
-    <div class="rail-head">
-      <h2 id="deals-title" class="h-section">بیشترین تخفیف امروز</h2>
-      <p class="data-state" data-live>در حال خواندن قیمت‌ها…</p>
+  <section class="flash" id="deals" aria-labelledby="flash-title">
+    <div class="flash-bg" aria-hidden="true"></div>
+    <div class="flash-head">
+      <div class="flash-mark" aria-hidden="true"><svg viewBox="-110 -110 220 220" class="spin-me"><use href="#pinwheel"/></svg><svg class="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+      <div class="flash-titles">
+        <h2 id="flash-title">فروش ویژهٔ امروز</h2>
+        <p class="data-state" data-live>در حال خواندن قیمت‌ها…</p>
+      </div>
+      <div class="flash-timer" id="flash-timer"></div>
     </div>
-    <ul class="rail" data-fill="deals"></ul>
+    <div class="flash-tabs" id="flash-tabs" role="tablist" aria-label="دستهٔ پیشنهادها"></div>
+    <div class="flash-body">
+      <div class="spot" id="spot"></div>
+      <ul class="flash-grid" id="flash-grid"></ul>
+    </div>
   </section>
 
   <section class="banners" aria-label="کمپین‌ها">
@@ -129,6 +184,19 @@
         <path d="M100 100H22a78 78 0 0 1 78-78Z" class="q q4"/>
       </svg>
     </a>
+    <a class="banner apple" href="https://ferfere.com/search?q=اپل">
+      <div>
+        <h3>اپل در فرفره</h3>
+        <p>ایرپاد، اپل واچ و آیفون، با ارسال همان‌روز تهران.</p>
+        <span class="btn light">کالاهای اپل</span>
+      </div>
+      <div class="apple-art" aria-hidden="true"><div class="plate" data-brand="اپل" data-k="0"></div><div class="plate" data-brand="اپل" data-k="1"></div><div class="plate" data-brand="اپل" data-k="2"></div><div class="plate" data-brand="اپل" data-k="3"></div></div>
+    </a>
+  </section>
+
+  <section class="brands" aria-label="برندهای فرفره">
+    <div class="marq" aria-hidden="true"><div class="marq-track"></div></div>
+    <p class="sr">برندها: اپل، سامسونگ، شیائومی، آنر، انکر، یوگرین، یسیدو، ریمکس، هایلو، اوی، گرین لاین، پرودو، داریا</p>
   </section>
 
   <div id="rails"></div>
@@ -195,5 +263,6 @@
 <script src="data/snapshot.js"></script>
 <script src="data/menu.js"></script>
 <script src="app.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

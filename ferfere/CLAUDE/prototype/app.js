@@ -392,6 +392,8 @@
 
   function render(feed, mode) {
     megaFeed = feed;
+    window.FF_FEED = { feed, mode };
+    setTimeout(() => window.dispatchEvent(new CustomEvent("ff:feed", { detail: { feed, mode } })), 0);
     const rows = feed.rows.filter((r) => r[5] > 0);
     const when = new Date(feed.capturedAt).toLocaleString("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "medium", timeStyle: "short" });
     $$(".data-state[data-live]").forEach((s) => {
@@ -457,5 +459,7 @@
       else $$(".data-state[data-live]").forEach((s) => (s.textContent = "قیمت‌ها خوانده نشد. صفحه را دوباره باز کن."));
     }
   }
+  // shared helpers for page-specific scripts (main.js); render() announces each feed with ff:feed
+  window.FF_API = { fa, esc, tehran, CUTOFF, DAY, offPct, ICON, iconFor, reduce, img: (feed, r) => img(feed, r), card: (r, feed) => card(r, feed) };
   load();
 })();
