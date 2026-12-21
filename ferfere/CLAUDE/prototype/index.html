@@ -53,7 +53,7 @@
         <div class="sx-copy">
           <p class="sx-kicker">پیک همان‌روز تهران</p>
           <h1 class="sx-title" id="hero-title"><span>امروز سفارش بده،</span><span>امروز تحویل بگیر.</span></h1>
-          <div class="sameday" id="sameday" aria-live="off"><span class="sd-label">در حال محاسبهٔ زمان ارسال امروز…</span></div>
+          <p class="sx-sub">شنبه تا چهارشنبه تا ساعت ۱۶ و پنجشنبه تا ۱۲ سفارش بدهی، پیک فرفره همان روز می‌آورد.</p>
           <div class="sx-cta"><a class="btn sun" href="#deals">خرید با تحویل امروز</a><a class="btn line" href="https://ferfere.com/posting-methods">قوانین ارسال</a></div>
         </div>
         <div class="sx-art art-city" aria-hidden="true">
@@ -112,32 +112,32 @@
     </div>
   </section>
 
-  <section class="promises reveal" id="promises" aria-label="چهار وعدهٔ فرفره">
-    <article class="promise" data-blade="0">
-      <svg class="blade-ico" viewBox="-16 -106 92 110" aria-hidden="true"><path class="b0" style="fill:var(--blade-0)" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z"/></svg>
-      <h2>همان‌روز در تهران</h2>
-      <p>شنبه تا چهارشنبه تا ساعت ۱۶ و پنجشنبه تا ۱۲ سفارش بدهی، پیک همان روز می‌آورد.</p>
-    </article>
-    <article class="promise" data-blade="1">
-      <svg class="blade-ico" viewBox="-16 -106 92 110" aria-hidden="true"><path class="b1" style="fill:var(--blade-1)" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z"/></svg>
-      <h2>قیمت از منبع عمده</h2>
-      <p>کالا از انبار پخش عمده می‌آید، نه از دست سوم. واسطه‌ای که حذف شده در قیمت پیداست.</p>
-    </article>
-    <article class="promise" data-blade="2">
-      <svg class="blade-ico" viewBox="-16 -106 92 110" aria-hidden="true"><path class="b2" style="fill:var(--blade-2)" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z"/></svg>
-      <h2>ارسال کم‌هزینه</h2>
-      <p>انبار و پیک در خود تهران است؛ مسیر کوتاه یعنی هزینهٔ ارسال کمتر.</p>
-    </article>
-    <article class="promise" data-blade="3">
-      <svg class="blade-ico" viewBox="-16 -106 92 110" aria-hidden="true"><path class="b3" style="fill:var(--blade-3)" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z"/></svg>
-      <h2>جواب سریع</h2>
-      <p>شنبه تا چهارشنبه ۹ تا ۱۸ پاسخ می‌دهیم: <a href="tel:+98216424" dir="ltr">021 6424</a></p>
-    </article>
+  <section class="eta-band reveal" id="promises" aria-labelledby="eta-title">
+    <div class="eta-main">
+      <p class="eta-kicker"><span class="eta-dot" aria-hidden="true"></span>ارسال همان‌روز تهران</p>
+      <h2 id="eta-title" data-eta-head>امروز سفارش بده، امروز تحویل بگیر.</h2>
+      <p class="eta-sub" data-eta-sub>شنبه تا چهارشنبه تا ساعت ۱۶ و پنجشنبه تا ۱۲ سفارش بدهی، پیک همان روز می‌آورد.</p>
+      <div class="eta-track" aria-hidden="true">
+        <span class="eta-fill"></span>
+        <span class="eta-now"><svg viewBox="-110 -110 220 220"><use href="#pinwheel"/></svg></span>
+      </div>
+      <ol class="eta-steps">
+        <li data-step="0"><b>سفارش</b><span>همین الان</span></li>
+        <li data-step="1"><b>مهلت امروز</b><span data-eta-cut>ساعت ۱۶</span></li>
+        <li data-step="2"><b>پیک فرفره</b><span>از انبار تهران</span></li>
+        <li data-step="3"><b>تحویل</b><span data-eta-day>همان روز</span></li>
+      </ol>
+    </div>
+    <ul class="eta-facts">
+      <li><svg class="blade-ico" viewBox="-16 -106 92 110" aria-hidden="true"><path style="fill:var(--blade-1)" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z"/></svg><div><b>قیمت از منبع عمده</b><span>روی هر کالا می‌بینی چند تومان ارزان‌تر شده.</span></div></li>
+      <li><svg class="blade-ico" viewBox="-16 -106 92 110" aria-hidden="true"><path style="fill:var(--blade-2)" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z"/></svg><div><b>تحویل حضوری</b><span>میدان جمهوری، اسکندری جنوبی ۳۸۸؛ شنبه تا چهارشنبه ۹ تا ۱۸.</span></div></li>
+      <li><svg class="blade-ico" viewBox="-16 -106 92 110" aria-hidden="true"><path style="fill:var(--blade-3)" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z"/></svg><div><b>قبل از خرید بپرس</b><span>کارشناس فرفره: <a href="tel:+98216424" dir="ltr">021 6424</a></span></div></li>
+    </ul>
   </section>
 
   <section class="cats reveal" aria-labelledby="cats-title">
     <h2 id="cats-title" class="h-section">دسته‌ها</h2>
-    <ul class="cat-row" id="cats"></ul>
+    <ul class="cat-row cat-tiles" id="cats"></ul>
   </section>
 
   <section class="flash reveal" id="deals" aria-labelledby="flash-title">

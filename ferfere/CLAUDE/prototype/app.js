@@ -51,6 +51,16 @@
   // Sat–Wed: orders before 16:00 arrive the same day. Thu: before 12:00. Fri: no delivery. Holidays: unknown here.
   const CUTOFF = { 6: 16, 0: 16, 1: 16, 2: 16, 3: 16, 4: 12, 5: null };
   const DAY = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
+  /* when an order placed now arrives, from the same cutoff rules */
+  function eta() {
+    const t = tehran(), cut = CUTOFF[t.wd], now = t.h * 60 + t.m;
+    if (cut !== null && now < cut * 60) return { today: true, txt: "امروز می‌رسد", left: cut * 60 - now, cut };
+    let d = (t.wd + 1) % 7;
+    while (CUTOFF[d] === null) d = (d + 1) % 7;
+    return { today: false, txt: (d === (t.wd + 1) % 7 ? "فردا" : DAY[d]) + " می‌رسد", day: DAY[d], next: d === (t.wd + 1) % 7 };
+  }
+  const tickEta = () => { const e = eta(); document.querySelectorAll("[data-eta]").forEach((el) => { el.textContent = e.txt; el.classList.toggle("today", e.today); }); };
+  setInterval(tickEta, 30000);
   function tickClock() {
     const el = $("#clock");
     if (!el) return;
@@ -165,6 +175,21 @@
   if ($("#cats")) $("#cats").innerHTML = CATS.map(([name, ic, path]) =>
     `<li><a href="https://ferfere.com${path}"><span class="cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg></span>${name}</a></li>`).join("");
 
+  function buildCatTiles(feed, groups) {
+    const box = $("#cats");
+    if (!box || !box.classList.contains("cat-tiles")) return;
+    const SEC = { "گوشی موبایل": "گوشی موبایل", "هدفون و هندزفری": "هدفون بی سیم", "پاوربانک": "پاوربانک", "ساعت هوشمند": "ساعت هوشمند", "قاب گوشی": "قاب گوشی موبایل" };
+    const big = [], small = [];
+    CATS.forEach(([name, ic, path]) => {
+      const rows = (groups[SEC[name]] || []).filter((r) => r[5] > 0);
+      if (!rows.length) { small.push(`<li class="chip"><a href="https://ferfere.com${path}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg>${name}</a></li>`); return; }
+      const min = Math.min(...rows.map((r) => r[5]));
+      const pick = [...rows].sort((a, b) => offPct(b) - offPct(a))[0];
+      big.push(`<li class="tile"><a href="https://ferfere.com${path}"><span class="t-pic">${img(feed, pick)}</span><span class="t-name">${name}</span><span class="t-from">از <b>${fa(min)}</b> تومان</span></a></li>`);
+    });
+    box.innerHTML = big.join("") + small.join("");
+  }
+
   /* ---------- main menu: the eleven sections of ferfere.com (data/menu.js) in a side panel ---------- */
   // Native <dialog>: focus trap, Esc and focus return come from the browser.
   function buildMenu() {
@@ -245,10 +270,11 @@
       <div class="pic">${pct ? `<span class="off">٪${fa(pct)}</span>` : ""}${ph(sec)}${img(feed, r)}</div>
       <div class="body">
         <h3>${esc(name)}</h3>
-        <span class="fast">پیک همان‌روز تهران</span>
+        <span class="fast${eta().today ? " today" : ""}" data-eta>${eta().txt}</span>
         <div class="price">
           ${old > price ? `<span class="was">${fa(old)}</span>` : ""}
           <span class="now">${fa(price)}<small>تومان</small></span>
+          ${old > price ? `<span class="save">${fa(old - price)} تومان ارزان‌تر</span>` : ""}
         </div>
       </div></a></li>`;
   }
@@ -369,12 +395,12 @@
   const megaHTML = (i) => {
     const [name, ic, path] = CATS[i];
     const sec = CAT_SECTION[name];
-    const rows = megaFeed && sec ? megaFeed.rows.filter((r) => r[1] === sec && r[5] > 0).sort((a, b) => offPct(b) - offPct(a)).slice(0, 4) : [];
+    const rows = megaFeed && sec ? megaFeed.rows.filter((r) => r[1] === sec && r[5] > 0).sort((a, b) => offPct(b) - offPct(a)).slice(0, 6) : [];
     const icon = (c) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c]}</svg>`;
     const list = `<ul class="mega-cats">${CATS.map(([n, c, p], k) =>
       `<li><a href="${esc(catUrl(p))}" data-m="${k}" style="--c:${BLADE[k % 4]}"${k === i ? ' aria-current="true"' : ""}>${icon(c)}${n}</a></li>`).join("")}</ul>`;
     const body = rows.length
-      ? `<div class="mega-grid">${rows.map((r) => `<a class="mega-item" style="--c:${BLADE[i % 4]}" href="${esc(megaFeed.productBase + r[3])}"><span class="pic">${img(megaFeed, r) || icon(ic)}</span><span class="nm">${esc(r[2])}</span><b>${fa(r[5])} تومان</b></a>`).join("")}</div>`
+      ? `<div class="mega-grid">${rows.map((r) => { const p = offPct(r); return `<a class="mega-item" style="--c:${BLADE[i % 4]}" href="${esc(megaFeed.productBase + r[3])}"><span class="pic">${img(megaFeed, r) || icon(ic)}</span><span class="mi-txt"><span class="nm">${esc(r[2])}</span><span class="mi-price"><b>${fa(r[5])}</b> تومان${p ? `<i>٪${fa(p)}</i>` : ""}</span></span></a>`; }).join("")}</div>`
       : `<div class="mega-empty">${icon(ic)}<p>همهٔ مدل‌های ${name} با قیمت عمده و ارسال همان‌روز تهران.</p><a href="${esc(catUrl(path))}">دیدن ${name}</a></div>`;
     return list + `<div class="mega-body"><div class="mega-head"><h3>${rows.length ? "پرتخفیف‌ترین‌های " + name : name}</h3><a href="${esc(catUrl(path))}">همهٔ ${name}</a></div>${body}</div>`;
   };
@@ -424,6 +450,7 @@
     buildShowcase(feed, groups);
     buildBands(feed, rows);
     buildFal(feed, rows);
+    buildCatTiles(feed, groups);
     if ($("#rails")) $("#rails").innerHTML = order.map((s, i) => `
       <section class="rail-block" aria-labelledby="rail-${i}">
         <div class="rail-head"><h2 class="h-section" id="rail-${i}">${esc(s)}</h2></div>
@@ -471,6 +498,6 @@
     }
   }
   // shared helpers for page-specific scripts (main.js); render() announces each feed with ff:feed
-  window.FF_API = { fa, esc, tehran, CUTOFF, DAY, offPct, ICON, iconFor, reduce, img: (feed, r) => img(feed, r), card: (r, feed) => card(r, feed) };
+  window.FF_API = { fa, esc, tehran, CUTOFF, DAY, eta, offPct, ICON, iconFor, reduce, img: (feed, r) => img(feed, r), card: (r, feed) => card(r, feed) };
   load();
 })();

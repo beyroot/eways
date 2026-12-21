@@ -172,3 +172,31 @@
   if (window.FF_FEED) onFeed(window.FF_FEED);
   addEventListener("ff:feed", (e) => onFeed(e.detail));
 })();
+
+/* same-day band: how much of today's ordering window is left, from the site's cutoff rules */
+(() => {
+  const A = window.FF_API, band = document.querySelector(".eta-band");
+  if (!A || !band) return;
+  const { fa, tehran, CUTOFF, eta } = A;
+  const q = (s) => band.querySelector(s);
+  const tick = () => {
+    const t = tehran(), e = eta(), now = t.h * 60 + t.m;
+    band.classList.toggle("open", e.today);
+    if (e.today) {
+      const hh = Math.floor(e.left / 60), mm = e.left % 60;
+      q("[data-eta-head]").textContent = `${hh ? fa(hh) + " ساعت" : ""}${hh && mm ? " و " : ""}${mm || !hh ? fa(mm) + " دقیقه" : ""} تا مهلت ارسال امروز`;
+      q("[data-eta-sub]").textContent = "سفارشی که الان ثبت کنی، امروز با پیک فرفره به خانه‌ات می‌رسد.";
+      q("[data-eta-cut]").textContent = `ساعت ${fa(e.cut)}`;
+      q("[data-eta-day]").textContent = "همین امروز";
+      // the track covers the day from midnight to today's cutoff
+      band.style.setProperty("--p", Math.min(1, now / (e.cut * 60)).toFixed(4));
+    } else {
+      q("[data-eta-head]").textContent = `سفارش الان، ${e.next ? "فردا" : e.day} به دستت می‌رسد.`;
+      q("[data-eta-sub]").textContent = "مهلت ارسال امروز تمام شده؛ سفارش‌های الان در اولین روز کاری بعد با پیک همان‌روز می‌روند.";
+      q("[data-eta-cut]").textContent = CUTOFF[t.wd] === null ? "جمعه ارسال نداریم" : "تمام شد";
+      q("[data-eta-day]").textContent = e.next ? "فردا" : e.day;
+      band.style.setProperty("--p", "1");
+    }
+  };
+  tick(); setInterval(tick, 30000);
+})();
