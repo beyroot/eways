@@ -22,7 +22,8 @@ body{background:var(--paper)}
 .girih{position:absolute;inset:0;width:100%;height:100%;color:rgba(245,185,66,.09);z-index:0}
 .night-inner{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:clamp(32px,6vw,72px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .fest-name{margin:0 0 14px;color:var(--gold);font-weight:800}
-.night h1{font-size:clamp(2.2rem,5.6vw,4.4rem);font-weight:900;line-height:1.15;letter-spacing:-.02em}
+.night h1{font-size:clamp(2rem,4.4vw,3.7rem);font-weight:900;line-height:1.2;letter-spacing:0}
+.night h1 .ln{display:block}@media (min-width:900px){.night h1 .ln{white-space:nowrap}}
 .night .lede{color:#E9DCE6;margin:18px 0 20px}
 .night .lede b{color:var(--gold);font-weight:900}
 .countdown{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}

@@ -159,7 +159,7 @@
 .marq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marq-track{display:flex;gap:56px;width:max-content;animation:marq 34s linear infinite}
 .marq:hover .marq-track{animation-play-state:paused}
-.marq-track span{font-size:1.6rem;font-weight:900;letter-spacing:-.01em;color:var(--ink);opacity:.82;white-space:nowrap;display:flex;align-items:center;gap:14px}
+.marq-track span{font-size:1.6rem;font-weight:900;letter-spacing:0;color:var(--ink);opacity:.82;white-space:nowrap;display:flex;align-items:center;gap:14px}
 .marq-track span::before{content:"";width:12px;height:12px;border-radius:3px 12px 3px 12px;background:var(--c)}
 @keyframes marq{to{transform:translateX(50%)}}
 

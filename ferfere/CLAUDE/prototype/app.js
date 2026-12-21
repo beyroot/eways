@@ -5,31 +5,37 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fa = (n) => Number(n).toLocaleString("fa-IR");
-  /* motion: follows the system setting, unless the visitor turns motion on with the page's own switch */
+  /* motion: on by default. A visitor whose system asks for reduced motion gets a small switch to turn it off. */
   const sysReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let motionOn = location.hash === "#motion";
-  try { motionOn = motionOn || localStorage.getItem("ffMotion") === "on"; } catch {}
-  const reduce = sysReduce && !motionOn;
-  if (sysReduce && motionOn) {
+  let pref = null;
+  try { pref = localStorage.getItem("ffMotion"); } catch {}
+  if (location.hash === "#motion") pref = "on";
+  if (location.hash === "#still") pref = "off";
+  const reduce = pref === "off";
+  if (sysReduce && !reduce) {
     // drop every reduced-motion block so CSS animations run as designed
     for (const sh of document.styleSheets) {
       let rules; try { rules = sh.cssRules; } catch { continue; }
       for (let i = rules.length - 1; i >= 0; i--) if (rules[i].media && /prefers-reduced-motion/.test(rules[i].media.mediaText)) sh.deleteRule(i);
     }
   }
-  if (sysReduce) {
+  if (reduce) document.documentElement.classList.add("still");
+  let noteSeen = false;
+  try { noteSeen = localStorage.getItem("ffMotionNote") === "1"; } catch {}
+  if (sysReduce && (!noteSeen || reduce)) {
     const bar = document.createElement("div");
     bar.className = "motion-note";
     bar.setAttribute("role", "status");
-    bar.innerHTML = motionOn
-      ? '<span>حرکت‌ها روشن است.</span><button type="button" data-motion="off">خاموش کن</button>'
-      : '<span>حرکت‌های صفحه به‌خاطر تنظیم «کاهش حرکت» سیستم‌ات خاموش است.</span><button type="button" data-motion="on">روشن کردن حرکت‌ها</button>';
-    bar.querySelector("button").addEventListener("click", (e) => {
+    bar.innerHTML = reduce
+      ? '<span>حرکت‌های صفحه خاموش است.</span><button type="button" data-motion="on">روشن کردن حرکت‌ها</button>'
+      : '<span>سیستمت «کاهش حرکت» را خواسته؛ حرکت‌ها روشن است.</span><button type="button" data-motion="off">خاموش کن</button><button type="button" class="mn-x" aria-label="بستن">×</button>';
+    bar.querySelector("[data-motion]").addEventListener("click", (e) => {
       const on = e.currentTarget.dataset.motion === "on";
       try { localStorage.setItem("ffMotion", on ? "on" : "off"); } catch {}
-      if (on) location.hash = "motion"; else if (location.hash === "#motion") history.replaceState(null, "", location.pathname + location.search);
+      history.replaceState(null, "", location.pathname + location.search);
       location.reload();
     });
+    bar.querySelector(".mn-x")?.addEventListener("click", () => { try { localStorage.setItem("ffMotionNote", "1"); } catch {} bar.remove(); });
     document.body.appendChild(bar);
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -123,28 +129,7 @@
     card.addEventListener("focusin", on); card.addEventListener("focusout", off);
   });
 
-  /* ---------- snow (festival only): a light canvas, off with reduced motion ---------- */
-  const snow = $("#snow");
-  if (snow && !reduce) {
-    const ctx = snow.getContext("2d");
-    let W, H, flakes;
-    const size = () => {
-      const k = devicePixelRatio || 1;
-      W = snow.width = snow.offsetWidth * k; H = snow.height = snow.offsetHeight * k;
-      flakes = Array.from({ length: Math.round(W / (16 * k)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 2 + .6) * k, v: (Math.random() * .6 + .25) * k, s: Math.random() * 6 }));
-    };
-    size(); addEventListener("resize", size);
-    (function fall(t) {
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "rgba(255,247,240,.8)";
-      for (const f of flakes) {
-        f.y += f.v; f.x += Math.sin(t / 1400 + f.s) * .4;
-        if (f.y > H) { f.y = -4; f.x = Math.random() * W; }
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
-      }
-      requestAnimationFrame(fall);
-    })(0);
-  }
+  /* festival snow and pomegranate seeds live in motion.js */
 
   /* ---------- categories (real category pages on ferfere.com) ---------- */
   const ICON = {
