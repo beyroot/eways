@@ -1,120 +1,19 @@
-/* Ferfere homepage prototype — shared by index.html (main) and festival.html (Yalda + Christmas sale).
-   Live data: GET /api/live (tools/serve.mjs, read-only proxy to ferfere.com). Fallback: window.FF_SNAPSHOT.
-   No numbers are invented: every price, discount and "from" figure is computed from one of those two sources. */
+/* Static design review with dated local prices. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fa = (n) => Number(n).toLocaleString("fa-IR");
-  /* motion: on by default. A visitor whose system asks for reduced motion gets a small switch to turn it off. */
-  const sysReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let pref = null;
-  try { pref = localStorage.getItem("ffMotion"); } catch {}
-  if (location.hash === "#motion") pref = "on";
-  if (location.hash === "#still") pref = "off";
-  const reduce = pref === "off";
-  if (sysReduce && !reduce) {
-    // drop every reduced-motion block so CSS animations run as designed
-    for (const sh of document.styleSheets) {
-      let rules; try { rules = sh.cssRules; } catch { continue; }
-      for (let i = rules.length - 1; i >= 0; i--) if (rules[i].media && /prefers-reduced-motion/.test(rules[i].media.mediaText)) sh.deleteRule(i);
-    }
-  }
-  if (reduce) document.documentElement.classList.add("still");
-  let noteSeen = false;
-  try { noteSeen = localStorage.getItem("ffMotionNote") === "1"; } catch {}
-  if (sysReduce && (!noteSeen || reduce)) {
-    const bar = document.createElement("div");
-    bar.className = "motion-note";
-    bar.setAttribute("role", "status");
-    bar.innerHTML = reduce
-      ? '<span>حرکت‌های صفحه خاموش است.</span><button type="button" data-motion="on">روشن کردن حرکت‌ها</button>'
-      : '<span>سیستمت «کاهش حرکت» را خواسته؛ حرکت‌ها روشن است.</span><button type="button" data-motion="off">خاموش کن</button><button type="button" class="mn-x" aria-label="بستن">×</button>';
-    bar.querySelector("[data-motion]").addEventListener("click", (e) => {
-      const on = e.currentTarget.dataset.motion === "on";
-      try { localStorage.setItem("ffMotion", on ? "on" : "off"); } catch {}
-      history.replaceState(null, "", location.pathname + location.search);
-      location.reload();
-    });
-    bar.querySelector(".mn-x")?.addEventListener("click", () => { try { localStorage.setItem("ffMotionNote", "1"); } catch {} bar.remove(); });
-    document.body.appendChild(bar);
-  }
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash==='#still';
+  if(reduce) document.documentElement.classList.add('still');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  /* ---------- Tehran time ---------- */
-  function tehran(date = new Date()) {
-    const p = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tehran", hour12: false, weekday: "short", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(date);
-    const g = (t) => p.find((x) => x.type === t).value;
-    return { wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(g("weekday")), y: +g("year"), mo: +g("month"), d: +g("day"), h: +g("hour") % 24, m: +g("minute") };
-  }
-
-  /* ---------- same-day delivery clock (rules from ferfere.com/posting-methods) ---------- */
-  // Sat–Wed: orders before 16:00 arrive the same day. Thu: before 12:00. Fri: no delivery. Holidays: unknown here.
-  const CUTOFF = { 6: 16, 0: 16, 1: 16, 2: 16, 3: 16, 4: 12, 5: null };
-  const DAY = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
-  /* when an order placed now arrives. Ferfere's rule (Soroush, Dec 21): Tehran and Karaj the same day, at most 5 hours
-     after the order; every other city in one day. The same-day window follows the site's cutoffs above. */
   let city = "thr";
   try { city = localStorage.getItem("ffCity") || "thr"; } catch {}
-  const hm = (min) => `${fa(Math.floor(min / 60) % 24)}:${String(min % 60).padStart(2, "0").replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d])}`;
-  function eta() {
-    const t = tehran(), cut = CUTOFF[t.wd], now = t.h * 60 + t.m;
-    if (city !== "thr") return { today: false, other: true, txt: "ارسال یک‌روزه" };
-    if (cut !== null && now < cut * 60) return { today: true, txt: `تا ساعت ${hm(now + 300)} می‌رسد`, by: hm(now + 300), left: cut * 60 - now, cut };
-    let d = (t.wd + 1) % 7;
-    while (CUTOFF[d] === null) d = (d + 1) % 7;
-    return { today: false, txt: (d === (t.wd + 1) % 7 ? "فردا" : DAY[d]) + " می‌رسد", day: DAY[d], next: d === (t.wd + 1) % 7 };
-  }
+  const eta = () => ({ today:false, txt:'قیمت ثبت‌شده' });
   const tickEta = () => { const e = eta(); document.querySelectorAll("[data-eta]").forEach((el) => { el.textContent = e.txt; el.classList.toggle("today", e.today); }); document.dispatchEvent(new CustomEvent("ff:eta")); };
   const setCity = (c) => { city = c; try { localStorage.setItem("ffCity", c); } catch {} document.querySelectorAll("[data-city]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.city === c))); tickEta(); };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-city]"); if (b) setCity(b.dataset.city); });
   document.querySelectorAll("[data-city]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.city === city)));
-  setInterval(tickEta, 30000);
-  function tickClock() {
-    const el = $("#clock");
-    if (!el) return;
-    const t = tehran(), cut = CUTOFF[t.wd], now = t.h * 60 + t.m;
-    if (cut !== null && now < cut * 60) {
-      const left = cut * 60 - now, hh = Math.floor(left / 60), mm = left % 60;
-      el.classList.remove("closed");
-      el.innerHTML = `ارسال همان‌روز تهران و کرج: <b>${hh ? fa(hh) + " ساعت و " : ""}${fa(mm)} دقیقه</b> فرصت داری`;
-    } else {
-      let d = (t.wd + 1) % 7;
-      while (CUTOFF[d] === null) d = (d + 1) % 7;
-      el.classList.add("closed");
-      el.textContent = `سفارش‌های الان ${DAY[d]} تحویل می‌شوند`;
-    }
-  }
-
-  /* ---------- festival countdowns: Yalda night (30 Azar 1405 = 21 Dec 2026) and Christmas ---------- */
-  const EVENTS = [
-    { name: "شب یلدا", at: Date.UTC(2026, 11, 21, 13, 25) }, // ~16:55 Tehran, sunset
-    { name: "کریسمس", at: Date.UTC(2026, 11, 24, 20, 30) },  // 25 Dec 00:00 Tehran
-  ];
-  function tickFestival() {
-    const box = $("#fest-count");
-    if (!box) return;
-    const now = Date.now();
-    const ev = EVENTS.find((e) => e.at > now);
-    const note = $("#gift-note");
-    if (!ev) { box.innerHTML = '<span class="cd-label">جشنواره در جریان است</span>'; return; }
-    const s = Math.floor((ev.at - now) / 1000);
-    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
-    const cell = (v, l) => `<span class="cd"><b>${fa(String(v).padStart(2, "0"))}</b><small>${l}</small></span>`;
-    box.innerHTML = `<span class="cd-label">تا ${ev.name}</span>${d ? cell(d, "روز") : ""}${cell(h, "ساعت")}${cell(m, "دقیقه")}`;
-    if (!note) return;
-    if (ev.name === "شب یلدا") {
-      const t = tehran(), cut = CUTOFF[t.wd], nowMin = t.h * 60 + t.m;
-      const yaldaDay = t.mo === 12 && t.d === 21;
-      note.textContent = yaldaDay && cut !== null && nowMin < cut * 60
-        ? "هدیه‌ای که تا ساعت ۱۶ امروز سفارش بدهی، قبل از شب یلدا در تهران و کرج می‌رسد."
-        : "سفارش‌های تهران و کرج تا ساعت ۱۶ دوشنبه ۳۰ آذر، قبل از شب یلدا می‌رسند.";
-    } else {
-      note.textContent = "سفارش‌های تهران و کرج تا ساعت ۱۶ هر روز کاری، همان روز می‌رسند.";
-    }
-  }
-  tickClock(); tickFestival();
-  setInterval(() => { tickClock(); tickFestival(); }, 20000);
-
   /* ---------- ticker: duplicate content for a seamless loop ---------- */
   const tr = $(".ticker-track");
   if (tr) tr.innerHTML += tr.innerHTML;
@@ -236,7 +135,7 @@
           <li><a href="${SITE}/login">ورود یا ثبت‌نام</a></li>
           <li><a href="${SITE}/order/history">پیگیری سفارش</a></li>
           <li><a href="${SITE}/posting-methods">روش‌های ارسال</a></li>
-          <li><a href="${festival ? "index.html" : "festival.html"}">${festival ? "نسخهٔ اصلی" : "نسخهٔ جشنواره"}</a></li>
+          <li><a href="${festival ? "/" : "/yalda/"}">${festival ? "نسخهٔ اصلی" : "نسخهٔ جشنواره"}</a></li>
         </ul>
       </nav>
       <a class="m-call" href="tel:+98216424">پشتیبانی <b dir="ltr">021 6424</b></a>`;
@@ -291,8 +190,8 @@
 
   /* ---------- showcase banners: built from real products of each section ---------- */
   const SHOWS = [
-    { sec: "پاوربانک", title: "شارژ همراهت، همیشه پر.", text: "پاوربانک‌های ۱۰ تا ۵۰ هزار میلی‌آمپر، با پیک همان‌روز.", path: "/category/پاوربانک", tone: "s0" },
-    { sec: "ساعت هوشمند", title: "ساعتی که پا به پایت می‌آید.", text: "از اپل‌واچ تا مچ‌بند شیائومی، این هفته در فرفره.", path: "/category/خرید-ساعت-و-مچ-بند-هوشمند", tone: "s2" },
+    { sec: "پاوربانک", title: "شارژ همراهت، همیشه پر.", text: "پاوربانک‌های ۱۰ تا ۵۰ هزار میلی‌آمپر.", path: "/category/پاوربانک", tone: "s0" },
+    { sec: "ساعت هوشمند", title: "ساعتی که پا به پایت می‌آید.", text: "از اپل‌واچ تا مچ‌بند شیائومی، در فرفره.", path: "/category/خرید-ساعت-و-مچ-بند-هوشمند", tone: "s2" },
     { sec: "هدفون بی سیم", title: "صدا، بدون سیم.", text: "ایرپاد، انکر، یوگرین و مدل‌های اقتصادی.", path: "/category/هدفون-هدست-هندزفری", tone: "s1" },
   ];
   function buildShowcase(feed, groups) {
@@ -395,7 +294,7 @@
   const wide = window.matchMedia("(min-width: 900px)");
   let megaFeed = null, megaAt = -1, megaTimer = 0;
   if (catNav) {
-    const dealsLabel = catNav.dataset.deals === "#gifts" ? "هدیه‌های جشنواره" : "تخفیف‌های امروز";
+    const dealsLabel = catNav.dataset.deals === "#gifts" ? "هدیه‌های جشنواره" : "تخفیف‌های ثبت‌شده";
     catNav.innerHTML =
       CATS.map(([name, ic, path], i) => `<li><a href="${esc(catUrl(path))}" data-i="${i}" style="--c:${BLADE[i % 4]}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg>${name}</a></li>`).join("") +
       `<li class="deal-li"><a class="deal" href="${esc(catNav.dataset.deals)}">${dealsLabel}</a></li>`;
@@ -409,7 +308,7 @@
       `<li><a href="${esc(catUrl(p))}" data-m="${k}" style="--c:${BLADE[k % 4]}"${k === i ? ' aria-current="true"' : ""}>${icon(c)}${n}</a></li>`).join("")}</ul>`;
     const body = rows.length
       ? `<div class="mega-grid">${rows.map((r) => { const p = offPct(r); return `<a class="mega-item" style="--c:${BLADE[i % 4]}" href="${esc(megaFeed.productBase + r[3])}"><span class="pic">${img(megaFeed, r) || icon(ic)}</span><span class="mi-txt"><span class="nm">${esc(r[2])}</span><span class="mi-price"><b>${fa(r[5])}</b> تومان${p ? `<i>٪${fa(p)}</i>` : ""}</span></span></a>`; }).join("")}</div>`
-      : `<div class="mega-empty">${icon(ic)}<p>همهٔ مدل‌های ${name} با قیمت عمده؛ تهران و کرج همان‌روز، بقیهٔ شهرها یک‌روزه.</p><a href="${esc(catUrl(path))}">دیدن ${name}</a></div>`;
+      : `<div class="mega-empty">${icon(ic)}<p>همهٔ مدل‌های ${name} در فروشگاه فرفره.</p><a href="${esc(catUrl(path))}">دیدن ${name}</a></div>`;
     return list + `<div class="mega-body"><div class="mega-head"><h3>${rows.length ? "پرتخفیف‌ترین‌های " + name : name}</h3><a href="${esc(catUrl(path))}">همهٔ ${name}</a></div>${body}</div>`;
   };
   const openMega = (i) => {
@@ -443,7 +342,7 @@
     const when = new Date(feed.capturedAt).toLocaleString("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "medium", timeStyle: "short" });
     $$(".data-state[data-live]").forEach((s) => {
       s.className = "data-state " + (mode === "live" ? "live" : "snap");
-      s.textContent = mode === "live" ? `قیمت‌های زنده از فرفره، ${when}` : `قیمت‌های ثبت‌شده از فرفره، ${when}`;
+      s.textContent = `قیمت‌های ثبت‌شده از فرفره، ${when}`;
     });
 
     const discounted = rows.filter((r) => r[6] > r[5]);
@@ -489,23 +388,11 @@
     $$(".reveal").forEach((el) => io.observe(el));
   }
 
-  async function load() {
-    try {
-      const ac = new AbortController();
-      setTimeout(() => ac.abort(), 7000);
-      // the live proxy runs only on the local server (tools/serve.mjs) and the Cloudflare Worker
-      if (window.FF_STATIC) throw new Error("static host");
-      const r = await fetch("/api/live", { signal: ac.signal });
-      if (!r.ok) throw new Error(r.status);
-      const feed = await r.json();
-      if (!feed.rows || !feed.rows.length) throw new Error("empty");
-      render(feed, "live");
-    } catch {
-      if (window.FF_SNAPSHOT) render(window.FF_SNAPSHOT, "snapshot");
-      else $$(".data-state[data-live]").forEach((s) => (s.textContent = "قیمت‌ها خوانده نشد. صفحه را دوباره باز کن."));
-    }
+  function load(){
+    if(window.FF_SNAPSHOT?.rows?.length) render(window.FF_SNAPSHOT,'snapshot');
+    else document.querySelectorAll('[data-live]').forEach(el=>el.textContent='برای بررسی کالا و قیمت به فروشگاه رسمی بروید.');
   }
   // shared helpers for page-specific scripts (main.js); render() announces each feed with ff:feed
-  window.FF_API = { fa, esc, tehran, CUTOFF, DAY, eta, hm, getCity: () => city, offPct, ICON, iconFor, reduce, img: (feed, r) => img(feed, r), card: (r, feed) => card(r, feed) };
+  window.FF_API = { fa, esc, getCity: () => city, offPct, ICON, iconFor, reduce, img: (feed, r) => img(feed, r), card: (r, feed) => card(r, feed) };
   load();
 })();

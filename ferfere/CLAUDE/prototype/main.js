@@ -3,40 +3,11 @@
 (() => {
   const A = window.FF_API;
   if (!A) return;
-  const { fa, esc, tehran, CUTOFF, DAY, offPct, reduce } = A;
+  const { fa, esc, offPct, reduce } = A;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const pad = (n) => fa(String(n).padStart(2, "0"));
   const pinBadge = '<svg viewBox="-110 -110 220 220" aria-hidden="true"><use href="#pinwheel"/></svg>';
-
-  /* ---------- same-day cutoff: one source for the slide clock and the flash-sale timer ---------- */
-  function cutoffLeft() {
-    const t = tehran(), cut = CUTOFF[t.wd];
-    const now = new Date();
-    const sec = t.h * 3600 + t.m * 60 + now.getSeconds();
-    if (cut !== null && sec < cut * 3600) return { left: cut * 3600 - sec, cut };
-    let d = (t.wd + 1) % 7;
-    while (CUTOFF[d] === null) d = (d + 1) % 7;
-    return { left: 0, next: DAY[d] };
-  }
-  const cells = (left, cls) => {
-    const h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), s = left % 60;
-    const c = (v, l) => `<span class="${cls}"><b>${pad(v)}</b><small>${l}</small></span>`;
-    return `${c(h, "ساعت")}${c(m, "دقیقه")}${c(s, "ثانیه")}`;
-  };
-  function tick() {
-    const c = cutoffLeft();
-    const sd = $("#sameday"), ft = $("#flash-timer");
-    if (c.left > 0) {
-      if (sd) sd.innerHTML = `<span class="sd-label">تا ساعت ${fa(c.cut)} سفارش بدهی، امروز می‌رسد:</span>${cells(c.left, "sd-cell")}`;
-      if (ft) ft.innerHTML = `<span class="ft-label">تا پایان ارسال همان‌روز</span>${cells(c.left, "ft-cell")}`;
-    } else {
-      if (sd) sd.innerHTML = `<span class="sd-label">سفارش‌های الان ${c.next} در تهران تحویل می‌شوند.</span>`;
-      if (ft) ft.innerHTML = `<span class="ft-label">سفارش‌های الان ${c.next} می‌رسند</span>`;
-    }
-  }
-  tick();
-  setInterval(tick, 1000);
 
   /* ---------- dial ticks (slide 4) ---------- */
   const ticks = $(".ticks");
@@ -173,44 +144,16 @@
   addEventListener("ff:feed", (e) => onFeed(e.detail));
 })();
 
-/* same-day band: Tehran and Karaj the same day (at most 5 hours), other cities in one day */
-(() => {
-  const A = window.FF_API, band = document.querySelector(".eta-band");
-  if (!A || !band) return;
-  const { fa, tehran, CUTOFF, eta } = A;
-  const q = (s) => band.querySelector(s);
-  const tick = () => {
-    const t = tehran(), e = eta(), now = t.h * 60 + t.m;
-    band.classList.toggle("open", e.today);
-    band.classList.toggle("other", !!e.other);
-    if (e.other) {
-      q("[data-eta-kicker]").textContent = "شهرهای دیگر: ارسال یک‌روزه";
-      q("[data-eta-head]").textContent = "سفارشت یک‌روزه به شهرت می‌رسد.";
-      q("[data-eta-sub]").textContent = "فرفره به همهٔ شهرهای کشور یک‌روزه ارسال می‌کند.";
-      q("[data-eta-cut]").textContent = "ثبت و بسته‌بندی";
-      q("[data-eta-day]").textContent = "یک روز بعد";
-      q('[data-step="2"] b').textContent = "ارسال به شهرت";
-      q('[data-step="2"] span').textContent = "از انبار تهران";
-      band.style.setProperty("--p", ".5");
-      return;
-    }
-    q("[data-eta-kicker]").textContent = "تهران و کرج: همان‌روز، حداکثر ۵ ساعته";
-    q('[data-step="2"] b').textContent = "پیک فرفره";
-    if (e.today) {
-      const hh = Math.floor(e.left / 60), mm = e.left % 60;
-      q("[data-eta-head]").textContent = `${hh ? fa(hh) + " ساعت" : ""}${hh && mm ? " و " : ""}${mm || !hh ? fa(mm) + " دقیقه" : ""} تا مهلت ارسال امروز`;
-      q("[data-eta-sub]").textContent = `اگر الان سفارش بدهی، حداکثر تا ساعت ${e.by} در تهران یا کرج دستت است.`;
-      q("[data-eta-cut]").textContent = `ساعت ${fa(e.cut)}`;
-      q("[data-eta-day]").textContent = `تا ساعت ${e.by}`;
-      band.style.setProperty("--p", Math.min(1, now / (e.cut * 60)).toFixed(4));
-    } else {
-      q("[data-eta-head]").textContent = `سفارش الان، ${e.next ? "فردا" : e.day} به دستت می‌رسد.`;
-      q("[data-eta-sub]").textContent = "مهلت ارسال امروز تمام شده؛ سفارش‌های الان در اولین روز کاری بعد، حداکثر ۵ ساعت بعد از شروع ارسال می‌رسند.";
-      q("[data-eta-cut]").textContent = CUTOFF[t.wd] === null ? "جمعه ارسال نداریم" : "تمام شد";
-      q("[data-eta-day]").textContent = e.next ? "فردا" : e.day;
-      band.style.setProperty("--p", "1");
-    }
-  };
-  tick(); setInterval(tick, 30000);
-  document.addEventListener("ff:eta", tick);
-})();
+
+// Delivery methods, without an invented SLA or date.
+function updateDelivery(){
+  const local=window.FF_API.getCity()==='thr';
+  const set=(key,value)=>document.querySelector('[data-eta-'+key+']').textContent=value;
+  set('kicker',local?'تهران':'شهرهای دیگر');
+  set('head',local?'پیک در تهران':'ارسال پستی');
+  set('sub',local?'زمان تحویل به روز کاری و ساعت سفارش بستگی دارد. برای تحویل حضوری، ابتدا فعال بودن این روش را در سفارش بررسی کن.':'زمان دریافت به مقصد و برنامهٔ پست بستگی دارد. هزینه و روش نهایی را در سفارش بررسی کن.');
+  set('cut',local?'تهران':'خارج تهران');
+  document.querySelector('[data-step="2"] span').textContent=local?'پیک':'پست';
+}
+updateDelivery();
+document.addEventListener('ff:eta',updateDelivery);

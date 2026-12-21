@@ -1,3 +1,7 @@
+import {groundVolumes} from '/assets/pickup-marker.js?v=2';
+import {openPickup} from "/assets/pickup-510.js?v=2";
+const pickup=document.querySelector("[data-pickup]");
+pickup.onclick=()=>openPickup(false,pickup);
 import{officeVolumes}from"/assets/sales-floor510.js?v=5";
 'use strict';
 const $=id=>document.getElementById(id),svg=$('building'),NS='http://www.w3.org/2000/svg';
@@ -53,6 +57,15 @@ function draw(){
   fragment.append(g);
  }
 
+ const ground=node('g',{role:'button',tabindex:'0',class:'b-level','data-floor':'pickup','aria-label':'همکف، باجهٔ تحویل حضوری',opacity:1-state.focus*.88});
+ groundVolumes(4.35,(x,y,z,w,h,d,c)=>{
+   const X=37.4/27,Z=17.2/14,H=(state.gap*1.05-1.10)/(4.35*1.02-.12-.72);
+   box(ground,(x-w/2)*X,(z-d/2)*Z,state.gap+1.10+(y-h/2-.72)*H,w*X,d*Z,h*H,[c,c,c,'none']);
+ });
+ label(ground,[18.45,8.55,state.gap*1.46],{main:'#ffba71',edge:'#fff1d1',id:'۰'});
+ ground.onclick=()=>openPickup(false,ground);
+ ground.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ground.onclick()}};
+ fragment.append(ground);
  const office=node('g',{role:'button',tabindex:'0',class:'b-level','data-floor':'office','aria-label':'طبقهٔ اول، فروش'});
  const level=state.gap*2.05;
  officeVolumes((x,y,z,w,h,d,c,_id,kind,angle,triangle)=>{
