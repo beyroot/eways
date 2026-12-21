@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const narrow = matchMedia('(max-width:960px)');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)');
 const types = { action:'عملیات و ارجاع', if:'مشروط', info:'تبادل اطلاعات', auto:'خودکار' };
-const places = {w510:'/?warehouse=510', w2:'/?warehouse=2', staff:'/?warehouse=510&zone=sales-p1', warehouse:'/'};
+const places = {pickup:'/?warehouse=510&zone=pickup',w510:'/?warehouse=510', w2:'/?warehouse=2', staff:'/?warehouse=510&zone=sales-p1', warehouse:'/'};
 const normalize = s => s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/510/g,'۵۱۰').replace(/2/g,'۲').replace(/[\s\u200c\u064b-\u065f]/g,'');
 let nodes, edges, selected, list=false, positions, observer;
 const byId = id => nodes.get(id);
@@ -31,6 +31,8 @@ function addDetail(){
  const actions=el('div','actions');
  if(n.title)actions.append(link('نمودار فرایند','/studio/?flow='+n.id+'#process'),link('بازپخش','/operations/?scenario='+n.scenario));
  else if(places[n.id])actions.append(link('دیدن روی نقشه',places[n.id]));
+ if(n.id==='pickup'||n.id==='fulfillment') actions.append(link('راهنمای تحویل حضوری','/pickup/'));
+ if(n.id==='ferfere')actions.append(link('مسیر فرفره','/pickup/?via=ferfere'));
  if(actions.children.length)box.append(actions);
  for(const incoming of [true,false]){
   const links=edges.filter(e=>e[incoming?'to':'from']===selected);
@@ -104,7 +106,9 @@ function wire(e,hot,w,h,avoid){
   }else if(Math.abs(dy)>170){
    d+=' C '+[x+dx*.12,y+dy*.6,u-dx*.3,v-dy*.25,u,v].join(' ');
   }else d+=' C '+[x+bend,y+dy*.48,u+bend,v-dy*.48,u,v].join(' ');
- }else if(e.via){
+ }else if(e.via?.length===2){
+  const [a,b]=e.via;d+=' Q '+[a*w/1000,b*h/650,u,v].join(' ');
+ }else if(e.via?.length===4){
   const [a,b,c,f]=e.via;d+=' C '+[a*w/1000,b*h/650,c*w/1000,f*h/650,u,v].join(' ');
  }else{
   const bend=Math.min(25, Math.hypot(dx,dy)*.11);
@@ -267,7 +271,7 @@ function start(data){
  observer=new ResizeObserver(draw);observer.observe($('frame'));
  document.fonts.ready.then(draw);
 }
-fetch('./graph.json?v=1').then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(start).catch(()=>{
+fetch('./graph.json?v=2').then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(start).catch(()=>{
  $('workspace').hidden=$('tools').hidden=true;
  $('fallback').hidden=false;
  $('fault').textContent='شبکه بارگیری نشد. نمودار و بازپخش هر فرایند از فهرست زیر در دسترس است.';

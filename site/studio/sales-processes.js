@@ -129,6 +129,11 @@
       a.href = '/operations/?scenario='+encodeURIComponent(m.replay);
       stack.append(a);
     }
+    if (m.id==='fulfillment'||m.id==='sales-order'){
+      const link=el('a','','مسیر تحویل حضوری پس از آماده‌سازی');
+      link.href='/pickup/';
+      stack.append(link);
+    }
     relatedBox = stack;
     process.append(stack);
   }
@@ -145,6 +150,10 @@
     }
     groupTabs();
     const id = currentTab()?.dataset.flow;
+    if (id==='fulfillment'){
+      addRelated({id,replay:'mixed'});
+      return;
+    }
     const model = cfg.get(id);
     if (!model) {
       if (relatedBox?.isConnected) relatedBox.remove();

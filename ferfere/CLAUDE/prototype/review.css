@@ -1,0 +1,9 @@
+.review{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;padding:1px max(12px,4vw);font-size:.93rem;background:#eae6ff;color:#25194f}
+.review nav{display:flex;gap:clamp(10px,2vw,28px);align-items:center;justify-content:space-between}
+.review a,.hours a,.proto-note a,.eta-facts a{color:inherit;font-weight:680;text-decoration:underline;text-underline-offset:4px}
+.review a{min-height:44px;display:flex;align-items:center}
+.review a:focus-visible{outline:3px solid #7748d0}
+.ticker,#sameday,#flash-timer,#fest-count,#gift-note{display:none}
+@media(max-width:790px){.review{justify-content:center;padding:5px 10px 0;font-size:.875rem}.review nav{width:100%;max-width:450px}.review a{white-space:nowrap}.review span{font-size:.83rem}}
+@media(max-width:359px){.review nav{flex-wrap:wrap;justify-content:center;gap:0 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
