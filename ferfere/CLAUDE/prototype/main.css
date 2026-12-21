@@ -2,9 +2,9 @@
 
 /* ---------- banner stage ---------- */
 .stage{max-width:var(--max);margin:18px auto 8px;padding:0 var(--pad);position:relative}
-.stage-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r-l);scroll-behavior:smooth;overscroll-behavior-x:contain}
-.stage-track::-webkit-scrollbar{display:none}
-.sx{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:480px;padding:48px 56px 76px;box-sizing:border-box;position:relative;overflow:hidden;color:#fff}
+.stage-track{overflow:hidden;border-radius:var(--r-l);touch-action:pan-y}
+.stage-rail{display:flex;transition:transform .8s var(--ease-wind)}
+.sx{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:480px;padding:48px 56px 76px;box-sizing:border-box;position:relative;overflow:hidden;color:#fff}
 .sx0{background:var(--ink)}.sx1{background:var(--pom-deep)}.sx2{background:var(--sky-deep)}.sx3{background:#6A2BD9}
 .sx::before{content:"";position:absolute;inset:auto -10% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.07)}
 .sx-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:16px}
@@ -182,9 +182,10 @@
 }
 @media (max-width:520px){.st-dot i{width:22px}.ft-cell{min-width:48px}.ft-cell b{font-size:1.35rem}.plate.p0{width:52%}.charge i{height:100px;width:24px}}
 @media (prefers-reduced-motion:reduce){
-  .stage-track{scroll-behavior:auto}
+  .stage-rail{transition:none}
   .sx .sx-title span,.sx .sx-kicker,.sx .sx-sub,.sx .sx-cta,.sx .sameday,.plate{opacity:1!important;transform:none!important;transition:none}
   .dashes path,.rider2,.rider2 .speed path,.charge i,.ring,.dial,.flash-bg,.spot-pic::before,.spot-pic img,.marq-track,.plate img,.flash-grid li,.meter i span{animation:none!important}
   .ring{opacity:.3}
   .st-dot[aria-current=true] i::after{animation:none;transform:scaleX(1)}
 }
+.plate.p2 .off{inset-inline-end:auto;inset-inline-start:10px}

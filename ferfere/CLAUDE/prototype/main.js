@@ -53,7 +53,8 @@
     stage.style.setProperty("--dur", DUR + "ms");
     dots.innerHTML = slides.map((s, i) => `<button type="button" class="st-dot" aria-label="بنر ${fa(i + 1)}"${i ? "" : ' aria-current="true"'}><i></i></button>`).join("");
     const dotEls = $$(".st-dot", dots);
-    const rtl = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+    const rail = $(".stage-rail", track);
+    const rtl = getComputedStyle(track).direction === "rtl" ? 1 : -1; // RTL: later slides sit to the left, so the rail moves right
     let at = 0, timer = 0, userPaused = reduce, hover = false, visible = true;
     if (reduce) { stage.classList.add("still"); $(".st-play", stage).setAttribute("aria-pressed", "true"); }
     const mark = (i) => {
@@ -63,7 +64,7 @@
     };
     const go = (i) => {
       i = (i + slides.length) % slides.length;
-      track.scrollTo({ left: rtl * i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+      rail.style.transform = `translateX(${rtl * i * 100}%)`;
       mark(i);
       schedule();
     };
@@ -73,11 +74,9 @@
       stage.classList.toggle("paused", !running());
       if (running()) timer = setTimeout(() => go(at + 1), DUR);
     }
-    let scrollT = 0;
-    track.addEventListener("scroll", () => {
-      clearTimeout(scrollT);
-      scrollT = setTimeout(() => { const i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth); if (i !== at) { mark(i); schedule(); } }, 120);
-    }, { passive: true });
+    let x0 = null;
+    track.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+    track.addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(at + (dx * rtl > 0 ? 1 : -1)); });
     dotEls.forEach((d, i) => d.addEventListener("click", () => go(i)));
     $(".st-prev", stage).addEventListener("click", () => go(at - 1));
     $(".st-next", stage).addEventListener("click", () => go(at + 1));
@@ -93,12 +92,11 @@
     stage.addEventListener("focusin", () => { hover = true; schedule(); });
     stage.addEventListener("focusout", (e) => { if (!stage.contains(e.relatedTarget)) { hover = false; schedule(); } });
     stage.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(at + (rtl < 0 ? 1 : -1)); }
-      if (e.key === "ArrowRight") { e.preventDefault(); go(at + (rtl < 0 ? -1 : 1)); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(at + (rtl > 0 ? 1 : -1)); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(at + (rtl > 0 ? -1 : 1)); }
     });
     document.addEventListener("visibilitychange", schedule);
     if ("IntersectionObserver" in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; schedule(); }, { threshold: .35 }).observe(stage);
-    addEventListener("resize", () => track.scrollTo({ left: rtl * at * track.clientWidth }));
     mark(0);
     schedule();
   }
