@@ -1,0 +1,107 @@
+/* Festival theme: Yalda night + Christmas. Loaded after styles.css; overrides tokens and adds the night scene. */
+:root{
+  --night:#160B24;      /* شب یلدا */
+  --pom:#C8173F;        /* انار */
+  --seed:#FF4D6D;       /* دانهٔ انار */
+  --pine:#1E7A4B;       /* کاج */
+  --gold:#F5B942;       /* شمع و ستاره */
+  --snow:#FFF7F0;
+  --pom-deep:#C8173F;
+  --blade-1:#E0193E;    /* the price blade turns pomegranate */
+  --paper:#FBF6F1;
+}
+body{background:var(--paper)}
+.ticker{background:var(--pom)}
+.ticker-track span::before{background:var(--gold)!important}
+.ticker b{font-weight:900}
+.top{background:color-mix(in srgb,var(--paper) 90%,transparent)}
+
+/* the night hero */
+.night{position:relative;background:var(--night);color:var(--snow);overflow:hidden;isolation:isolate}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.girih{position:absolute;inset:0;width:100%;height:100%;color:rgba(245,185,66,.09);z-index:0}
+.night-inner{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:clamp(32px,6vw,72px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.fest-name{margin:0 0 14px;color:var(--gold);font-weight:800}
+.night h1{font-size:clamp(2rem,4.4vw,3.7rem);font-weight:900;line-height:1.2;letter-spacing:0}
+.night h1 .ln{display:block}@media (min-width:900px){.night h1 .ln{white-space:nowrap}}
+.night .lede{color:#E9DCE6;margin:18px 0 20px}
+.night .lede b{color:var(--gold);font-weight:900}
+.countdown{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.cd-label{align-self:center;font-weight:800;margin-inline-end:6px}
+.cd{display:grid;justify-items:center;min-width:64px;padding:8px 10px;border-radius:14px;background:rgba(255,247,240,.08);border:1px solid rgba(245,185,66,.4)}
+.cd b{font-size:1.7rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--gold)}
+.cd small{font-size:var(--t-xs);opacity:.8}
+.gift-note{margin:12px 0 22px;font-size:var(--t-s);color:#E9DCE6}
+.btn.gold{background:var(--gold);color:var(--night)}
+.btn.gold:hover{background:#ffcb60}
+.btn.ghost-light{border-color:rgba(255,247,240,.6);color:var(--snow)}
+.sofreh{width:100%;max-width:520px;justify-self:center;overflow:visible}
+.moon{fill:#FFF1D6;filter:drop-shadow(0 0 30px rgba(255,225,160,.55))}
+.tree .tier path{fill:var(--pine)}
+.tree .t2 path{fill:#239057}.tree .t3 path{fill:#2BA867}
+.trunk{fill:#6B3B22}
+.baubles circle{fill:var(--seed);animation:twinkle 2.4s ease-in-out infinite}
+.baubles circle:nth-child(2n){fill:var(--gold);animation-delay:-1.2s}
+@keyframes twinkle{50%{opacity:.55}}
+.table path{stroke:rgba(255,247,240,.25)}
+.rind{fill:#2E8B57}.flesh{fill:#F0384F}.pips ellipse{fill:#1A0F12}
+.pom .skin{fill:var(--pom)}.pom .crown{fill:var(--pom)}.pom .cut{fill:#F7E3D3}.pom .arils circle{fill:var(--seed);stroke:#8E0F2B;stroke-width:1}
+.wax{fill:#F7E3D3}
+.flame{fill:var(--gold);transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.6s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(245,185,66,.8))}
+@keyframes flicker{30%{transform:scale(.92,1.06) rotate(-2deg)}60%{transform:scale(1.05,.95) rotate(2deg)}}
+@media (max-width:819px){
+  .night-inner{grid-template-columns:1fr}
+  .sofreh{order:-1;max-width:360px}
+}
+
+/* gift bands */
+.gifts{max-width:var(--max);margin:0 auto;padding:36px var(--pad) 12px}
+.band-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.band-tabs button{flex:none;border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.band-tabs button small{font-weight:600;color:var(--mute);margin-inline-start:4px}
+.band-tabs button[aria-selected=true]{background:var(--pom);border-color:var(--pom);color:#fff}
+.band-tabs button[aria-selected=true] small{color:#ffd9df}
+.empty{color:var(--mute);padding:24px}
+
+/* festival deals band */
+.fest-deals{background:var(--pom)}
+.fest-deals .data-state{color:#ffd9df}
+[data-theme=festival] .card .off{background:var(--pom);border-radius:50% 50% 50% 8px;min-width:40px;text-align:center}
+[data-theme=festival] .card .fast{color:var(--pine)}
+[data-theme=festival] .card{border-top:3px solid var(--gold)}
+
+/* fal */
+.fal{max-width:var(--max);margin:36px auto;padding:0 var(--pad)}
+.fal-inner{background:var(--night);color:var(--snow);border-radius:var(--r-l);padding:clamp(28px,5vw,56px);text-align:center;position:relative;overflow:hidden}
+.fal-ornament{width:92px;height:92px;color:var(--gold);margin:0 auto 8px;display:block}
+.fal h2{font-size:var(--t-2xl);font-weight:900}
+.fal-inner>p{max-width:34em;margin:10px auto 22px;color:#E9DCE6}
+.fal-out{margin:28px auto 0;max-width:640px;display:grid;gap:18px}
+.fal-out.open{animation:unfold .9s var(--ease-wind) both}
+@keyframes unfold{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.fal blockquote{margin:0;padding:22px;border:1px solid rgba(245,185,66,.45);border-radius:var(--r-m);font-size:var(--t-l);line-height:2}
+.fal blockquote p{margin:0}
+.fal cite{display:block;font-style:normal;color:var(--gold);font-size:var(--t-s);margin-top:6px}
+.fal-gift{display:flex;align-items:center;gap:14px;text-align:start;background:var(--snow);color:var(--night);border-radius:var(--r-m);padding:12px;text-decoration:none}
+.fal-pic{flex:none;width:84px;height:84px;border-radius:12px;background:#fff;display:grid;place-items:center;position:relative;overflow:hidden}
+.fal-pic img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:#fff}
+.fal-pic .ph{position:absolute;width:44%;height:44%;opacity:.25}
+.fal-gift small{display:block;color:var(--pom);font-weight:800}
+.fal-gift b{display:block;font-weight:700;line-height:1.6}
+.fal-gift em{font-style:normal;font-weight:900;font-variant-numeric:tabular-nums}
+
+/* banners */
+.xmas{background:var(--pine)}
+.xtree path{fill:#2BA867}.xtrunk{fill:#6B3B22}
+.xballs circle{fill:var(--seed);animation:twinkle 2s ease-in-out infinite}
+.xballs circle:nth-child(2n){fill:var(--gold);animation-delay:-1s}
+.gift-box rect{fill:var(--pom)}.gift-box .ribbon{stroke:var(--gold);stroke-width:5;fill:none}
+.snapp{background:var(--night)}
+
+/* support turns gold-candle */
+.support{background:var(--gold)}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+
+/* festival tabs */
+[data-theme=festival] .catnav-row .deal{color:var(--pom)}
+[data-theme=festival] .mega-head a,[data-theme=festival] .mega-empty a{color:var(--pom)}
