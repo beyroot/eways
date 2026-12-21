@@ -86,3 +86,8 @@
 - **نبض تخفیف:** میانگین تخفیف هر دسته از قیمت‌های صفحه اصلی (در پروتوتایپ ساخته شده).
 - **ساعت ارسال:** شمارش معکوس تا مهلت همان‌روز (در پروتوتایپ ساخته شده).
 - با دسترسی به داده فروش: نقشه حرارتی سفارش بر اساس ساعت روز (برای تنظیم مهلت ۱۶)، سهم تهران/شهرستان، دسته‌هایی که بیشترین سفارش همان‌روز دارند.
+
+## Dec 21 brief and motion catalog
+- Comparison brief (Claude Doc): https://claude.ai/artifact/SyE9SjbwnoTwjbvwAdX14c
+- Motion catalog source: `ferfere/CLAUDE/catalog/` (17 live motion demos, tokens, before/after gallery, rules).
+- Delivery rule from the owner (Dec 21): Tehran and Karaj same day, at most 5 hours; other cities one-day. The live site's shipping page and meta description still say otherwise and must be updated.

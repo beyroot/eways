@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاتالوگ موشن فرفره</title>
+<meta name="claude:search" content="کاتالوگ زندهٔ حرکت‌های طراحی جدید صفحهٔ اصلی فروشگاه فرفره و نسخهٔ جشنوارهٔ یلدا. هر حرکت یک نمونهٔ زنده دارد، با کاربرد، ماشه، زمان، منحنی و رفتار در حالت کم‌حرکت. بعد از آن جدول توکن‌های زمان، گالری قبل و بعد سایت فعلی و طرح جدید، و قواعد کارایی و دسترس‌پذیری می‌آید. شبیه یک راهنمای موشن در سیستم طراحی است.">
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn-latin-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;
+--ink:light-dark(#16133F,#EDEBFA);--bg:light-dark(#F5F4FB,#0E0C26);--card:light-dark(#FFFFFF,#1A1740);--line:light-dark(#E3E1F0,#2C2860);--mute:light-dark(#5A577A,#ABA7CF);
+--night:#16133F;--b0:#1E9BFF;--b1:#FF2F87;--b2:#8B3DFF;--b3:#FFB21E;--sky:light-dark(#0A6FD1,#5DB8FF);--pom:light-dark(#D6156B,#FF6BA8);
+--out:cubic-bezier(.16,1,.3,1);--wind:cubic-bezier(.2,.9,.25,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:0}
+a{color:var(--sky)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--b0);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+html.paused *,html.paused *::before,html.paused *::after{animation-play-state:paused!important}
+
+/* hero */
+.hero{background:var(--night);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(560px,88vh);padding-block:40px}
+.hero h1{font-size:clamp(34px,5.2vw,52px);font-weight:900}
+.hero p{font-size:17px;max-width:34em;color:#D9D6F5;margin:16px 0 0}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:var(--night);font-weight:800}
+.pill.ghost{background:rgba(255,255,255,.12);color:#fff}
+.hero .facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px}
+.hero .facts b{display:block;font-size:30px;font-weight:900;line-height:1}
+.hero .facts span{font-size:13px;color:#B9B5E2}
+.big{display:grid;place-items:center;position:relative}
+.big svg{width:min(420px,100%);height:auto;filter:drop-shadow(0 26px 40px rgba(0,0,0,.45))}
+.big .speed{position:absolute;bottom:4%;font-size:13px;color:#B9B5E2;background:rgba(255,255,255,.08);padding:4px 12px;border-radius:999px}
+.note{background:var(--b3);color:var(--night);font-weight:700;font-size:15px;text-align:center;padding:10px 16px}
+.note[hidden]{display:none}
+.note button{margin-inline-start:10px;border:0;border-radius:999px;background:var(--night);color:#fff;min-height:36px;padding:0 14px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding-block:8px;scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px}
+.scroll a:hover{background:var(--card)}
+html{scroll-padding-top:72px}
+@media(max-width:899px){.nav{position:static}}
+
+section{padding-block:56px}
+.sh{display:grid;gap:8px;margin-bottom:26px;max-width:60em}
+.sh h2{font-size:clamp(28px,3.6vw,40px);font-weight:900}
+.sh p{margin:0;color:var(--mute);font-size:17px}
+
+/* tokens */
+.tok{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:12em minmax(0,1fr);gap:12px;align-items:center}
+.bar .lab{font-weight:700;font-size:15px}
+.bar .lab small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.bar .tr{height:30px;background:var(--card);border-radius:8px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.bar .fl{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--c,var(--b0));border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-inline:8px;color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+.bar .fl.dark{color:var(--night)}
+.curve{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.curve svg{width:100%;height:auto;display:block}
+.curve .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mute)}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.btn:hover{border-color:var(--ink)}
+
+/* catalog */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.m .demo{position:relative;height:250px;background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.m.wide{grid-column:1/-1}.m.wide .demo{height:320px}
+.m .demo.night{background:var(--night);color:#fff}
+.m .bd{padding:18px 20px 20px;display:grid;gap:10px}
+.m .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.m h3{font-size:21px;font-weight:900}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--mute);white-space:nowrap}
+.tag.f{background:#FBE3EC;color:#A50E4C}
+.m dl{margin:0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:6px 12px;font-size:15px}
+.m dt{color:var(--mute)}
+.m dd{margin:0}
+.m code{font-size:13px;background:var(--bg);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+.replay{position:absolute;bottom:12px;inset-inline-end:12px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--night);color:#fff;font-size:14px;font-weight:700;z-index:3}
+.night .replay{background:#fff;color:var(--night)}
+.hint{position:absolute;bottom:14px;inset-inline-start:14px;font-size:13px;color:var(--mute);z-index:3}
+.night .hint{color:#B9B5E2}
+
+/* demo: pinwheel */
+.dw svg{width:170px;height:170px}
+/* demo: stage */
+.stg{width:min(92%,460px);height:190px;border-radius:20px;overflow:hidden;position:relative;background:var(--night)}
+.rail{display:flex;height:100%;transition:transform .8s var(--wind)}
+.sl{flex:0 0 100%;height:100%;padding:22px;color:#fff;display:grid;align-content:center;gap:6px}
+.sl:nth-child(1){background:#D6156B}.sl:nth-child(2){background:#6B2BD9}.sl:nth-child(3){background:var(--night)}
+.sl b{font-size:24px;font-weight:900;line-height:1.2}
+.sl span{font-size:14px;opacity:.85}
+.sl>*{opacity:0;transform:translateY(22px);transition:opacity .6s var(--wind),transform .6s var(--wind)}
+.sl.on>*{opacity:1;transform:none}.sl.on>:nth-child(2){transition-delay:.08s}.sl.on>:nth-child(3){transition-delay:.28s}
+.dots{position:absolute;bottom:12px;inset-inline-start:22px;display:flex;gap:6px}
+.dots i{width:10px;height:6px;border-radius:6px;background:rgba(255,255,255,.4);overflow:hidden;transition:width .35s var(--wind)}
+.dots i.on{width:34px}
+.dots i.on::after{content:"";display:block;height:100%;background:#fff;transform-origin:right;transform:scaleX(0);animation:fill 7s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+/* demo: entrance */
+.ent{width:min(92%,440px);background:#D6156B;color:#fff;border-radius:20px;padding:22px;display:grid;gap:6px}
+.ent>*{opacity:0;transform:translateY(22px);transition:opacity .6s var(--wind),transform .6s var(--wind)}
+.ent.on>*{opacity:1;transform:none}
+.ent.on>:nth-child(1){transition-delay:0s}.ent.on>:nth-child(2){transition-delay:.08s}.ent.on>:nth-child(3){transition-delay:.18s}.ent.on>:nth-child(4){transition-delay:.28s}.ent.on>:nth-child(5){transition-delay:.38s}
+.ent small{font-size:13px;font-weight:700;opacity:.9}.ent b{font-size:24px;font-weight:900;line-height:1.2}.ent span{font-size:14px}
+.ent em{font-style:normal;justify-self:start;background:#fff;color:#D6156B;font-weight:800;font-size:14px;border-radius:999px;padding:6px 16px;margin-top:4px}
+/* demo: words */
+.words{font-size:clamp(24px,3vw,32px);font-weight:900;max-width:88%;text-align:center;line-height:1.35}
+.words .w{display:inline-block;opacity:0;transform:translate3d(0,.45em,0);transition:opacity .7s var(--out),transform .7s var(--out);transition-delay:calc(var(--i)*60ms)}
+.words.on .w{opacity:1;transform:none}
+/* demo: eta */
+.eta{width:min(92%,480px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:10px}
+.eta .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.eta .k{display:flex;align-items:center;gap:8px}
+.pdot{width:9px;height:9px;border-radius:50%;background:#1BA45B;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(27,164,91,.5)}70%{box-shadow:0 0 0 9px rgba(27,164,91,0)}100%{box-shadow:0 0 0 0 rgba(27,164,91,0)}}
+.city{display:flex;background:var(--bg);border-radius:999px;padding:3px}
+.city button{border:0;background:transparent;color:var(--mute);font-size:13px;font-weight:800;min-height:36px;padding:0 12px;border-radius:999px;transition:background .18s,color .18s}
+.city button[aria-pressed=true]{background:var(--night);color:#fff}
+.eta .msg{font-size:18px;font-weight:900;line-height:1.35}
+.trk{position:relative;height:8px;border-radius:8px;background:var(--bg);margin:8px 0}
+.trk .f{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p,0)*100%);border-radius:inherit;background:linear-gradient(to left,var(--b0),var(--b2),var(--b1));transition:width 1.2s var(--out)}
+.trk .nw{position:absolute;top:50%;inset-inline-start:calc(var(--p,0)*100%);width:30px;height:30px;translate:50% -50%;transition:inset-inline-start 1.2s var(--out)}
+.trk .nw svg{width:100%;height:100%;animation:turn 6s linear infinite}
+.eta.other .trk .nw svg{animation-duration:12s}
+@keyframes turn{to{transform:rotate(360deg)}}
+/* demo: flashlight */
+.fl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(92%,480px)}
+.fc{position:relative;isolation:isolate;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:10px;display:grid;gap:4px;color:#fff;font-size:12px}
+.fc img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;padding:8%}
+.fc b{font-size:13px}
+.fc::before,.fc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s}
+.fc::before{background:radial-gradient(240px circle at var(--fx,-999px) var(--fy,-999px),rgba(120,190,255,.13),transparent 70%)}
+.fc::after{padding:1.5px;background:radial-gradient(240px circle at var(--fx,-999px) var(--fy,-999px),rgba(255,255,255,.95),rgba(30,155,255,.55) 35%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fc.lit::before,.fc.lit::after{opacity:1}
+/* demo: count-up */
+.cu{display:grid;justify-items:center;gap:4px;text-align:center}
+.cu s{color:#B9B5E2;font-size:16px}
+.cu b{font-size:clamp(34px,5vw,48px);font-weight:900;line-height:1}
+.cu span{font-size:14px;color:#B9B5E2}
+/* demo: ring */
+.ring{position:relative;width:200px;aspect-ratio:1;display:grid;place-items:center}
+.ring::before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,var(--b0),var(--b1),var(--b2),var(--b3),var(--b0));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));animation:turn 12s linear infinite}
+.ring img{position:relative;width:58%;height:70%;object-fit:contain;background:#fff;border-radius:50%;padding:10%;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+/* demo: meters */
+.mt{width:min(88%,420px);display:grid;gap:14px;color:#fff;font-size:14px}
+.mt div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:10px;align-items:center}
+.mt i{height:10px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
+.mt i span{display:block;height:100%;width:var(--v);background:linear-gradient(90deg,var(--b3),var(--b1));border-radius:6px;transform-origin:right}
+.mt.on i span{animation:grow 1s var(--wind) both}
+@keyframes grow{from{transform:scaleX(0)}}
+/* demo: pop */
+.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(88%,380px)}
+.pp li{list-style:none;aspect-ratio:1.3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.pp.on li{animation:pop .5s var(--wind) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+/* demo: hover */
+.hv{display:grid;grid-template-columns:repeat(2,minmax(0,150px));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:4px;font-size:13px;transition:transform .25s var(--wind),box-shadow .25s}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;transition:transform .5s var(--out)}
+.card b{font-size:14px}
+.card:hover,.card.on{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(22,19,63,.45)}
+.card.tile:hover img,.card.tile.on img{transform:scale(1.06) rotate(-2deg)}
+/* demo: mega */
+.mg{width:min(92%,480px);position:relative;align-self:start;margin-top:22px}
+.mg .bt{min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 16px;font-weight:800;color:var(--ink)}
+.mg .pn{position:absolute;inset-inline:0;top:52px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 48px -24px rgba(22,19,63,.35);padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;animation:megaIn .22s var(--wind)}
+.mg .pn[hidden]{display:none}
+.mg .pn div{border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:2px;font-size:12px}
+.mg .pn img{width:100%;height:56px;object-fit:contain}
+@keyframes megaIn{from{opacity:0;transform:translateY(-8px)}}
+/* demo: marquee + ticker */
+.mq{width:100%;overflow:hidden;border-block:1px solid var(--line);background:var(--card);padding-block:14px}
+.mq .tr{display:flex;gap:56px;width:max-content;animation:marq 34s linear infinite;font-weight:800;font-size:20px;direction:ltr}
+@keyframes marq{to{transform:translateX(-50%)}}
+.tk{width:100%;overflow:hidden;background:var(--night);color:#fff;padding-block:10px;font-size:14px;font-weight:700}
+.tk .tr{display:flex;gap:48px;width:max-content;white-space:nowrap;padding-inline:24px;animation:tick 38s linear infinite}
+@keyframes tick{to{transform:translateX(50%)}}
+/* demo: reveal */
+.rv{width:min(88%,380px);height:200px;overflow-y:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;display:grid;gap:12px;align-content:start}
+.rv div{height:70px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-weight:800;opacity:0;translate:0 24px;transition:opacity .8s var(--wind),translate .8s var(--wind)}
+.rv div.in{opacity:1;translate:0 0}
+/* demo: rail arrows */
+.ra{width:min(92%,460px);display:grid;gap:10px}
+.ra .bts{display:flex;gap:8px;justify-content:flex-end}
+.rn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;transition:background .18s,border-color .18s,opacity .18s}
+.rn:hover:not(:disabled){background:var(--night);border-color:var(--night);color:#fff}
+.rn:disabled{opacity:.35;cursor:default}
+.ra .row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.ra .row div{flex:0 0 31%;scroll-snap-align:start;height:96px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-weight:800}
+/* demo: snow */
+.sky{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 10%,#2A1E5C,#0F0B2A)}
+canvas.snow{position:absolute;inset:0;width:100%;height:100%}
+.sky p{position:absolute;inset-inline-start:20px;bottom:18px;margin:0;color:#fff;font-weight:900;font-size:22px;line-height:1.3;z-index:2}
+
+/* before / after */
+.ba{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.pair{flex:0 0 min(100%,1000px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;display:grid;gap:14px}
+.pair h3{font-size:22px;font-weight:900}
+.pair .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair figure{margin:0;display:grid;gap:8px}
+.pair .ph{height:clamp(200px,30vw,340px);border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.pair img{max-width:100%;max-height:100%;object-fit:contain}
+.pair figcaption{font-size:15px}
+.pair figcaption b{display:block;font-size:14px;color:var(--mute)}
+.pair figure.new figcaption b{color:var(--sky)}
+.bactl{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;margin:0;list-style:none}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.rules b{display:block;font-size:17px;margin-bottom:4px}
+footer{background:var(--night);color:#D9D6F5;padding-block:30px;font-size:15px}
+footer a{color:#fff}
+
+@media(max-width:860px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+ .big{order:-1}.big svg{width:220px}
+ .tok,.grid,.rules{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ .pair .two{grid-template-columns:minmax(0,1fr)}
+ .m dl{grid-template-columns:minmax(0,1fr)}.m dt{margin-top:4px}
+ .bar{grid-template-columns:minmax(0,1fr)}
+ .fl3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="pw"><path fill="#1E9BFF" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z"/><path fill="#FF2F87" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z" transform="rotate(90)"/><path fill="#8B3DFF" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z" transform="rotate(180)"/><path fill="#FFB21E" d="M0 0C-9-38-12-74-4-100C34-97 64-74 72-38C46-34 22-20 0 0Z" transform="rotate(270)"/></g>
+</defs></svg>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>کاتالوگ موشن فرفره</h1>
+   <p>هر حرکتی که در طرح جدید صفحهٔ اصلی و نسخهٔ جشنواره هست، اینجا زنده اجرا می‌شود. کنار هر کدام نوشته‌ام برای چه کاری است، با چه چیزی شروع می‌شود، چقدر طول می‌کشد و برای کسی که حرکت کمتر خواسته چه می‌شود.</p>
+   <div class="acts">
+    <button class="pill" id="pause" aria-pressed="false">توقف همهٔ حرکت‌ها</button>
+    <a class="pill ghost" href="#catalog" style="display:inline-grid;place-items:center;text-decoration:none">رفتن به فهرست</a>
+   </div>
+   <div class="facts">
+    <div><b>۱۷</b><span>حرکت</span></div>
+    <div><b>۴</b><span>زمان استاندارد</span></div>
+    <div><b>۱</b><span>منحنی اصلی</span></div>
+    <div><b>۰</b><span>صدا</span></div>
+   </div>
+  </div>
+  <div class="big">
+   <svg viewBox="-120 -120 240 240" role="img" aria-label="فرفرهٔ چهار پره که با اسکرول تندتر می‌چرخد"><g id="hw"><use href="#pw"/></g><circle r="9" fill="#16133F" stroke="#fff" stroke-width="5"/></svg>
+   <span class="speed" id="hspd">اسکرول کنید تا تندتر بچرخد</span>
+  </div>
+ </div>
+</header>
+<div class="note" id="rnote" hidden>سیستم شما حرکت کمتر خواسته، پس حرکت‌ها متوقف‌اند. <button id="rplay">نمایش حرکت‌ها</button></div>
+
+<nav class="nav" aria-label="بخش‌ها"><div class="wrap scroll">
+ <a href="#tokens">زمان‌ها و منحنی</a><a href="#catalog">فهرست حرکت‌ها</a><a href="#before-after">قبل و بعد</a><a href="#rules">قواعد</a>
+</div></nav>
+
+<main>
+<section id="tokens"><div class="wrap">
+ <div class="sh"><h2>چهار زمان، یک منحنی</h2><p>همهٔ حرکت‌های رابط از چهار زمان ثابت و یک منحنی خروج ساخته می‌شوند، تا صفحه یک‌دست حرکت کند. حرکت‌های پس‌زمینه زمان خودشان را دارند.</p></div>
+ <div class="tok">
+  <div class="bars">
+   <div class="bar"><div class="lab">پلکانی · ۶۰ میلی‌ثانیه<small><bdi dir="ltr">--m-stagger</bdi> · بین کلمه‌ها</small></div><div class="tr"><div class="fl" style="--w:5%;--c:var(--b3)"></div></div></div>
+   <div class="bar"><div class="lab">سریع · ۱۸۰ میلی‌ثانیه<small><bdi dir="ltr">--m-fast</bdi> · دکمه، تب</small></div><div class="tr"><div class="fl" style="--w:15%"></div></div></div>
+   <div class="bar"><div class="lab">رابط · ۲۴۰ میلی‌ثانیه<small><bdi dir="ltr">--m-ui</bdi> · هاور، کاشی</small></div><div class="tr"><div class="fl" style="--w:20%"></div></div></div>
+   <div class="bar"><div class="lab">ورود · ۷۰۰ میلی‌ثانیه<small><bdi dir="ltr">--m-enter</bdi> · عنوان‌ها</small></div><div class="tr"><div class="fl" style="--w:58%;--c:var(--b2)"></div></div></div>
+   <div class="bar"><div class="lab">ریل اسلایدر · ۸۰۰ میلی‌ثانیه<small>حرکت بین اسلایدها</small></div><div class="tr"><div class="fl" style="--w:67%;--c:var(--b1)"></div></div></div>
+   <div class="bar"><div class="lab">نوار ارسال · ۱۲۰۰ میلی‌ثانیه<small>پر شدن نوار پیشرفت</small></div><div class="tr"><div class="fl" style="--w:100%;--c:var(--b1)"></div></div></div>
+  </div>
+  <div class="curve">
+   <svg viewBox="0 0 300 200" aria-label="منحنی خروج: سریع شروع، آرام فرود">
+    <line x1="20" y1="180" x2="280" y2="180" stroke="var(--line)" stroke-width="2"/><line x1="20" y1="20" x2="20" y2="180" stroke="var(--line)" stroke-width="2"/>
+    <path d="M20 180 C61.6 20 98 20 280 20" fill="none" stroke="var(--b0)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M20 180 L280 20" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle id="cdot" r="9" cx="20" cy="180" fill="var(--b1)"/>
+    <text x="276" y="196" text-anchor="end" font-size="12" fill="var(--mute)">زمان</text>
+   </svg>
+   <div class="row"><code>cubic-bezier(.16,1,.3,1)</code><button class="btn" id="crun">اجرای منحنی</button></div>
+   <p style="margin:10px 0 0;font-size:15px;color:var(--mute)">۸۰٪ مسیر در ثلث اول زمان طی می‌شود؛ یعنی صفحه فوری جواب می‌دهد و آرام می‌نشیند. خط‌چین حرکت خطی است.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="catalog" style="padding-top:8px"><div class="wrap">
+ <div class="sh"><h2>۱۷ حرکت، هر کدام زنده</h2><p>از بالای صفحه به پایین. روی گوشی، حرکت‌های وابسته به ماوس خودکار نمایش داده می‌شوند.</p></div>
+ <div class="grid">
+
+  <article class="m"><div class="demo dw"><svg viewBox="-110 -110 220 220" aria-hidden="true"><g class="wsp"><use href="#pw"/></g><circle r="8" fill="#16133F" stroke="#fff" stroke-width="4"/></svg><button class="replay" id="push">هل بده</button></div>
+   <div class="bd"><div class="top"><h3>چرخش فرفره</h3><span class="tag">همهٔ صفحه</span></div>
+   <dl><dt>کاربرد</dt><dd>نشانهٔ برند؛ فرفره یعنی باد و سرعت.</dd><dt>ماشه</dt><dd>همیشه آرام می‌چرخد؛ سرعت اسکرول آن را تندتر می‌کند.</dd><dt>زمان و منحنی</dt><dd>پایه ۰٫۳۵ درجه در هر فریم، با هر اسکرول تا حدود ۱۰ درجه؛ هر فریم ۸٪ به هدف نزدیک می‌شود.</dd><dt>کم‌حرکت</dt><dd>ثابت می‌ایستد.</dd></dl></div></article>
+
+  <article class="m"><div class="demo night"><div class="stg" id="stg"><div class="rail"><div class="sl on"><small>پاوربانک</small><b>شارژ برای کل روز</b><span>امروز سفارش بده، امروز تحویل بگیر</span></div><div class="sl"><small>ساعت هوشمند</small><b>وقتش رسیده</b><span>از انبار عمده، با قیمت عمده</span></div><div class="sl"><small>ارسال</small><b>تهران و کرج، حداکثر ۵ ساعت</b><span>شهرهای دیگر یک‌روزه</span></div></div><div class="dots"><i class="on"></i><i></i><i></i></div></div><button class="replay" id="stp" aria-pressed="false">توقف</button></div>
+   <div class="bd"><div class="top"><h3>ریل اسلایدر اصلی</h3><span class="tag">بالای صفحه</span></div>
+   <dl><dt>کاربرد</dt><dd>چهار پیام اصلی بدون شلوغ کردن بالای صفحه.</dd><dt>ماشه</dt><dd>خودکار هر ۷ ثانیه؛ با نقطه‌ها، فلش‌ها یا کشیدن هم عوض می‌شود. با هاور و خارج از دید می‌ایستد.</dd><dt>زمان و منحنی</dt><dd>ریل <code>800ms</code> با منحنی باد؛ نوار نقطهٔ فعال در ۷ ثانیه خطی پر می‌شود.</dd><dt>کم‌حرکت</dt><dd>بدون پخش خودکار؛ جابه‌جایی فوری.</dd></dl></div></article>
+
+  <article class="m"><div class="demo"><div class="ent on" id="ent"><small>امروز سفارش بده</small><b>امروز تحویل بگیر</b><b style="font-size:18px">در تهران و کرج</b><span>حداکثر ۵ ساعت بعد از سفارش</span><em>دیدن کالاها</em></div><button class="replay" data-re="ent">دوباره</button></div>
+   <div class="bd"><div class="top"><h3>ورود پلکانی محتوای اسلاید</h3><span class="tag">بالای صفحه</span></div>
+   <dl><dt>کاربرد</dt><dd>چشم را به ترتیب از برچسب به عنوان و بعد به دکمه می‌برد.</dd><dt>ماشه</dt><dd>فعال شدن هر اسلاید.</dd><dt>زمان و منحنی</dt><dd>هر جزء <code>600ms</code>، ۲۲ پیکسل بالا می‌آید؛ تأخیرها ۰، ۸۰، ۱۸۰، ۲۸۰ و ۳۸۰ میلی‌ثانیه.</dd><dt>کم‌حرکت</dt><dd>همه از اول دیده می‌شوند.</dd></dl></div></article>
+
+  <article class="m"><div class="demo"><p class="words on" id="wds" data-text="سؤال داری؟ یک تماس کافی است."></p><button class="replay" data-re="wds">دوباره</button></div>
+   <div class="bd"><div class="top"><h3>نمایش کلمه‌به‌کلمه</h3><span class="tag">تیترها</span></div>
+   <dl><dt>کاربرد</dt><dd>تیتر بخش‌ها را خواندنی و زنده می‌کند، بی‌آنکه حروف فارسی از هم جدا شوند.</dd><dt>ماشه</dt><dd>رسیدن تیتر به دید؛ اگر ۶ ثانیه دیده نشد خودش ظاهر می‌شود.</dd><dt>زمان و منحنی</dt><dd>هر کلمه <code>700ms</code> منحنی خروج، فاصلهٔ ۶۰ میلی‌ثانیه، از ۰٫۴۵em پایین‌تر.</dd><dt>کم‌حرکت</dt><dd>متن کامل و ثابت.</dd></dl></div></article>
+
+  <article class="m"><div class="demo"><div class="eta" id="eta"><div class="hd"><span class="k"><i class="pdot"></i><span id="ek">ارسال همان‌روز باز است</span></span><div class="city" role="group" aria-label="شهر"><button data-c="thr" aria-pressed="true">تهران و کرج</button><button data-c="other" aria-pressed="false">شهرهای دیگر</button></div></div><div class="msg" id="em"></div><div class="trk" id="et"><div class="f"></div><div class="nw"><svg viewBox="-110 -110 220 220"><use href="#pw"/></svg></div></div><span style="font-size:13px;color:var(--mute)">ساعت‌ها نمونه‌اند و از ساعت دستگاه شما ساخته می‌شوند.</span></div></div>
+   <div class="bd"><div class="top"><h3>نوار «امروز می‌رسد»</h3><span class="tag">زیر اسلایدر</span></div>
+   <dl><dt>کاربرد</dt><dd>مهم‌ترین مزیت فرفره را زنده نشان می‌دهد: ساعت رسیدن، بسته به شهر.</dd><dt>ماشه</dt><dd>بارگذاری صفحه، تغییر شهر، و هر ۳۰ ثانیه.</dd><dt>زمان و منحنی</dt><dd>نوار و فرفرهٔ روی آن <code>1.2s</code> منحنی خروج؛ فرفره هر ۶ ثانیه یک دور (شهرهای دیگر ۱۲ ثانیه)؛ نقطهٔ سبز هر ۲ ثانیه می‌تپد.</dd><dt>کم‌حرکت</dt><dd>نوار بدون حرکت پر می‌شود؛ فرفره و تپش می‌ایستند.</dd></dl></div></article>
+
+  <article class="m"><div class="demo night" id="fld"><div class="fl3"><div class="fc"><img src="img/p00.webp" alt="پاوربانک ریمکس"><b>پاوربانک</b><span>۴٬۰۳۲٬۰۰۰</span></div><div class="fc"><img src="img/p01.webp" alt="هدفون J15"><b>هدفون</b><span>۲٬۱۱۹٬۰۰۰</span></div><div class="fc"><img src="img/p04.webp" alt="ساعت هوشمند ایمیکی"><b>ساعت</b><span>۶٬۸۸۰٬۰۰۰</span></div></div><span class="hint" id="flh">ماوس را روی کارت‌ها ببرید</span></div>
+   <div class="bd"><div class="top"><h3>نور چراغ‌قوه روی کارت‌ها</h3><span class="tag">کارت‌ها، دسکتاپ</span></div>
+   <dl><dt>کاربرد</dt><dd>کارتی که ماوس نزدیکش است روشن می‌شود و لبه‌اش برق می‌زند؛ بی‌آنکه جای چیزی عوض شود.</dd><dt>ماشه</dt><dd>حرکت ماوس دقیق؛ همهٔ کارت‌های در شعاع ۲۴۰ پیکسل با هم.</dd><dt>زمان و منحنی</dt><dd>محو شدن <code>250ms</code>؛ موقعیت نور در هر فریم.</dd><dt>کم‌حرکت</dt><dd>روی گوشی و صفحهٔ لمسی خاموش است.</dd></dl></div></article>
+
+  <article class="m"><div class="demo night"><div class="cu"><s>۵٬۸۲۰٬۰۰۰</s><b id="cub">۵٬۱۸۸٬۰۰۰</b><span>تومان</span></div><button class="replay" data-re="cu">دوباره</button></div>
+   <div class="bd"><div class="top"><h3>شمارش قیمت حراج</h3><span class="tag">حراج لحظه‌ای</span></div>
+   <dl><dt>کاربرد</dt><dd>ارزان شدن قیمت را جلوی چشم نشان می‌دهد.</dd><dt>ماشه</dt><dd>عوض شدن کالای اصلی حراج.</dd><dt>زمان و منحنی</dt><dd>از ۱٫۳۵ برابر قیمت تا خود قیمت، <code>900ms</code> با شیب نزولی درجهٔ سه.</dd><dt>کم‌حرکت</dt><dd>عدد نهایی بی‌درنگ.</dd></dl></div></article>
+
+  <article class="m"><div class="demo night"><div class="ring"><img src="img/p00.webp" alt="پاوربانک ریمکس"></div></div>
+   <div class="bd"><div class="top"><h3>حلقهٔ چهاررنگ دور کالای حراج</h3><span class="tag">حراج لحظه‌ای</span></div>
+   <dl><dt>کاربرد</dt><dd>کالای اصلی حراج را با رنگ‌های فرفره قاب می‌کند.</dd><dt>ماشه</dt><dd>همیشه، وقتی بخش در دید است.</dd><dt>زمان و منحنی</dt><dd>حلقه هر ۱۲ ثانیه یک دور خطی؛ عکس هر ۵ ثانیه ۸ پیکسل بالا و پایین.</dd><dt>کم‌حرکت</dt><dd>هر دو ثابت.</dd></dl></div></article>
+
+  <article class="m"><div class="demo night"><div class="mt on" id="mt"><div><span>پاوربانک</span><i><span style="--v:85%"></span></i><b>۸۵٪</b></div><div><span>هدفون</span><i><span style="--v:60%"></span></i><b>۶۰٪</b></div><div><span>ساعت</span><i><span style="--v:35%"></span></i><b>۳۵٪</b></div><p style="margin:0;font-size:13px;color:#B9B5E2;display:block">اعداد نمونه‌اند.</p></div><button class="replay" data-re="mt">دوباره</button></div>
+   <div class="bd"><div class="top"><h3>مترهای حراج</h3><span class="tag">حراج لحظه‌ای</span></div>
+   <dl><dt>کاربرد</dt><dd>نشان می‌دهد چقدر از موجودی حراج رفته، تا عجله واقعی باشد نه ساختگی.</dd><dt>ماشه</dt><dd>نمایش کارت‌های حراج.</dd><dt>زمان و منحنی</dt><dd>از راست پر می‌شود، <code>1s</code> با منحنی باد.</dd><dt>کم‌حرکت</dt><dd>پر و ثابت.</dd></dl></div></article>
+
+  <article class="m"><div class="demo night"><ul class="pp on" id="pp" style="padding:0;margin:0"><li style="--i:0">همه</li><li style="--i:1">پاوربانک</li><li style="--i:2">هدفون</li><li style="--i:3">ساعت</li><li style="--i:4">کابل</li><li style="--i:5">قاب</li></ul><button class="replay" data-re="pp">دوباره</button></div>
+   <div class="bd"><div class="top"><h3>ورود کارت‌های حراج</h3><span class="tag">حراج لحظه‌ای</span></div>
+   <dl><dt>کاربرد</dt><dd>با عوض شدن تب دسته، کارت‌های تازه پشت‌سرهم می‌آیند تا تغییر دیده شود.</dd><dt>ماشه</dt><dd>انتخاب تب.</dd><dt>زمان و منحنی</dt><dd>هر کارت <code>500ms</code>، ۱۴ پیکسل بالا می‌آید، با فاصلهٔ کوتاه پشت‌سرهم.</dd><dt>کم‌حرکت</dt><dd>یک‌جا و بی‌حرکت.</dd></dl></div></article>
+
+  <article class="m"><div class="demo"><div class="hv"><div class="card" tabindex="0"><img src="img/p06.webp" alt="هدفون Buds Pro 7"><b>هدفون Buds Pro 7</b><span>۱٬۷۵۸٬۰۰۰ تومان</span></div><div class="card tile" tabindex="0"><img src="img/p04.webp" alt="ساعت هوشمند"><b>ساعت هوشمند</b><span>از ۶٬۸۸۰٬۰۰۰ تومان</span></div></div><span class="hint">ماوس را ببرید یا لمس کنید</span></div>
+   <div class="bd"><div class="top"><h3>هاور کارت کالا و کاشی دسته</h3><span class="tag">ردیف‌ها و دسته‌ها</span></div>
+   <dl><dt>کاربرد</dt><dd>می‌گوید این قابل کلیک است.</dd><dt>ماشه</dt><dd>هاور یا فوکوس صفحه‌کلید.</dd><dt>زمان و منحنی</dt><dd>کارت ۴ پیکسل بالا با سایه، <code>250ms</code>؛ عکس کاشی دسته ۶٪ بزرگ و ۲ درجه کج، <code>500ms</code> منحنی خروج.</dd><dt>کم‌حرکت</dt><dd>فقط سایه، بدون جابه‌جایی.</dd></dl></div></article>
+
+  <article class="m"><div class="demo"><div class="mg"><button class="bt" id="mgb" aria-expanded="true">دسته‌ها ▾</button><div class="pn" id="mgp"><div><img src="img/p00.webp" alt=""><b>پاوربانک</b><span>۴٬۰۳۲٬۰۰۰</span></div><div><img src="img/p01.webp" alt=""><b>هدفون</b><span>۲٬۱۱۹٬۰۰۰</span></div><div><img src="img/p04.webp" alt=""><b>ساعت</b><span>۶٬۸۸۰٬۰۰۰</span></div></div></div></div>
+   <div class="bd"><div class="top"><h3>باز شدن مگامنو</h3><span class="tag">منوی دسکتاپ</span></div>
+   <dl><dt>کاربرد</dt><dd>منوی فشرده با شش کالای نمونه، قیمت و درصد تخفیف؛ جای ۵۰ زیرمنوی فعلی.</dd><dt>ماشه</dt><dd>هاور یا کلیک روی دسته؛ زیرخط رنگی دسته <code>250ms</code> باز می‌شود.</dd><dt>زمان و منحنی</dt><dd>پنل <code>220ms</code> از ۸ پیکسل بالاتر و محو.</dd><dt>کم‌حرکت</dt><dd>فوری باز می‌شود.</dd></dl></div></article>
+
+  <article class="m"><div class="demo"><div class="mq"><div class="tr" id="mqt"></div></div></div>
+   <div class="bd"><div class="top"><h3>نوار برندها</h3><span class="tag">میانهٔ صفحه</span></div>
+   <dl><dt>کاربرد</dt><dd>برندهای موجود را بدون اشغال یک بخش کامل نشان می‌دهد.</dd><dt>ماشه</dt><dd>همیشه؛ خارج از دید می‌ایستد.</dd><dt>زمان و منحنی</dt><dd>یک دور کامل در <code>34s</code> خطی.</dd><dt>کم‌حرکت</dt><dd>ثابت و قابل اسکرول.</dd></dl></div></article>
+
+  <article class="m"><div class="demo"><div class="tk"><div class="tr" id="tkt"></div></div></div>
+   <div class="bd"><div class="top"><h3>تیکر بالای صفحه</h3><span class="tag">نوار بالایی</span></div>
+   <dl><dt>کاربرد</dt><dd>اولین چیزی که دیده می‌شود وعدهٔ ارسال است، نه متن عمومی.</dd><dt>ماشه</dt><dd>همیشه.</dd><dt>زمان و منحنی</dt><dd>یک دور در <code>38s</code> خطی؛ کند تا خواندنی بماند.</dd><dt>کم‌حرکت</dt><dd>ثابت.</dd></dl></div></article>
+
+  <article class="m"><div class="demo"><div class="rv" id="rv" tabindex="0" aria-label="نمونهٔ اسکرول"><div>بخش ۱</div><div>بخش ۲</div><div>بخش ۳</div><div>بخش ۴</div><div>بخش ۵</div><div>بخش ۶</div></div><button class="replay" data-re="rv">دوباره</button></div>
+   <div class="bd"><div class="top"><h3>ظاهر شدن بخش‌ها با اسکرول</h3><span class="tag">همهٔ بخش‌ها</span></div>
+   <dl><dt>کاربرد</dt><dd>ترتیب خواندن صفحه را با ورود نرم هر بخش نشان می‌دهد.</dd><dt>ماشه</dt><dd>رسیدن بخش به دید؛ یک بار.</dd><dt>زمان و منحنی</dt><dd><code>800ms</code>، ۲۴ پیکسل بالا، منحنی باد.</dd><dt>کم‌حرکت</dt><dd>همه از اول دیده می‌شوند.</dd></dl></div></article>
+
+  <article class="m"><div class="demo"><div class="ra"><div class="bts"><button class="rn" id="rnp" aria-label="قبلی">›</button><button class="rn" id="rnn" aria-label="بعدی">‹</button></div><div class="row" id="rar"><div>۱</div><div>۲</div><div>۳</div><div>۴</div><div>۵</div><div>۶</div><div>۷</div></div></div></div>
+   <div class="bd"><div class="top"><h3>فلش‌های ردیف کالا</h3><span class="tag">ردیف‌ها، دسکتاپ</span></div>
+   <dl><dt>کاربرد</dt><dd>ردیف‌ها با ماوس هم ورق می‌خورند؛ در ابتدا و انتها فلش کم‌رنگ می‌شود.</dd><dt>ماشه</dt><dd>کلیک؛ وضعیت فلش‌ها با اسکرول ردیف به‌روز می‌شود.</dd><dt>زمان و منحنی</dt><dd>رنگ و شفافیت <code>180ms</code>؛ اسکرول نرم مرورگر.</dd><dt>کم‌حرکت</dt><dd>اسکرول بدون انیمیشن.</dd></dl></div></article>
+
+  <article class="m wide"><div class="demo"><div class="sky"><canvas class="snow" id="snow"></canvas><p>طولانی‌ترین شب سال،<br>کوتاه‌ترین راه تا هدیه.</p></div></div>
+   <div class="bd"><div class="top"><h3>برف و دانهٔ انار</h3><span class="tag f">نسخهٔ جشنواره</span></div>
+   <dl><dt>کاربرد</dt><dd>حال‌وهوای یلدا و کریسمس بدون عکس سنگین؛ دانه‌های انار با چرخش واقعی می‌افتند.</dd><dt>ماشه</dt><dd>همیشه، وقتی آسمان در دید است و تب فعال است.</dd><dt>زمان و منحنی</dt><dd>بوم با حداکثر ۲ برابر تراکم پیکسل؛ ۵۶ ذره در دسکتاپ و ۳۴ در گوشی؛ ۲۲٪ دانهٔ انار.</dd><dt>کم‌حرکت</dt><dd>یک قاب ثابت.</dd></dl></div></article>
+
+ </div>
+</div></section>
+
+<section id="before-after" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+ <div class="sh"><h2>قبل و بعد، بخش‌به‌بخش</h2><p>سمت راست سایت فعلی (اسکرین‌شات ۳۰ آذر ۱۴۰۵)، سمت چپ طرح جدید. با فلش‌ها یا کشیدن جابه‌جا شوید.</p></div>
+ <div class="bactl"><button class="rn" id="bap" aria-label="قبلی">›</button><button class="rn" id="ban" aria-label="بعدی">‹</button></div>
+ <div class="ba" id="ba"></div>
+</div></section>
+
+<section id="rules"><div class="wrap">
+ <div class="sh"><h2>قواعد کارایی و دسترس‌پذیری</h2><p>هر حرکت جدید باید از همین قواعد رد شود.</p></div>
+ <ul class="rules">
+  <li><b>فقط transform و opacity</b>حرکت‌ها چیدمان را دوباره حساب نمی‌کنند. تنها استثنا عرض نوار ارسال است که هر ۳۰ ثانیه یک بار عوض می‌شود.</li>
+  <li><b>خارج از دید، خاموش</b>اسلایدر، نوار برندها، حلقهٔ حراج و برف وقتی بیرون از دید یا در تب پنهان‌اند متوقف می‌شوند.</li>
+  <li><b>کنترل در دست کاربر</b>حرکت پیش‌فرض روشن است. اگر سیستم کاربر حرکت کمتر خواسته باشد، نوار اطلاع با دکمهٔ «خاموش کن» می‌آید و انتخاب او ذخیره می‌شود.</li>
+  <li><b>بدون صدا</b>هیچ حرکتی صدا ندارد.</li>
+  <li><b>فارسی سالم</b>فاصلهٔ حروف فارسی همیشه صفر است و نمایش متن کلمه‌به‌کلمه است، نه حرف‌به‌حرف، تا اتصال حروف نشکند.</li>
+  <li><b>متن در HTML</b>هیچ متن فارسی داخل تصویر یا ساختهٔ هوش مصنوعی نیست؛ همه قابل جست‌وجو و ویرایش است.</li>
+  <li><b>ماوس دقیق برای افکت‌های ماوس</b>نور چراغ‌قوه و فلش‌های ردیف فقط وقتی فعال‌اند که دستگاه ماوس دقیق دارد.</li>
+  <li><b>بوم سبک</b>بوم برف تراکم پیکسل را حداکثر ۲ برابر می‌گیرد و تعداد ذره را با اندازهٔ صفحه تنظیم می‌کند.</li>
+ </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ تکنیک‌های نمایش کلمه‌ای، نور چراغ‌قوه، ریزش ذره و سیستم زمان‌بندی از کتابخانهٔ مهارت‌های طراحی Meng To (مجوز MIT) گرفته و برای فارسی و راست‌به‌چپ بازنویسی شده‌اند. نمونهٔ زنده: <a href="https://ferfere-prototype.sbatoueiii.workers.dev/">نسخهٔ اصلی</a> و <a href="https://ferfere-prototype.sbatoueiii.workers.dev/festival">نسخهٔ جشنواره</a>.
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=n=>Math.round(n).toLocaleString('fa-IR');
+const root=document.documentElement;
+let paused=false;
+const setPause=v=>{paused=v;root.classList.toggle('paused',v);const b=$('#pause');b.setAttribute('aria-pressed',String(v));b.textContent=v?'پخش همهٔ حرکت‌ها':'توقف همهٔ حرکت‌ها'};
+$('#pause').addEventListener('click',()=>setPause(!paused));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){setPause(true);$('#rnote').hidden=false}
+$('#rplay').addEventListener('click',()=>{setPause(false);$('#rnote').hidden=true});
+
+/* replay helper: remove class, force reflow, add back */
+const replay=el=>{el.classList.remove('on');void el.offsetWidth;requestAnimationFrame(()=>el.classList.add('on'))};
+
+/* pinwheels: speed up with scroll, as on the site */
+const hw=$('#hw'),dw=$('.wsp'),hspd=$('#hspd');
+let ang=0,vel=.35,last=scrollY,kick=0;
+const loop=()=>{
+ const dy=scrollY-last;last=scrollY;
+ if(!paused){vel+=(.35+Math.min(Math.abs(dy)+kick,80)*.12-vel)*.08;ang=(ang+vel)%360;kick*=.9}
+ hw.setAttribute('transform',`rotate(${ang})`);dw.setAttribute('transform',`rotate(${-ang*1.4})`);
+ requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+setInterval(()=>{hspd.textContent=vel>.6?`سرعت: ${(vel).toLocaleString('fa-IR',{maximumFractionDigits:1})} درجه در هر فریم`:'اسکرول کنید تا تندتر بچرخد'},250);
+$('#push').addEventListener('click',()=>{kick=80});
+
+/* easing curve: dot runs along the bezier */
+const bz=(t,a,b)=>3*a*(1-t)**2*t+3*b*(1-t)*t**2+t**3;
+const solve=x=>{let lo=0,hi=1;for(let i=0;i<24;i++){const m=(lo+hi)/2;bz(m,.16,.3)<x?lo=m:hi=m}return bz((lo+hi)/2,1,1)};
+$('#crun').addEventListener('click',()=>{const d=$('#cdot'),t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1400),y=solve(k);d.setAttribute('cx',20+260*k);d.setAttribute('cy',180-160*y);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+
+/* stage */
+{const stg=$('#stg'),rail=stg.querySelector('.rail'),sl=[...rail.children],dots=[...stg.querySelectorAll('.dots i')];let i=0,stop=false,tm;
+ const go=n=>{i=(n+sl.length)%sl.length;rail.style.transform=`translateX(${i*100}%)`;sl.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i)});clearTimeout(tm);if(!stop)tm=setTimeout(tick,7000)};
+ const tick=()=>{if(paused){tm=setTimeout(tick,500);return}go(i+1)};
+ tm=setTimeout(tick,7000);
+ $('#stp').addEventListener('click',e=>{stop=!stop;e.currentTarget.setAttribute('aria-pressed',String(stop));e.currentTarget.textContent=stop?'پخش':'توقف';stg.classList.toggle('still',stop);dots.forEach(d=>d.style.animationPlayState=stop?'paused':'');clearTimeout(tm);if(!stop)tm=setTimeout(tick,7000)});
+}
+
+/* words */
+{const w=$('#wds');w.innerHTML=w.dataset.text.split(' ').map((x,k)=>`<span class="w" style="--i:${k}">${x}</span>`).join(' ');}
+
+/* eta band (sample: now + 5 hours) */
+{const eta=$('#eta'),m=$('#em'),tr=$('#et'),k=$('#ek');
+ const set=c=>{$$('#eta .city button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));eta.classList.toggle('other',c==='other');
+  if(c==='thr'){const d=new Date(Date.now()+5*3600e3);m.textContent=`الان سفارش بدهید، تا ساعت ${d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})} می‌رسد`;k.textContent='ارسال همان‌روز باز است';tr.style.setProperty('--p',0);requestAnimationFrame(()=>requestAnimationFrame(()=>tr.style.setProperty('--p',.62)))}
+  else{m.textContent='سفارشتان یک‌روزه به شهرتان می‌رسد';k.textContent='ارسال یک‌روزه';tr.style.setProperty('--p',1)}};
+ $$('#eta .city button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.c)));set('thr');}
+
+/* flashlight */
+{const box=$('#fld'),cards=[...box.querySelectorAll('.fc')],R=240,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const light=(px,py)=>{cards.forEach(c=>{const r=c.getBoundingClientRect(),x=px-r.left,y=py-r.top,dx=Math.max(r.left-px,0,px-r.right),dy=Math.max(r.top-py,0,py-r.bottom),lit=Math.hypot(dx,dy)<R;c.classList.toggle('lit',lit);if(lit){c.style.setProperty('--fx',x+'px');c.style.setProperty('--fy',y+'px')}})};
+ if(fine){box.addEventListener('pointermove',e=>light(e.clientX,e.clientY));box.addEventListener('pointerleave',()=>cards.forEach(c=>c.classList.remove('lit')))}
+ else{$('#flh').textContent='روی گوشی خاموش است؛ اینجا خودکار نمایش داده می‌شود';let t0=performance.now();const auto=t=>{if(!paused){const r=box.getBoundingClientRect(),k=((t-t0)/4000)%1;light(r.left+r.width*(.15+.7*(.5+.5*Math.sin(k*6.283))),r.top+r.height*.45)}requestAnimationFrame(auto)};requestAnimationFrame(auto)}}
+
+/* count-up */
+const countUp=()=>{const el=$('#cub'),to=5188000,from=Math.round(to*1.35),t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/900),e=1-(1-k)**3;el.textContent=fa(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+
+/* reveal inside its own scroller */
+const rv=$('#rv');let io;
+const reveal=()=>{if(io)io.disconnect();rv.scrollTop=0;[...rv.children].forEach(d=>d.classList.remove('in'));io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:rv,threshold:.3});[...rv.children].forEach(d=>io.observe(d))};
+reveal();
+
+/* replay buttons */
+$$('[data-re]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.re;if(id==='cu')countUp();else if(id==='rv')reveal();else replay($('#'+id))}));
+
+/* hover on touch */
+$$('.card').forEach(c=>c.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){c.classList.add('on');setTimeout(()=>c.classList.remove('on'),900)}}));
+
+/* mega menu */
+{const b=$('#mgb'),p=$('#mgp');b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))})}
+
+/* marquee + ticker content (doubled for a seamless loop) */
+{const brands=['Samsung','Xiaomi','Apple','Anker','TSCO','Remax'];$('#mqt').innerHTML=[...brands,...brands].map(x=>`<span>${x}</span>`).join('');
+ const t=['ارسال همان‌روز در تهران و کرج، حداکثر ۵ ساعت','شهرهای دیگر: ارسال یک‌روزه','قیمت از منبع عمده','تحویل حضوری در جمهوری'];$('#tkt').innerHTML=[...t,...t].map(x=>`<span>${x}</span>`).join('')}
+
+/* rail arrows */
+{const row=$('#rar'),p=$('#rnp'),n=$('#rnn');
+ const upd=()=>{const max=row.scrollWidth-row.clientWidth,x=Math.abs(row.scrollLeft);p.disabled=x<4;n.disabled=x>max-4};
+ const step=d=>row.scrollBy({left:-d*row.clientWidth*.66});
+ p.addEventListener('click',()=>step(-1));n.addEventListener('click',()=>step(1));row.addEventListener('scroll',upd,{passive:true});upd()}
+
+/* before / after */
+{const pairs=[
+ ['بالای صفحه، دسکتاپ','o-01-hero','بنر تصویری با متن داخل عکس؛ وعدهٔ ارسال دیده نمی‌شود.','n-01-top','تیکر ارسال، اسلایدر با متن واقعی و فرفرهٔ زنده.'],
+ ['بالای صفحه، گوشی','o-m1-top','بدون لوگو در هدر؛ بنر بزرگ تصویری.','n-m1-top','لوگو، جست‌وجو، دسته‌های افقی و پیام ارسال.'],
+ ['وعدهٔ ارسال','o-03-banners-noimage','وعده فقط یک بنر کوچک میان بنرهای دیگر است.','n-02-eta','نوار زنده با انتخاب شهر و زمان مانده تا مهلت.'],
+ ['دسته‌ها','o-02-categories','دایره‌های عکس بدون اسم؛ اسم فقط برای گوگل.','n-03-cats','کاشی با اسم، عکس و کمترین قیمت.'],
+ ['ردیف کالا','o-04-noimage-row','کارت‌های NO IMAGE و ستاره‌های خالی.','n-07-rail','عکس واقعی، ساعت رسیدن و مقدار ارزان‌تر به تومان.'],
+ ['حراج','o-05-headphones','بخش حراج وجود ندارد؛ تخفیف‌ها میان ردیف‌ها گم‌اند.','n-04-flash','بخش حراج با شمارنده، حلقهٔ نورانی و مترهای موجودی.'],
+ ['ردیف کالا، گوشی','o-m2-carousel','یک کارت در هر صفحهٔ گوشی.','n-m3-rail','دو کارت در هر ردیف با ساعت رسیدن.'],
+ ['برندها','o-09-brands','لوگوهای ثابت و یک بنر بزرگ.','n-06-brands','نوار متحرک برندها در یک خط.'],
+ ['فوتر','o-14-footer','لینک‌های زیاد و نمادهای اعتماد.','n-09-footer','فوتر تیره و ساده‌تر؛ نمادها باید برگردند.']];
+ $('#ba').innerHTML=pairs.map(p=>`<article class="pair"><h3>${p[0]}</h3><div class="two"><figure><div class="ph"><img src="shots/${p[1]}.webp" alt="سایت فعلی: ${p[0]}"></div><figcaption><b>سایت فعلی</b>${p[2]}</figcaption></figure><figure class="new"><div class="ph"><img src="shots/${p[3]}.webp" alt="طرح جدید: ${p[0]}"></div><figcaption><b>طرح جدید</b>${p[4]}</figcaption></figure></div></article>`).join('')+`<article class="pair"><h3>نسخهٔ جشنوارهٔ یلدا</h3><div class="two"><figure class="new"><div class="ph"><img src="shots/n-f1-top.webp" alt="نسخهٔ جشنواره"></div><figcaption><b>طرح جدید</b>شب یلدا با انار، شمع و برف؛ همان سیستم رنگ و حرکت.</figcaption></figure><figure class="new"><div class="ph"><img src="shots/n-10-mega.webp" alt="مگامنوی فشرده"></div><figcaption><b>طرح جدید</b>مگامنوی فشرده با شش کالای نمونه.</figcaption></figure></div></article>`;
+ const ba=$('#ba'),go=d=>{const w=ba.querySelector('.pair').offsetWidth+18;ba.scrollBy({left:-d*w,behavior:'smooth'})};
+ $('#bap').addEventListener('click',()=>go(-1));$('#ban').addEventListener('click',()=>go(1));
+ addEventListener('keydown',e=>{if(!ba.matches(':hover'))return;if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)})}
+
+/* festival sky: snow and pomegranate arils (port of the site's canvas) */
+{const sky=$('#snow'),ctx=sky.getContext('2d');let W=0,H=0,dpr=1,parts=[],lastT=0,on=true;
+ const rand=(a,b)=>a+Math.random()*(b-a),SEEDS=['#C8173F','#A90F33','#E0284F','#B3123A'];
+ const spawn=top=>{const seed=Math.random()<.22,l=Math.random(),s=l<.35?rand(.35,.55):l<.9?rand(.6,.9):rand(1.05,1.5);return{seed,s,x:rand(0,W),y:top?rand(-H*.2,-10):rand(0,H),fall:(seed?rand(26,40):rand(14,30))*s*dpr,spin:rand(0,6.28),vs:rand(.9,2.4)*(Math.random()<.5?-1:1),roll:rand(0,6.28),vr:rand(-.5,.5),slip:rand(10,22)*dpr,a:l<.35?rand(.25,.4):rand(.55,.85),c:SEEDS[(Math.random()*4)|0]}};
+ const size=()=>{dpr=Math.min(devicePixelRatio||1,2);const w=sky.offsetWidth,h=sky.offsetHeight;if(!w||!h)return;W=sky.width=Math.round(w*dpr);H=sky.height=Math.round(h*dpr);parts=Array.from({length:Math.round(innerWidth<700?24:34)},()=>spawn(false))};
+ const draw=p=>{const r=(p.seed?3.6:2.4)*p.s*dpr*1.4,face=Math.cos(p.spin);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.roll);ctx.scale(Math.max(.12,Math.abs(face)),1);ctx.globalAlpha=p.a;
+  if(p.seed){ctx.fillStyle=face<0?'#8E1030':p.c;ctx.beginPath();ctx.moveTo(0,-r*1.35);ctx.bezierCurveTo(r*1.1,-r*.6,r*1.05,r,0,r);ctx.bezierCurveTo(-r*1.05,r,-r*1.1,-r*.6,0,-r*1.35);ctx.fill();if(face>0){ctx.fillStyle='rgba(255,235,240,.55)';ctx.beginPath();ctx.ellipse(-r*.3,-r*.25,r*.22,r*.35,-.5,0,6.283);ctx.fill()}}
+  else{ctx.fillStyle=face<0?'rgba(225,220,240,.9)':'#FFF7F0';ctx.beginPath();ctx.arc(0,0,r,0,6.283);ctx.fill()}ctx.restore()};
+ const frame=t=>{const dt=Math.min((t-(lastT||t))/1000,1/30);lastT=t;
+  if(on&&!paused&&!document.hidden){ctx.clearRect(0,0,W,H);for(const p of parts){p.spin+=p.vs*dt;p.roll+=p.vr*dt;p.y+=p.fall*dt;p.x+=Math.sin(p.spin)*p.slip*dt;if(p.y>H+12)Object.assign(p,spawn(true));if(p.x<-12)p.x+=W+24;else if(p.x>W+12)p.x-=W+24;draw(p)}}
+  else if(paused&&on){ctx.clearRect(0,0,W,H);parts.forEach(draw)}
+  requestAnimationFrame(frame)};
+ const ro=new ResizeObserver(size);ro.observe(sky);
+ const vis=new IntersectionObserver(es=>{on=es[0].isIntersecting});vis.observe(sky);
+ requestAnimationFrame(frame)}
+}
+</script>
+</body>
+</html>
