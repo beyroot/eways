@@ -5,7 +5,33 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fa = (n) => Number(n).toLocaleString("fa-IR");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* motion: follows the system setting, unless the visitor turns motion on with the page's own switch */
+  const sysReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let motionOn = location.hash === "#motion";
+  try { motionOn = motionOn || localStorage.getItem("ffMotion") === "on"; } catch {}
+  const reduce = sysReduce && !motionOn;
+  if (sysReduce && motionOn) {
+    // drop every reduced-motion block so CSS animations run as designed
+    for (const sh of document.styleSheets) {
+      let rules; try { rules = sh.cssRules; } catch { continue; }
+      for (let i = rules.length - 1; i >= 0; i--) if (rules[i].media && /prefers-reduced-motion/.test(rules[i].media.mediaText)) sh.deleteRule(i);
+    }
+  }
+  if (sysReduce) {
+    const bar = document.createElement("div");
+    bar.className = "motion-note";
+    bar.setAttribute("role", "status");
+    bar.innerHTML = motionOn
+      ? '<span>حرکت‌ها روشن است.</span><button type="button" data-motion="off">خاموش کن</button>'
+      : '<span>حرکت‌های صفحه به‌خاطر تنظیم «کاهش حرکت» سیستم‌ات خاموش است.</span><button type="button" data-motion="on">روشن کردن حرکت‌ها</button>';
+    bar.querySelector("button").addEventListener("click", (e) => {
+      const on = e.currentTarget.dataset.motion === "on";
+      try { localStorage.setItem("ffMotion", on ? "on" : "off"); } catch {}
+      if (on) location.hash = "motion"; else if (location.hash === "#motion") history.replaceState(null, "", location.pathname + location.search);
+      location.reload();
+    });
+    document.body.appendChild(bar);
+  }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   /* ---------- Tehran time ---------- */

@@ -346,3 +346,8 @@ html:has(dialog[open]) body{padding-right:var(--sbw,0)} /* the scrollbar's width
 .catnav-row .deal-li{margin-inline-start:auto}
 @media (max-width:719px){.catnav{margin:0 calc(var(--pad) * -1);border-top:0}}
 @media (max-width:1359px) and (min-width:900px){.catnav-row a svg{display:none}}
+
+/* motion switch, shown only when the system asks for reduced motion */
+.motion-note{position:fixed;z-index:60;bottom:88px;inset-inline-start:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:min(520px,calc(100vw - 32px));background:var(--ink);color:#fff;padding:10px 12px 10px 16px;border-radius:var(--r-m);box-shadow:0 18px 40px -16px rgba(0,0,0,.5);font-size:var(--t-s)}
+.motion-note button{font:inherit;font-weight:800;border:0;border-radius:999px;background:var(--blade-3);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+@media (min-width:720px){.motion-note{bottom:16px}}
