@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const narrow = matchMedia('(max-width:960px)');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)');
 const types = { action:'عملیات و ارجاع', if:'مشروط', info:'تبادل اطلاعات', auto:'خودکار' };
-const places = {pickup:'/?warehouse=510&zone=pickup',w510:'/?warehouse=510', w2:'/?warehouse=2', staff:'/?warehouse=510&zone=sales-p1', warehouse:'/'};
+const places = {procurement:'/?warehouse=510&zone=supply-p3',marketing:'/?warehouse=510&zone=supply-p3&team=marketing',ferfere:'/?warehouse=510&zone=supply-p3&team=b2c',pickup:'/?warehouse=510&zone=pickup',w510:'/?warehouse=510', w2:'/?warehouse=2', staff:'/?warehouse=510&zone=sales-p1', warehouse:'/'};
 const normalize = s => s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/510/g,'۵۱۰').replace(/2/g,'۲').replace(/[\s\u200c\u064b-\u065f]/g,'');
 let nodes, edges, selected, list=false, positions, observer;
 const byId = id => nodes.get(id);
@@ -33,6 +33,10 @@ function addDetail(){
  else if(places[n.id])actions.append(link('دیدن روی نقشه',places[n.id]));
  if(n.id==='pickup'||n.id==='fulfillment') actions.append(link('راهنمای تحویل حضوری','/pickup/'));
  if(n.id==='ferfere')actions.append(link('مسیر فرفره','/pickup/?via=ferfere'));
+ if(['procurement','marketing','ferfere','intake','sales-news'].includes(n.id)){
+   const team={marketing:'marketing',ferfere:'b2c','sales-news':'marketing'}[n.id]||'mobile';
+   actions.append(link('بوم طبقه سوم · الگوی پیشنهادی / نیازمند تأیید','/network/?scope=buy&team='+team));
+ }
  if(actions.children.length)box.append(actions);
  for(const incoming of [true,false]){
   const links=edges.filter(e=>e[incoming?'to':'from']===selected);
@@ -209,7 +213,7 @@ function search(){
  const term=normalize($('query').value);
  if(!term){$('results').replaceChildren();return closeResults()}
  const results=$('results');results.replaceChildren();
- const hits=[...nodes.values()].filter(n=>normalize([n.title,n.label,n.id,n.group,['qc','w2','w510'].includes(n.id)?'کنترل کیفیت QC':''].join(' ')).includes(term));
+ const hits=[...nodes.values()].filter(n=>normalize([n.title,n.label,n.id,n.group,n.id==="procurement"?n.about:"",['qc','w2','w510'].includes(n.id)?'کنترل کیفیت QC':''].join(' ')).includes(term));
  for(const n of hits){
   const b=el('button','',n.title||n.label);b.type='button';b.dataset.node=n.id;results.append(b);
  }
@@ -271,7 +275,7 @@ function start(data){
  observer=new ResizeObserver(draw);observer.observe($('frame'));
  document.fonts.ready.then(draw);
 }
-fetch('./graph.json?v=2').then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(start).catch(()=>{
+fetch('./graph.json?v=3').then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(start).catch(()=>{
  $('workspace').hidden=$('tools').hidden=true;
  $('fallback').hidden=false;
  $('fault').textContent='شبکه بارگیری نشد. نمودار و بازپخش هر فرایند از فهرست زیر در دسترس است.';

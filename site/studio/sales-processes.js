@@ -68,6 +68,9 @@
     const warehouse = buttons.filter(b => !b.dataset.flow.startsWith('sales-'));
     if (sales.length !== 6 || warehouse.length !== 3) return;
     nav = n;
+    const bar=el('div','buy-switch');
+    bar.innerHTML='<div class="buy-switch"><span>مسیرهای مستند</span><a href="/studio/?flow=buy-demand#process">خرید و هم‌طبقه‌ها · الگوی پیشنهادی / نیازمند تأیید</a></div>';
+    n.before(bar.firstChild);
     const title = process.querySelector('.pagehead h1');
     if (title) title.textContent = 'فرایندهای انبار و فروش';
     n.dataset.unitsGrouped = '1';
@@ -134,6 +137,12 @@
       link.href='/pickup/';
       stack.append(link);
     }
+    const room = {'intake':'mobile','sales-news':'marketing','sales-call':'accessories','sales-order':'b2c'}[m.id];
+    if(room){
+      const a=el('a','',m.id==='sales-order'?'فضای جداگانهٔ فرفره':'پلان طبقهٔ سوم');
+      a.href='/?warehouse=510&zone=supply-p3&team='+room;
+      stack.append(a);
+    }
     relatedBox = stack;
     process.append(stack);
   }
@@ -150,6 +159,7 @@
     }
     groupTabs();
     const id = currentTab()?.dataset.flow;
+    if (id==='intake'){addRelated({id,replay:'inbound'});return}
     if (id==='fulfillment'){
       addRelated({id,replay:'mixed'});
       return;

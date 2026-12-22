@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<b:definitions xmlns:b="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="def_buy-quote" targetNamespace="urn:eways:proposals:buy-quote">
+  <b:process id="buy-quote" name="الگوی پیشنهادی / نیازمند تأیید · استعلام و انتخاب پیشنهاد" isExecutable="false">
+    <b:documentation>الگوی پیشنهادی / نیازمند تأیید · چه کسی اختلاف قیمت، کیفیت و زمان را داوری می‌کند؟</b:documentation>
+    <b:laneSet id="Owners">
+      <b:lane id="Lane0" name="مسئول استعلام">
+        <b:flowNodeRef>start</b:flowNodeRef>
+        <b:flowNodeRef>define</b:flowNodeRef>
+        <b:flowNodeRef>accept</b:flowNodeRef>
+        <b:flowNodeRef>done</b:flowNodeRef>
+      </b:lane>
+      <b:lane id="Lane1" name="مرجع تصمیم">
+        <b:flowNodeRef>verify</b:flowNodeRef>
+        <b:flowNodeRef>gate</b:flowNodeRef>
+      </b:lane>
+      <b:lane id="Lane2" name="پیگیری خرید">
+        <b:flowNodeRef>hold</b:flowNodeRef>
+        <b:flowNodeRef>pending</b:flowNodeRef>
+      </b:lane>
+    </b:laneSet>
+    <b:startEvent id="start" name="آمادگی استعلام">
+      <b:outgoing>start_define</b:outgoing>
+    </b:startEvent>
+    <b:task id="define" name="پیشنهادهای هم‌مبنا بگیرید">
+      <b:documentation>برای مشخصات و تعداد یکسان، تاریخ اعتبار، حمل، حداقل خرید، ضمانت و شرایط تسویه را بخواهید.</b:documentation>
+      <b:incoming>start_define</b:incoming>
+      <b:outgoing>define_verify</b:outgoing>
+    </b:task>
+    <b:task id="verify" name="هزینه و ریسک را مقایسه کنید">
+      <b:documentation>بهای تحویل، کیفیت، ریسک تأخیر و محدودیت بودجه را همراه با دلیل ترجیح مستند کنید.</b:documentation>
+      <b:incoming>define_verify</b:incoming>
+      <b:outgoing>verify_gate</b:outgoing>
+    </b:task>
+    <b:exclusiveGateway id="gate" name="انتخاب مجاز است؟" gatewayDirection="Diverging">
+      <b:documentation>اعتبار پیشنهاد و مجوز تصمیم را کنترل کنید. سقف اختیار و نقش مالی هنوز معلوم نیست.</b:documentation>
+      <b:incoming>verify_gate</b:incoming>
+      <b:outgoing>gate_accept</b:outgoing>
+      <b:outgoing>gate_hold</b:outgoing>
+    </b:exclusiveGateway>
+    <b:task id="accept" name="مبنای انتخاب را ثبت کنید">
+      <b:documentation>نسخهٔ معتبر پیشنهاد، موارد مستثنا و مرجع تصمیم را به درخواست سفارش پیوست کنید.</b:documentation>
+      <b:incoming>gate_accept</b:incoming>
+      <b:outgoing>accept_done</b:outgoing>
+    </b:task>
+    <b:endEvent id="done" name="ثبت نتیجه">
+      <b:incoming>accept_done</b:incoming>
+    </b:endEvent>
+    <b:task id="hold" name="برای اصلاح برگردانید">
+      <b:documentation>اگر پیشنهاد منقضی یا خارج از اختیار است، تفاوت را ثبت و استعلام یا بررسی مجوز را تکرار کنید.</b:documentation>
+      <b:incoming>gate_hold</b:incoming>
+      <b:outgoing>hold_pending</b:outgoing>
+    </b:task>
+    <b:endEvent id="pending" name="پیگیری">
+      <b:incoming>hold_pending</b:incoming>
+    </b:endEvent>
+    <b:sequenceFlow id="start_define" sourceRef="start" targetRef="define" />
+    <b:sequenceFlow id="define_verify" sourceRef="define" targetRef="verify" />
+    <b:sequenceFlow id="verify_gate" sourceRef="verify" targetRef="gate" />
+    <b:sequenceFlow id="gate_accept" sourceRef="gate" targetRef="accept" name="بله" />
+    <b:sequenceFlow id="gate_hold" sourceRef="gate" targetRef="hold" name="خیر" />
+    <b:sequenceFlow id="accept_done" sourceRef="accept" targetRef="done" />
+    <b:sequenceFlow id="hold_pending" sourceRef="hold" targetRef="pending" />
+  </b:process>
+  <bi:BPMNDiagram id="Map" name="الگوی پیشنهادی / نیازمند تأیید">
+    <bi:BPMNPlane id="Canvas" bpmnElement="buy-quote">
+      <bi:BPMNShape id="Lane0_di" bpmnElement="Lane0" isHorizontal="true">
+        <dc:Bounds x="4" y="4" width="1292" height="180" />
+      </bi:BPMNShape>
+      <bi:BPMNShape id="Lane1_di" bpmnElement="Lane1" isHorizontal="true">
+        <dc:Bounds x="4" y="184" width="1292" height="180" />
+      </bi:BPMNShape>
+      <bi:BPMNShape id="Lane2_di" bpmnElement="Lane2" isHorizontal="true">
+        <dc:Bounds x="4" y="364" width="1292" height="180" />
+      </bi:BPMNShape>
+      <bi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="1081" y="75" width="38" height="38" />
+        <bi:BPMNLabel>
+          <dc:Bounds x="1028" y="122" width="144" height="53" />
+        </bi:BPMNLabel>
+      </bi:BPMNShape>
+      <bi:BPMNShape id="define_di" bpmnElement="define">
+        <dc:Bounds x="807" y="50" width="200" height="88" />
+      </bi:BPMNShape>
+      <bi:BPMNShape id="verify_di" bpmnElement="verify">
+        <dc:Bounds x="553" y="230" width="200" height="88" />
+      </bi:BPMNShape>
+      <bi:BPMNShape id="gate_di" bpmnElement="gate" isMarkerVisible="true">
+        <dc:Bounds x="401" y="240" width="68" height="68" />
+        <bi:BPMNLabel>
+          <dc:Bounds x="118" y="239" width="260" height="70" />
+        </bi:BPMNLabel>
+      </bi:BPMNShape>
+      <bi:BPMNShape id="accept_di" bpmnElement="accept">
+        <dc:Bounds x="142" y="50" width="200" height="88" />
+      </bi:BPMNShape>
+      <bi:BPMNShape id="done_di" bpmnElement="done">
+        <dc:Bounds x="36" y="75" width="38" height="38" />
+        <bi:BPMNLabel>
+          <dc:Bounds x="7" y="122" width="96" height="53" />
+        </bi:BPMNLabel>
+      </bi:BPMNShape>
+      <bi:BPMNShape id="hold_di" bpmnElement="hold">
+        <dc:Bounds x="142" y="410" width="200" height="88" />
+      </bi:BPMNShape>
+      <bi:BPMNShape id="pending_di" bpmnElement="pending">
+        <dc:Bounds x="36" y="435" width="38" height="38" />
+        <bi:BPMNLabel>
+          <dc:Bounds x="7" y="482" width="96" height="53" />
+        </bi:BPMNLabel>
+      </bi:BPMNShape>
+      <bi:BPMNEdge id="start_define_di" bpmnElement="start_define">
+        <di:waypoint x="1081" y="94" />
+        <di:waypoint x="1007" y="94" />
+      </bi:BPMNEdge>
+      <bi:BPMNEdge id="define_verify_di" bpmnElement="define_verify">
+        <di:waypoint x="807" y="94" />
+        <di:waypoint x="780" y="94" />
+        <di:waypoint x="780" y="274" />
+        <di:waypoint x="753" y="274" />
+      </bi:BPMNEdge>
+      <bi:BPMNEdge id="verify_gate_di" bpmnElement="verify_gate">
+        <di:waypoint x="553" y="274" />
+        <di:waypoint x="469" y="274" />
+      </bi:BPMNEdge>
+      <bi:BPMNEdge id="gate_accept_di" bpmnElement="gate_accept">
+        <di:waypoint x="435" y="240" />
+        <di:waypoint x="435" y="94" />
+        <di:waypoint x="342" y="94" />
+        <bi:BPMNLabel>
+          <dc:Bounds x="445" y="130" width="62" height="32" />
+        </bi:BPMNLabel>
+      </bi:BPMNEdge>
+      <bi:BPMNEdge id="gate_hold_di" bpmnElement="gate_hold">
+        <di:waypoint x="435" y="308" />
+        <di:waypoint x="435" y="454" />
+        <di:waypoint x="342" y="454" />
+        <bi:BPMNLabel>
+          <dc:Bounds x="445" y="380" width="62" height="32" />
+        </bi:BPMNLabel>
+      </bi:BPMNEdge>
+      <bi:BPMNEdge id="accept_done_di" bpmnElement="accept_done">
+        <di:waypoint x="142" y="94" />
+        <di:waypoint x="74" y="94" />
+      </bi:BPMNEdge>
+      <bi:BPMNEdge id="hold_pending_di" bpmnElement="hold_pending">
+        <di:waypoint x="142" y="454" />
+        <di:waypoint x="74" y="454" />
+      </bi:BPMNEdge>
+    </bi:BPMNPlane>
+  </bi:BPMNDiagram>
+</b:definitions>

@@ -1,4 +1,4 @@
-import {supplyVolumes} from "/assets/supply-p3.js?v=1";
+import {supplyVolumes} from "/assets/supply-p3.js?v=2";
 import {groundVolumes} from '/assets/pickup-marker.js?v=2';
 import {openPickup} from "/assets/pickup-510.js?v=2";
 const pickup=document.querySelector("[data-pickup]");
@@ -77,7 +77,7 @@ function draw(){
  office.onclick=()=>location.assign('/?warehouse=510&zone=sales-p1');
  office.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();location.assign('/?warehouse=510&zone=sales-p1');}};
  fragment.append(office);
- const supply=node('g',{role:'button',tabindex:0,class:'b-level','data-floor':'supply','aria-label':'طبقهٔ سوم، واحد خرید'});
+ const supply=node('g',{role:'button',tabindex:0,class:'b-level','data-floor':'supply','aria-label':'طبقهٔ سوم، واحد خرید و هم‌طبقه‌ها'});
  const tier=state.gap*4.05;
  supplyVolumes(({x,y,z,w,h,d,color})=>{
    const X=37.4/27,Z=17.2/14;

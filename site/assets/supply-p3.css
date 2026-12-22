@@ -26,3 +26,13 @@ body[data-supply] #selection :focus-visible{outline:3px solid #1a6993;outline-of
 #selection [data-unit="procurement"] [data-team]:hover{border-color:#608394}
 #selection [data-unit="procurement"] [data-team][aria-pressed="true"]{border-color:#b06b2c;background:#ffebd5}
 body[data-supply] .stage:has(#floorBar:not([hidden])) #floorPicker{max-width:min(45vw,200px)}
+
+#selection [data-unit="procurement"] [role=group]{display:grid;grid-template-columns:repeat(3,1fr)}
+#selection [data-unit="procurement"] [data-team]{padding:4px;font-size:.82rem;white-space:normal;line-height:1.55}
+#labels [data-supply-team]{font-size:12px;min-height:30px;padding:4px 7px}
+#labels [data-walkway]{font-size:10px;pointer-events:none;padding:2px 6px}
+.buy-guide{margin-bottom:24px;border-inline-start:3px solid #168071;padding:14px 20px;background:#edf4f7}
+.buy-guide summary,.buy-guide a{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:#075478}
+#selection [data-unit="procurement"]>div:last-child{display:grid;grid-template-columns:1fr}
+#selection [data-unit="procurement"]>div:last-child>a{display:flex}
+@media(max-width:520px){#labels [data-walkway]{display:none}}
