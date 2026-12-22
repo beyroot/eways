@@ -36,7 +36,7 @@
 #motionFallback .station-box{fill:#30495f;stroke:#adbfcb;stroke-width:1.1}
 #motionFallback .motion-glyph{fill:var(--symbol);stroke:#102335;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 0 4px #10233785)}
 #motionFallback .motion-glyph[data-kind="ticket"]{stroke:#795233}
-</style></head>
+</style><link rel="stylesheet" href="/procurement/hub.css"></head>
   <body class="replay">
     <a class="skiplink" href="#main">رفتن به محتوای اصلی</a><header id="global">
   <a class="ew-brand" href="/" aria-label="ایویز، نقشهٔ انبار"
@@ -67,7 +67,7 @@
         <b>عملیات</b><a data-page="motion" href="/operations/">بازپخش سه‌بعدی</a
         ><a class="tab" data-page="process" href="/studio/#process">فرایندها</a><a data-page="network" href="/network/">شبکهٔ فرایندها</a>
       </section>
-      <section><b>واحدها</b><a href="/pickup/">تحویل حضوری</a><a data-page="sales" href="/?warehouse=510&amp;zone=sales-p1">فروش</a><a href="/?warehouse=510&amp;zone=supply-p3">واحد خرید</a></section>
+      <section><b>واحدها</b><a href="/pickup/">تحویل حضوری</a><a data-page="sales" href="/?warehouse=510&amp;zone=sales-p1">فروش</a><a href="/?warehouse=510&amp;zone=supply-p3">واحد خرید</a><a href="/?warehouse=510&amp;zone=supply-p3&amp;team=marketing">مارکتینگ</a><a href="/?warehouse=510&amp;zone=supply-p3&amp;team=b2c">فرفره</a></section>
       <section>
         <b>منابع</b
         ><a class="tab" data-page="catalog" href="/studio/#catalog">کاتالوگ</a
@@ -86,7 +86,7 @@
       <div class="intro">
         <h1>بازپخش عملیات</h1>
         <p class="note">مسیرها شماتیک‌اند و داده‌ها زنده نیستند.</p>
-        <section class="scenario-rack" aria-labelledby="scenario-title">
+        <div class="buy-switch"><span>مسیرهای مستند</span><a href="/operations/?scenario=buy-demand">خرید و هم‌طبقه‌ها · الگوی پیشنهادی / نیازمند تأیید</a></div><section class="scenario-rack" aria-labelledby="scenario-title">
           <div class="scope-selectors">
       <label for="scenarioUnit">واحد <select id="scenarioUnit"><option value="warehouse">انبار</option><option value="sales">فروش · طبقهٔ اول ۵۱۰</option></select></label>
       <label for="salesBranch" hidden>شاخهٔ فرایند <select id="salesBranch"></select></label>
@@ -163,6 +163,6 @@
         <a class="legacy" href="/pickup/">تکمیل سفارش حضوری پس از کنترل کیفیت</a> <a class="legacy" href="/studio/#process">نمودارهای فرایند</a>
       </aside>
     </main>
-    <script type="module" data-release="eways-r09" src="/assets/replay-motion-r09.js?v=r09m5"></script><script defer src="/studio/nav.js?v=9s"></script>
+    <script type="module" data-release="eways-r09" src="/procurement/entry.js"></script><script defer src="/studio/nav.js?v=9s"></script>
   </body>
 </html>

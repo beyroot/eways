@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="/studio/units.css?v=1">
 <link rel="stylesheet" href="./network.css?v=1">
 <script defer src="/studio/nav.js?v=9s-office2"></script>
-<script defer src="./network.js?v=2"></script>
-</head>
+<script type="module" src="/procurement/entry.js"></script>
+<link rel="stylesheet" href="/procurement/hub.css"></head>
 <body>
 <a class="skiplink" href="#main">رفتن به محتوای اصلی</a><header id="global">
   <a class="ew-brand" href="/" aria-label="ایویز، نقشهٔ انبار"
@@ -44,7 +44,7 @@
         <b>عملیات</b><a data-page="network" href="/network/">شبکهٔ فرایندها</a><a data-page="motion" href="/operations/">بازپخش سه‌بعدی</a
         ><a class="tab" data-page="process" href="/studio/#process">فرایندها</a>
       </section>
-      <section><b>واحدها</b><a href="/pickup/">تحویل حضوری</a><a data-page="sales" href="/?warehouse=510&amp;zone=sales-p1">فروش</a><a href="/?warehouse=510&amp;zone=supply-p3">واحد خرید</a></section>
+      <section><b>واحدها</b><a href="/pickup/">تحویل حضوری</a><a data-page="sales" href="/?warehouse=510&amp;zone=sales-p1">فروش</a><a href="/?warehouse=510&amp;zone=supply-p3">واحد خرید</a><a href="/?warehouse=510&amp;zone=supply-p3&amp;team=marketing">مارکتینگ</a><a href="/?warehouse=510&amp;zone=supply-p3&amp;team=b2c">فرفره</a></section>
       <section>
         <b>منابع</b
         ><a class="tab" data-page="catalog" href="/studio/#catalog">کاتالوگ</a
@@ -61,7 +61,7 @@
 <main id="main">
 <section id="network" aria-labelledby="title">
 <div class="net-head">
- <div><h1 id="title">شبکهٔ فرایندها</h1><p>ارتباط فروش، انبار و واحدهای همکار · شماتیک و بدون دادهٔ زنده</p></div>
+ <div><h1 id="title">شبکهٔ فرایندها</h1><p>خرید، فروش، انبار و واحدهای همکار · بدون دادهٔ زنده</p></div>
  <div id="tools" hidden>
  <form role="search" id="search">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -74,7 +74,7 @@
  </div>
  </div>
 </div>
-<div id="workspace" hidden>
+<div class="buy-switch"><span>مسیرهای مستند</span><a href="/network/?scope=buy">بوم طبقهٔ سوم · الگوی پیشنهادی / نیازمند تأیید</a></div><div id="workspace" hidden>
  <div id="plot">
   <div class="mapbar"><span id="guide">برای دیدن ارتباط‌ها، یک نقطه را انتخاب کنید.</span><button id="reset" type="button">نمای کامل</button></div>
   <div id="frame">

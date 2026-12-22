@@ -86,7 +86,7 @@ def run(browser, w, h, flat=False):
     expect(pick('#floorPicker')).to_have_value('sales-p1')
     expect(pick('#supplyFallback')).to_be_hidden()
     act(pick('#browse'))
-    act(pick('#destinations a[href*="supply-p3"]'))
+    act(pick('#destinations a[href$="supply-p3"]'))
     expect(page).to_have_url(opt.url+direct)
     for flow in ['intake','sales-news']:
         act(pick('#selection a[href*="flow='+flow+'"]'))
