@@ -1,0 +1,28 @@
+#selection [data-unit="procurement"]{color:#19374b;text-align:right;line-height:1.85;font-size:.875rem}
+#selection [data-unit="procurement"] h2{font-size:1.13rem;margin:0}
+#selection [data-unit="procurement"] p{font-size:inherit;color:#364f61;line-height:inherit;margin:.18rem 0 .62rem}
+#selection [data-unit="procurement"] [role=group]{display:flex;gap:4px;flex-wrap:wrap}
+#selection [data-team]{flex:1 1 auto;justify-content:center;font-size:.86rem;min-height:44px;padding:4px 7px}
+#selection [data-team][aria-pressed=true]{background:#ffebd5;border-color:#a15516;color:#632f09}
+#selection [data-unit="procurement"] .supply-note{margin:.68rem 0;padding-inline-start:9px;border-inline-start:3px solid #32847b;color:#15344a}
+#selection [data-unit="procurement"] h3{font-size:.94rem;border-top:1px solid #c1cfd9;padding-top:11px;margin:12px 0 0}
+#selection [data-unit="procurement"] a{display:flex;align-items:center;min-height:44px;color:#07597e;text-decoration:underline;text-underline-offset:4px;font-weight:650}
+#labels [data-supply-team],#labels [data-supply-level]{min-height:36px;font-size:13px}
+#labels [data-supply-team][aria-pressed=true]{background:#ffdaac;color:#442406;border-color:#ed9c4c}
+#labels [data-walkway]{pointer-events:none}
+#supplyFallback:not([hidden]){display:grid;place-items:center;position:absolute;inset:0;padding:6px}
+#supplyFallback svg{display:block;max-height:100%;width:100%;max-width:860px}
+#supplyFallback g{cursor:pointer}
+#supplyFallback g[aria-pressed=true] rect:first-child{stroke:#ff9138}
+#supplyFallback g:focus-visible rect:first-child{stroke:#102c48;stroke-dasharray:.5 .25}
+body[data-supply] .stage:has(#supplyFallback:not([hidden])) :is(.tools,.mode){display:none}
+body[data-supply] #selection :focus-visible{outline:3px solid #1a6993;outline-offset:2px}
+@media(max-width:860px){
+ #labels [data-supply-team]{font-size:12px;min-height:38px;padding-inline:7px}
+ #selection [data-unit="procurement"]{font-size:.93rem}
+}
+#selection [data-unit="procurement"] [role=group] {background:#e5edf2;border-radius:8px;padding:3px}
+#selection [data-unit="procurement"] [data-team]{border:1px solid transparent;border-radius:6px}
+#selection [data-unit="procurement"] [data-team]:hover{border-color:#608394}
+#selection [data-unit="procurement"] [data-team][aria-pressed="true"]{border-color:#b06b2c;background:#ffebd5}
+body[data-supply] .stage:has(#floorBar:not([hidden])) #floorPicker{max-width:min(45vw,200px)}
