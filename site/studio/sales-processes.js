@@ -69,7 +69,7 @@
     if (sales.length !== 6 || warehouse.length !== 3) return;
     nav = n;
     const bar=el('div','buy-switch');
-    bar.innerHTML='<div class="buy-switch"><span>مسیرهای مستند</span><a href="/studio/?flow=buy-demand#process">خرید و هم‌طبقه‌ها · الگوی پیشنهادی / نیازمند تأیید</a></div>';
+    bar.innerHTML='<div class="buy-switch"><span>انبار و فروش</span><a href="/sales/?view=research">راهنمای فروش</a><a href="/studio/?flow=buy-demand#process">خرید · روال‌ها و پیشنهادها</a></div>';
     n.before(bar.firstChild);
     const title = process.querySelector('.pagehead h1');
     if (title) title.textContent = 'فرایندهای انبار و فروش';

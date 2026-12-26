@@ -112,3 +112,4 @@ body{background:#fff}
 @media(min-width:1281px){.key{gap:20px}}
 @media(max-width:960px){.return-map{display:block;min-height:44px;width:100%;margin-top:18px;color:var(--blue);border:1px solid #9db5c6;border-radius:5px}}
 
+@media(min-width:961px){#workspace{min-height:890px}.pin .caption{font-size:clamp(12px,.95vw,15px)}}

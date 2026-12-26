@@ -76,3 +76,11 @@
   #callouts button small{font-size:11.7px}
 }
 
+#sales[data-tab=research]{display:block;width:min(100%,1050px);margin:auto;height:auto}
+#sales[data-tab=research] .reading{overflow:visible}
+.switch,.handoffs{display:flex;flex-wrap:wrap;gap:4px 20px}
+.handoffs a{display:inline-flex;align-items:center;min-height:44px;color:#065a80}
+#salePaths details{border-bottom:1px solid #c4d5e0;padding:6px 0}
+#salePaths summary{font-weight:650;cursor:pointer;padding:11px 0}
+#salePaths details[open]{border-inline-start:3px solid #ca6516;padding-inline:15px;background:#edf5f9}
+#salePaths summary:focus-visible{outline:3px solid #176386}

@@ -33,13 +33,17 @@ export function showSupply(panel,id,choose){
  note.replaceChildren(element('strong',t?.name||'شش فضای کاری و یک راهروی اصلی'),element('p',t?.about||'گوشی و لوازم جانبی اورجینال، جانبی و قاب و گلس سه گروه اصلی‌اند. یک فضا را انتخاب کنید و با انتخاب دوباره به پلان برگردید.'));
  const links=note.parentElement.lastElementChild;
  links.replaceChildren(element('h3','مسیرهای مستند'));
+ if(!['b2c','marketing'].includes(key)){
+   for(const [code,name] of [['demand','پایش روزانه و اعلام کمبود فروش'],['quote','قیمت بازار و مقایسهٔ منابع'],['stagnant','رسوب کالا و مزایده']])
+    links.append(link('/studio/?flow=buy-'+code+(key?'&team='+key:'')+'#process',name+' ←'));
+ }
  if(key==='b2c')links.append(link('/pickup/?via=ferfere','تحویل حضوری فرفره در همکف ←'),link('https://ferfere.com/','فروشگاه رسمی فرفره ←'));
  else{
    if(key!=='marketing')links.append(link('/studio/?flow=intake#process','مغایرت جدی در ورود کالا ←'),element('p','مورد عادی با مسئول انبار است. موارد جدی یا تعهدآور به کارگروه خرید و تأمین ارجاع می‌شوند.'));
    links.append(link('/studio/?flow=sales-news#process','اطلاع‌رسانی آفرهای فروش ←'));
  }
  links.append(link('/network/?node='+({b2c:'ferfere',marketing:'marketing'}[key]||'procurement'),'ارتباط با واحدها ←'),
- link('/studio/?flow=buy-'+({b2c:'catalog',marketing:'campaign',corporate:'review'}[key]||'demand')+(key?'&team='+key:'')+'#process','الگوی پیشنهادی / نیازمند تأیید ←'),
+ link('/studio/?flow=buy-'+({b2c:'catalog',marketing:'campaign',corporate:'review'}[key]||'source')+(key?'&team='+key:'')+'#process','الگوی پیشنهادی / نیازمند تأیید ←'),
  link('/studio/#docs','دفتر شناخت و پرسش‌ها ←'));
 }
 export function fallbackSupply(panel,id,choose){
