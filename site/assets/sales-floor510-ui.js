@@ -35,5 +35,16 @@ export function showOfficePanel(el, active, act) {
   guide.className="office-research";
   const studio=document.createElement("a");studio.href="/studio/?flow=sales-order#process";
   studio.textContent="هر شش فرایند فروش"; studio.className="wide";
-  el.append(title,text,places,body,studio,guide);
+  const bridge=document.createElement('div');
+  bridge.className='office-role-info';
+  const context=document.createElement('p');
+  context.textContent='فروش می‌تواند کمبود کالا را به خرید اعلام کند. سفارش معتبر پرداخت‌شده مستقیماً وارد فرایند انبار می‌شود.';
+  bridge.append(context);
+  for(const [flow,label] of [['buy-demand','اعلام کمبود و بررسی خرید'],['fulfillment','برداشت و ارسال انبار']]){
+    const row=document.createElement('div'),a=document.createElement('a');
+    row.className='office-links';
+    a.href='/studio/?flow='+flow+'#process';a.textContent=label;row.append(a);bridge.append(row);
+  }
+  guide.textContent='راهنمای فروش و ارتباط با واحدها';
+  el.append(title,text,places,body,guide,bridge,studio);
 }

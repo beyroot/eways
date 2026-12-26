@@ -1,56 +1,56 @@
 <?xml version='1.0' encoding='utf-8'?>
-<b:definitions xmlns:b="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="def_buy-demand" targetNamespace="urn:eways:proposals:buy-demand">
-  <b:process id="buy-demand" name="الگوی پیشنهادی / نیازمند تأیید · برآورد نیاز و زمان خرید" isExecutable="false">
-    <b:documentation>الگوی پیشنهادی / نیازمند تأیید · دورهٔ بازبینی، زمان تأمین و حد ذخیره را چه کسی تعیین می‌کند؟</b:documentation>
+<b:definitions xmlns:b="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="def_buy-demand" targetNamespace="urn:eways:reported:buy-demand">
+  <b:process id="buy-demand" name="روال گزارش‌شده · شرح واحد · پایش فروش و تشخیص نیاز" isExecutable="false">
+    <b:documentation>روال گزارش‌شده · شرح واحد · دو ورودی مستقل وجود دارد. گزارش روزانهٔ BI و اعلام کمبود فروش. این نمایش به گزارش زنده وصل نیست. نشانهٔ کمبود چگونه از فروش به گروه مربوط می‌رسد؟</b:documentation>
     <b:laneSet id="Owners">
-      <b:lane id="Lane0" name="مدیر محصول">
+      <b:lane id="Lane0" name="کارگروه خرید">
         <b:flowNodeRef>start</b:flowNodeRef>
         <b:flowNodeRef>define</b:flowNodeRef>
         <b:flowNodeRef>accept</b:flowNodeRef>
         <b:flowNodeRef>done</b:flowNodeRef>
       </b:lane>
-      <b:lane id="Lane1" name="برنامه‌ریزی خرید">
+      <b:lane id="Lane1" name="تحلیل گروه">
         <b:flowNodeRef>verify</b:flowNodeRef>
         <b:flowNodeRef>gate</b:flowNodeRef>
       </b:lane>
-      <b:lane id="Lane2" name="گروه کالا">
+      <b:lane id="Lane2" name="کارگروه کالا">
         <b:flowNodeRef>hold</b:flowNodeRef>
         <b:flowNodeRef>pending</b:flowNodeRef>
       </b:lane>
     </b:laneSet>
-    <b:startEvent id="start" name="بازبینی موجودی">
+    <b:startEvent id="start" name="پایش یا اعلام">
       <b:outgoing>start_define</b:outgoing>
     </b:startEvent>
-    <b:task id="define" name="تقاضا را به تفکیک کالا و رنگ برآورد کنید">
-      <b:documentation>فروش دوره، سفارش‌های باز و اثر آفر را از تقاضای تکراری جدا کنید.</b:documentation>
+    <b:task id="define" name="نشانهٔ نیاز را بررسی کنید">
+      <b:documentation>هر کارگروه گزارش فروش روزهای قبل را روزانه در BI می‌بیند. اعلام کمبود از طرف فروش نیز می‌تواند شروع بررسی باشد. لازم نیست هر دو اتفاق بیفتد.</b:documentation>
       <b:incoming>start_define</b:incoming>
       <b:outgoing>define_verify</b:outgoing>
     </b:task>
-    <b:task id="verify" name="کسری دورهٔ تأمین را محاسبه کنید">
-      <b:documentation>موجودی قابل فروش و ورودی قطعی را با تقاضای دوره و ذخیرهٔ احتیاطی مقایسه کنید. کمبود یک قفسه ابتدا در دپو بررسی می‌شود.</b:documentation>
+    <b:task id="verify" name="فروش و موجودی را بسنجید">
+      <b:documentation>کارگروه مرتبط داده‌های فروش و موجودی را در سیستم بررسی می‌کند. کسری قفسه به‌تنهایی نیاز به خرید نیست. امکان شارژ از دپو جدا بررسی می‌شود.</b:documentation>
       <b:incoming>define_verify</b:incoming>
       <b:outgoing>verify_gate</b:outgoing>
     </b:task>
-    <b:exclusiveGateway id="gate" name="نیاز خالص مثبت است؟" gatewayDirection="Diverging">
-      <b:documentation>سفارش تکراری، موجودی رزرو و کیفیت داده را پیش از تصمیم بررسی کنید.</b:documentation>
+    <b:exclusiveGateway id="gate" name="تأمین لازم است؟" gatewayDirection="Diverging">
+      <b:documentation>تشخیص با گروه مربوط است. مقدار سفارش، آستانهٔ خرید و بازهٔ دقیق تحلیل اعلام نشده‌اند.</b:documentation>
       <b:incoming>verify_gate</b:incoming>
       <b:outgoing>gate_accept</b:outgoing>
       <b:outgoing>gate_hold</b:outgoing>
     </b:exclusiveGateway>
-    <b:task id="accept" name="پیشنهاد تأمین را ثبت کنید">
-      <b:documentation>کد، تعداد، تاریخ نیاز و مبنای محاسبه را برای ارزیابی منبع آماده کنید. این مرحله تعهد خرید ایجاد نمی‌کند.</b:documentation>
+    <b:task id="accept" name="تأمین را پیگیری کنید">
+      <b:documentation>گروه کالا سراغ بررسی قیمت بازار و شرایط منابع می‌رود. اعلام فروش به‌تنهایی مجوز سفارش نیست.</b:documentation>
       <b:incoming>gate_accept</b:incoming>
       <b:outgoing>accept_done</b:outgoing>
     </b:task>
-    <b:endEvent id="done" name="ثبت نتیجه">
+    <b:endEvent id="done" name="پیگیری تأمین">
       <b:incoming>accept_done</b:incoming>
     </b:endEvent>
-    <b:task id="hold" name="خرید را به تعویق بیندازید">
-      <b:documentation>موجودی قابل جابه‌جایی و تاریخ بازبینی بعد را ثبت کنید. اگر داده ناقص بود محاسبه را تکرار کنید.</b:documentation>
+    <b:task id="hold" name="در فروش عادی دخالت نکنید">
+      <b:documentation>اگر فروش عادی است و نیاز تأمین وجود ندارد، اقدامی برای خرید لازم نیست. کالای رسوبی بررسی مستقلی دارد.</b:documentation>
       <b:incoming>gate_hold</b:incoming>
       <b:outgoing>hold_pending</b:outgoing>
     </b:task>
-    <b:endEvent id="pending" name="پیگیری">
+    <b:endEvent id="pending" name="بدون خرید">
       <b:incoming>hold_pending</b:incoming>
     </b:endEvent>
     <b:sequenceFlow id="start_define" sourceRef="start" targetRef="define" />
@@ -61,7 +61,7 @@
     <b:sequenceFlow id="accept_done" sourceRef="accept" targetRef="done" />
     <b:sequenceFlow id="hold_pending" sourceRef="hold" targetRef="pending" />
   </b:process>
-  <bi:BPMNDiagram id="Map" name="الگوی پیشنهادی / نیازمند تأیید">
+  <bi:BPMNDiagram id="Map" name="روال گزارش‌شده · شرح واحد">
     <bi:BPMNPlane id="Canvas" bpmnElement="buy-demand">
       <bi:BPMNShape id="Lane0_di" bpmnElement="Lane0" isHorizontal="true">
         <dc:Bounds x="4" y="4" width="1292" height="180" />

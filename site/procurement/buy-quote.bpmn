@@ -1,56 +1,56 @@
 <?xml version='1.0' encoding='utf-8'?>
-<b:definitions xmlns:b="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="def_buy-quote" targetNamespace="urn:eways:proposals:buy-quote">
-  <b:process id="buy-quote" name="الگوی پیشنهادی / نیازمند تأیید · استعلام و انتخاب پیشنهاد" isExecutable="false">
-    <b:documentation>الگوی پیشنهادی / نیازمند تأیید · چه کسی اختلاف قیمت، کیفیت و زمان را داوری می‌کند؟</b:documentation>
+<b:definitions xmlns:b="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="def_buy-quote" targetNamespace="urn:eways:reported:buy-quote">
+  <b:process id="buy-quote" name="روال گزارش‌شده · شرح واحد · بررسی بازار و مقایسهٔ منابع" isExecutable="false">
+    <b:documentation>روال گزارش‌شده · شرح واحد · خرید قیمت بازار و شرایط منابع را بررسی می‌کند. ترتیب نمایش نمونه است. مقایسه به معنی تأیید یا پرداخت نیست. وزن شرایط تجاری و حدود اختیار انتخاب، سفارش و پرداخت با چه کسی است؟</b:documentation>
     <b:laneSet id="Owners">
-      <b:lane id="Lane0" name="مسئول استعلام">
+      <b:lane id="Lane0" name="گروه خرید">
         <b:flowNodeRef>start</b:flowNodeRef>
         <b:flowNodeRef>define</b:flowNodeRef>
         <b:flowNodeRef>accept</b:flowNodeRef>
         <b:flowNodeRef>done</b:flowNodeRef>
       </b:lane>
-      <b:lane id="Lane1" name="مرجع تصمیم">
+      <b:lane id="Lane1" name="بررسی خرید">
         <b:flowNodeRef>verify</b:flowNodeRef>
         <b:flowNodeRef>gate</b:flowNodeRef>
       </b:lane>
-      <b:lane id="Lane2" name="پیگیری خرید">
+      <b:lane id="Lane2" name="مقایسهٔ گروه">
         <b:flowNodeRef>hold</b:flowNodeRef>
         <b:flowNodeRef>pending</b:flowNodeRef>
       </b:lane>
     </b:laneSet>
-    <b:startEvent id="start" name="آمادگی استعلام">
+    <b:startEvent id="start" name="نیاز تأمین">
       <b:outgoing>start_define</b:outgoing>
     </b:startEvent>
-    <b:task id="define" name="پیشنهادهای هم‌مبنا بگیرید">
-      <b:documentation>برای مشخصات و تعداد یکسان، تاریخ اعتبار، حمل، حداقل خرید، ضمانت و شرایط تسویه را بخواهید.</b:documentation>
+    <b:task id="define" name="قیمت بازار را بررسی کنید">
+      <b:documentation>تیم خرید قیمت کالا را در منابعی مانند دیجی‌کالا و تکنوسان بررسی می‌کند. این سایت از هیچ‌یک قیمت زنده نمی‌گیرد.</b:documentation>
       <b:incoming>start_define</b:incoming>
       <b:outgoing>define_verify</b:outgoing>
     </b:task>
-    <b:task id="verify" name="هزینه و ریسک را مقایسه کنید">
-      <b:documentation>بهای تحویل، کیفیت، ریسک تأخیر و محدودیت بودجه را همراه با دلیل ترجیح مستند کنید.</b:documentation>
+    <b:task id="verify" name="پیشنهاد منابع را بسنجید">
+      <b:documentation>برای همان قلم، قیمت و شرایط تجاری تأمین‌کنندگان مقایسه می‌شود. پنج گزینه فقط مثال است. نوع منبع برای هر پیشنهاد جدا خوانده می‌شود.</b:documentation>
       <b:incoming>define_verify</b:incoming>
       <b:outgoing>verify_gate</b:outgoing>
     </b:task>
-    <b:exclusiveGateway id="gate" name="انتخاب مجاز است؟" gatewayDirection="Diverging">
-      <b:documentation>اعتبار پیشنهاد و مجوز تصمیم را کنترل کنید. سقف اختیار و نقش مالی هنوز معلوم نیست.</b:documentation>
+    <b:exclusiveGateway id="gate" name="این منبع شرکتی است؟" gatewayDirection="Diverging">
+      <b:documentation>این تفکیک برای خواندن پیشنهادهاست. هر دو نوع منبع می‌توانند در مقایسهٔ یک کالا حضور داشته باشند.</b:documentation>
       <b:incoming>verify_gate</b:incoming>
       <b:outgoing>gate_accept</b:outgoing>
       <b:outgoing>gate_hold</b:outgoing>
     </b:exclusiveGateway>
-    <b:task id="accept" name="مبنای انتخاب را ثبت کنید">
-      <b:documentation>نسخهٔ معتبر پیشنهاد، موارد مستثنا و مرجع تصمیم را به درخواست سفارش پیوست کنید.</b:documentation>
+    <b:task id="accept" name="گزینهٔ شرکتی را مقایسه کنید">
+      <b:documentation>پیشنهاد شرکت در کنار گزینه‌های همان کالا سنجیده می‌شود. شرکتی بودن به‌خودی‌خود اولویت یا نمایندگی را اثبات نمی‌کند.</b:documentation>
       <b:incoming>gate_accept</b:incoming>
       <b:outgoing>accept_done</b:outgoing>
     </b:task>
-    <b:endEvent id="done" name="ثبت نتیجه">
+    <b:endEvent id="done" name="پیگیری تأمین">
       <b:incoming>accept_done</b:incoming>
     </b:endEvent>
-    <b:task id="hold" name="برای اصلاح برگردانید">
-      <b:documentation>اگر پیشنهاد منقضی یا خارج از اختیار است، تفاوت را ثبت و استعلام یا بررسی مجوز را تکرار کنید.</b:documentation>
+    <b:task id="hold" name="گزینهٔ شخصی را مقایسه کنید">
+      <b:documentation>قیمت و شرایط فرد یا واردکنندهٔ شخصی هم در مقایسه لحاظ می‌شود. انتخاب الزاماً با کمترین قیمت نیست.</b:documentation>
       <b:incoming>gate_hold</b:incoming>
       <b:outgoing>hold_pending</b:outgoing>
     </b:task>
-    <b:endEvent id="pending" name="پیگیری">
+    <b:endEvent id="pending" name="پیگیری تأمین">
       <b:incoming>hold_pending</b:incoming>
     </b:endEvent>
     <b:sequenceFlow id="start_define" sourceRef="start" targetRef="define" />
@@ -61,7 +61,7 @@
     <b:sequenceFlow id="accept_done" sourceRef="accept" targetRef="done" />
     <b:sequenceFlow id="hold_pending" sourceRef="hold" targetRef="pending" />
   </b:process>
-  <bi:BPMNDiagram id="Map" name="الگوی پیشنهادی / نیازمند تأیید">
+  <bi:BPMNDiagram id="Map" name="روال گزارش‌شده · شرح واحد">
     <bi:BPMNPlane id="Canvas" bpmnElement="buy-quote">
       <bi:BPMNShape id="Lane0_di" bpmnElement="Lane0" isHorizontal="true">
         <dc:Bounds x="4" y="4" width="1292" height="180" />

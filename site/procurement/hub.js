@@ -1,9 +1,9 @@
 import {teams,supplyVolumes} from '/assets/supply-p3.js?v=2';
-import {diagram,draw,text} from './diagram.js';
+import {diagram,draw,text} from './diagram.js?v=3';
 const qs=new URLSearchParams(location.search);
 const floor='/?warehouse=510&zone=supply-p3';
 const studio='/studio/?flow=',replay='/operations/?scenario=',net='/network/?node=';
-const ref={intake:['ورود و شارژ',studio+'intake#process'],replenishment:['شارژ از دپو',studio+'replenishment#process'],'sales-news':['اطلاع‌رسانی فروش',studio+'sales-news#process'],'sales-call':['تماس هدفمند',studio+'sales-call#process'],pickup:['باجهٔ فرفره','/pickup/?via=ferfere']};
+const ref={sales:['فروش و اعلام کمبود','/sales/?view=research'],intake:['ورود و شارژ',studio+'intake#process'],replenishment:['شارژ از دپو',studio+'replenishment#process'],'sales-news':['اطلاع‌رسانی فروش',studio+'sales-news#process'],'sales-call':['تماس هدفمند',studio+'sales-call#process'],pickup:['باجهٔ فرفره','/pickup/?via=ferfere']};
 const fa=n=>Number(n).toLocaleString('fa-IR');
 const room=id=>teams.find(t=>t.id===id);
 function el(tag,cls='',value=''){
@@ -19,14 +19,14 @@ function select(title,options,value,change){
  box.append(s);return box;
 }
 const groupOptions=teams.map(t=>[t.id,t.name]);
-const status='الگوی پیشنهادی / نیازمند تأیید';
+const label=m=>(m.evidence?'گزارش‌شده':'پیشنهادی')+' · '+m.title;
 const network=team=>'/network/?scope=buy&team='+team;
 const path=(id,team,mode)=>mode==='operations'?replay+id+'&team='+team:studio+id+'&team='+team+'#process';
 const jump=href=>location.assign(href);
 function bar(root,mode,team,model){
  const b=el('nav','buy-nav');b.setAttribute('aria-label','نمایش مسیرهای مستند یا پیشنهادی');
  const old=mode==='network'?'/network/':mode==='operations'?'/operations/':'/studio/#process';
- b.append(link('مسیرهای مستند',old),el('strong','',status),link('پلان طبقهٔ سوم',floor+'&team='+team));
+ b.append(link('انبار و فروش',old),el('strong','',model.status),link('پلان طبقهٔ سوم',floor+'&team='+team));
  if(mode!=='network')b.append(link('بوم ارتباط‌ها',network(team)+'&flow='+model.id));
  if(mode!=='studio')b.append(link('نمودار خرید',path(model.id,team,'studio')));
  if(mode!=='operations')b.append(link('بازپخش',path(model.id,team,'operations')));
@@ -54,10 +54,10 @@ function mapScene(host,team){
 function networkView(root,models,team){
  const match=models.filter(m=>m.rooms.includes(team)).sort((a,b)=>Number(b.rooms[0]===team)-Number(a.rooms[0]===team));
  bar(root,'network',team,match[0]);
- root.append(el('h1','','بوم طبقهٔ سوم'),el('p','','یک گروه را انتخاب کنید. خط‌چین از گروه به الگو می‌رسد. پیوندهای سمت مقابل برای مقایسه با مسیرهای مستند هستند و ارجاع خودکار ایجاد نمی‌کنند.'));
+ root.append(el('h1','','بوم طبقهٔ سوم'),el('p','','یک گروه را انتخاب کنید. خط‌چین ارتباط گروه با یک مسیر را نشان می‌دهد. پیوندهای سمت مقابل برای مقایسه با مسیرهای مستند هستند و ارجاع خودکار ایجاد نمی‌کنند.'));
  const graph=el('div','buy-graph');
  const col=(title)=>{const c=el('section');c.append(el('h2','',title));graph.append(c);return c};
- const units=col('فضاهای طبقهٔ سوم'),flows=col('مسیرهای پیشنهادی'),targets=col('مرجع مستند');
+ const units=col('فضاهای طبقهٔ سوم'),flows=col('روال‌ها و پیشنهادها'),targets=col('مرجع مستند');
  for(const t of teams){
   const a=link(t.name,network(t.id));if(t.id===team)a.setAttribute('aria-current','true');units.append(a);
  }
@@ -82,21 +82,22 @@ function networkView(root,models,team){
  function render(){
   for(const b of flows.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===selected.id));
   const [name,url]=ref[selected.ref];
+  root.querySelector('.buy-nav strong').textContent=selected.status;
   root.querySelector('.buy-nav a[href*="flow="]').href=path(selected.id,team,'studio');
   root.querySelector('.buy-nav a[href*="scenario="]').href=path(selected.id,team,'operations');
   requestAnimationFrame(align);
   targets.replaceChildren(el('h2','','مرجع مستند'),link(name,url),el('p','',room(team).about),link('دیدن فضا روی پلان',floor+'&team='+team));
-  detail.replaceChildren(el('h2','',selected.title),el('p','',selected.question),link('نمودار و فایل BPMN',path(selected.id,team,'studio')),link('بازپخش تصمیم',path(selected.id,team,'operations')));
+  detail.replaceChildren(el('h2','',selected.title),el('strong','',selected.status),el('p','',selected.evidence||selected.question),link('نمودار و فایل BPMN',path(selected.id,team,'studio')),link('بازپخش تصمیم',path(selected.id,team,'operations')));
  }
  for(const m of match){
-  const b=button(m.title,()=>{selected=m;render();history.replaceState(null,'',network(team)+'&flow='+m.id);if(innerWidth<760)detail.scrollIntoView({block:'nearest'})});
+  const b=button(label(m),()=>{selected=m;render();history.replaceState(null,'',network(team)+'&flow='+m.id);if(innerWidth<760)detail.scrollIntoView({block:'nearest'})});
   b.dataset.id=m.id;flows.append(b);
  }
  render();root.append(graph,detail);new ResizeObserver(align).observe(graph);document.fonts.ready.then(align);
 }
 async function show(root,mode){
  root.classList.add('buy');
- const res=await fetch('/procurement/index.json');
+ const res=await fetch('/procurement/index.json?v=3');
  if(!res.ok)throw Error('index');
  const {models}=await res.json();
  const id=qs.get(mode==='operations'?'scenario':'flow');
@@ -110,7 +111,7 @@ async function show(root,mode){
  const filters=el('div','buy-filters');
  function filter(key,active){
   const entries=models.filter(t=>!key||t.rooms.includes(key));
-  const flowList=select('فرایند',entries.map(t=>[t.id,t.title]),active,key2=>jump(path(key2,key||models.find(t=>t.id===key2).rooms[0],mode)));
+  const flowList=select('فرایند',entries.map(t=>[t.id,label(t)]),active,key2=>jump(path(key2,key||models.find(t=>t.id===key2).rooms[0],mode)));
   if(!active){const s=flowList.querySelector('select');s.add(new Option('انتخاب فرایند',''),0);s.value='';s.options[0].disabled=true}
   return flowList;
  }
@@ -130,7 +131,9 @@ async function show(root,mode){
  if(motions){mapScene(scene,team);frame.append(scene);scene.setAttribute('aria-label','رابطهٔ نقش‌ها با فضای انتخاب‌شده')}
  else frame.append(board);
  frame.append(note);
- root.append(head,filters,runner,frame,steps);
+ root.append(head);
+ if(m.evidence)root.append(el('p','',m.evidence));
+ root.append(filters,runner,frame,steps);
  const nodes=await diagram(board,m,k=>{stop();if(['hold','pending'].includes(k))branch=1;if(['accept','done'].includes(k))branch=0;set(sequence().indexOf(k))});
  head.lastChild.href=nodes.download;
  let branch=Number(qs.get('branch')==='1'),index=0,timer=null;
@@ -139,7 +142,7 @@ async function show(root,mode){
  const play=button('پخش',()=>{if(timer){stop();return}if(index===5)set(0);play.textContent='مکث';timer=setInterval(()=>{set(index+1);if(index===5)stop()},3200)});
  const slider=el('input');slider.type='range';slider.min=0;slider.max=5;slider.step=1;slider.setAttribute('aria-label','گام فرایند');
  slider.oninput=()=>{stop();set(+slider.value)};
- const branchMenu=select('پاسخ به تصمیم',[['0','بله'],['1','خیر']],String(branch),v=>{stop();branch=+v;set(3)});
+ const branchMenu=select(m.evidence?m.steps[2].split('|')[0]:'پاسخ به تصمیم',[['0','بله'],['1','خیر']],String(branch),v=>{stop();branch=+v;set(3)});
  runner.append(branchMenu,prev,play,next,slider);
  const buttons=Array.from({length:6},(_,i)=>button('',()=>{stop();set(i)}));steps.append(...buttons);
  function stop(){clearInterval(timer);timer=null;play.textContent='پخش'}
@@ -152,7 +155,7 @@ async function show(root,mode){
   for(const [k,{g}] of nodes)g.setAttribute('aria-pressed',String(k===key));
   for(const line of board.querySelectorAll('[data-wire]'))line.classList.toggle('lit',line.dataset.wire===route[index-1]+'_'+key);
   buttons.forEach((b,j)=>{b.textContent=fa(j+1)+' · '+nodes.get(route[j]).name;b.setAttribute('aria-pressed',String(index===j))});
-  note.replaceChildren(el('strong','',fa(index+1)+' از ۶ · '+n.lane),el('h2','',n.name),el('p','',n.note||(index===0?'مسیر با این رویداد آغاز می‌شود.':branch?'پایان این شاخه به معنی رفع مسئله نیست.':'نتیجهٔ این شاخه برای بازبینی ثبت می‌شود.')),el('small','',status));
+  note.replaceChildren(el('strong','',fa(index+1)+' از ۶ · '+n.lane),el('h2','',n.name),el('p','',n.note||(m.evidence?(index===0?m.evidence:m.steps[branch+3].split('|')[1]):index===0?'مسیر با این رویداد آغاز می‌شود.':branch?'پایان این شاخه به معنی رفع مسئله نیست.':'نتیجهٔ این شاخه برای بازبینی ثبت می‌شود.')),el('small','',m.status));
   if(motions){
    scene.querySelector('.buy-lanes')?.remove();
    const lanes=el('div','buy-lanes');
@@ -186,6 +189,12 @@ async function show(root,mode){
  const [name,url]=ref[m.ref];
  info.append(el('h2','','نیاز به تأیید'),el('p','',m.question),el('p','','شاخص پیشنهادی · '+m.kpi),
   link('مرجع مستند · '+name,url),link('دفتر شناخت','/studio/#docs'));
+ if(m.evidence){
+   info.append(link('ارتباط با واحدها',net+m.id),link('فروش و پیگیری‌ها','/sales/?view=research'));
+   if(m.id==='buy-demand')info.append(link('شارژ از دپو',ref.replenishment[1]),link('بررسی رسوب',path('buy-stagnant',team,mode)));
+   if(m.next)info.append(link('در صورت نیاز · مقایسهٔ منابع',path(m.next,team,mode)));
+   else info.append(link('بازگشت به تشخیص نیاز',path('buy-demand',team,mode)));
+ }
  root.append(info);
 }
 export function mount(root,mode){

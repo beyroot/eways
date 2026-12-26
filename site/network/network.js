@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const narrow = matchMedia('(max-width:960px)');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)');
 const types = { action:'عملیات و ارجاع', if:'مشروط', info:'تبادل اطلاعات', auto:'خودکار' };
-const places = {procurement:'/?warehouse=510&zone=supply-p3',marketing:'/?warehouse=510&zone=supply-p3&team=marketing',ferfere:'/?warehouse=510&zone=supply-p3&team=b2c',pickup:'/?warehouse=510&zone=pickup',w510:'/?warehouse=510', w2:'/?warehouse=2', staff:'/?warehouse=510&zone=sales-p1', warehouse:'/'};
+const places = {sales:'/?warehouse=510&zone=sales-p1',procurement:'/?warehouse=510&zone=supply-p3',marketing:'/?warehouse=510&zone=supply-p3&team=marketing',ferfere:'/?warehouse=510&zone=supply-p3&team=b2c',pickup:'/?warehouse=510&zone=pickup',w510:'/?warehouse=510', w2:'/?warehouse=2', staff:'/?warehouse=510&zone=sales-p1', warehouse:'/'};
 const normalize = s => s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/510/g,'۵۱۰').replace(/2/g,'۲').replace(/[\s\u200c\u064b-\u065f]/g,'');
 let nodes, edges, selected, list=false, positions, observer;
 const byId = id => nodes.get(id);
@@ -31,11 +31,13 @@ function addDetail(){
  const actions=el('div','actions');
  if(n.title)actions.append(link('نمودار فرایند','/studio/?flow='+n.id+'#process'),link('بازپخش','/operations/?scenario='+n.scenario));
  else if(places[n.id])actions.append(link('دیدن روی نقشه',places[n.id]));
+ if(n.id==='sales'||n.id.startsWith('sales-'))actions.append(link('راهنمای شش مسیر فروش','/sales/?view=research'));
+ if(n.id.startsWith('buy-'))actions.append(link('کارگروه‌های خرید',places.procurement));
  if(n.id==='pickup'||n.id==='fulfillment') actions.append(link('راهنمای تحویل حضوری','/pickup/'));
  if(n.id==='ferfere')actions.append(link('مسیر فرفره','/pickup/?via=ferfere'));
  if(['procurement','marketing','ferfere','intake','sales-news'].includes(n.id)){
    const team={marketing:'marketing',ferfere:'b2c','sales-news':'marketing'}[n.id]||'mobile';
-   actions.append(link('بوم طبقه سوم · الگوی پیشنهادی / نیازمند تأیید','/network/?scope=buy&team='+team));
+   actions.append(link('بوم طبقهٔ سوم · روال‌ها و پیشنهادها','/network/?scope=buy&team='+team));
  }
  if(actions.children.length)box.append(actions);
  for(const incoming of [true,false]){
@@ -59,7 +61,7 @@ function addList(){
  const d=$('directory');
  d.replaceChildren();
  for(const process of [true,false]){
-  d.append(el('h2','',process?'۹ فرایند':'نقش‌ها و جایگاه‌ها'));
+  d.append(el('h2','',process?'۱۲ فرایند':'نقش‌ها و جایگاه‌ها'));
   for(const n of nodes.values()){
    if(Boolean(n.title)!==process)continue;
    const b=el('button','row',n.title||n.label);
@@ -71,7 +73,7 @@ function addList(){
 function coords(w,h){
  const map=new Map();
  if(!narrow.matches){
-  for(const n of nodes.values())map.set(n.id,[n.x*w/1000,n.y*h/650]);
+  for(const n of nodes.values())map.set(n.id,[n.x*w/1000,n.y*h/852]);
   return map;
  }
  // In a narrow view only direct neighbours are drawn, with inputs above outputs.
@@ -111,9 +113,9 @@ function wire(e,hot,w,h,avoid){
    d+=' C '+[x+dx*.12,y+dy*.6,u-dx*.3,v-dy*.25,u,v].join(' ');
   }else d+=' C '+[x+bend,y+dy*.48,u+bend,v-dy*.48,u,v].join(' ');
  }else if(e.via?.length===2){
-  const [a,b]=e.via;d+=' Q '+[a*w/1000,b*h/650,u,v].join(' ');
+  const [a,b]=e.via;d+=' Q '+[a*w/1000,b*h/852,u,v].join(' ');
  }else if(e.via?.length===4){
-  const [a,b,c,f]=e.via;d+=' C '+[a*w/1000,b*h/650,c*w/1000,f*h/650,u,v].join(' ');
+  const [a,b,c,f]=e.via;d+=' C '+[a*w/1000,b*h/852,c*w/1000,f*h/852,u,v].join(' ');
  }else{
   const bend=Math.min(25, Math.hypot(dx,dy)*.11);
   const angle=Math.atan2(dy,dx);
@@ -181,7 +183,7 @@ function render(){
   addDetail();
   $('announce').textContent=(active.title||active.label)+'، '+related(selected).length.toLocaleString('fa-IR')+' ارتباط مستقیم';
  }else{
-  $('detail').replaceChildren(el('h2','','۹ فرایند در یک نگاه'),el('p','','دایره‌ها فرایند و لوزی‌ها نقش یا جایگاه را نشان می‌دهند. هر پیکان از مبدأ به مقصد است. فقط خط ضخیم ارجاع خودکار را نشان می‌دهد.'));
+  $('detail').replaceChildren(el('h2','','۱۲ فرایند در یک نگاه'),el('p','','دایره‌ها فرایند و لوزی‌ها نقش یا جایگاه را نشان می‌دهند. هر پیکان از مبدأ به مقصد است. فقط خط ضخیم ارجاع خودکار را نشان می‌دهد.'));
   for(const n of nodes.values())if(n.title){
    const b=el('button','row',n.title);b.dataset.node=n.id;b.append(el('small','',n.group));$('detail').append(b);
   }
@@ -233,14 +235,14 @@ const symbols={
 };
 function start(data){
  nodes=new Map(data.nodes.map(n=>[n.id,n]));edges=data.edges;
- if(!nodes.has('fulfillment')||data.nodes.filter(n=>n.title).length!==9||!edges.length||edges.some(e=>!byId(e.from)||!byId(e.to)||!types[e.type]))throw Error('graph');
+ if(!nodes.has('fulfillment')||data.nodes.filter(n=>n.title).length!==12||!edges.length||edges.some(e=>!byId(e.from)||!byId(e.to)||!types[e.type]))throw Error('graph');
  for(const n of nodes.values()){
   const b=el('button','pin '+(n.title?'flow ':'')+(n.group==='انبار'?'warehouse':n.group==='فروش'?'sales':''));
   b.dataset.node=n.id;b.setAttribute('aria-label',n.title||n.label);
   const hub=el('span','hub');
   if(n.title){
    const icon=svg('svg',{viewBox:'0 0 24 24',width:19,height:19,'aria-hidden':true},hub);
-   svg('path',{d:symbols[n.id],stroke:'currentColor','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':1.9,fill:'none'},icon);
+   svg('path',{d:symbols[n.id]||'M3 6H21M3 12H14M3 18H18',stroke:'currentColor','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':1.9,fill:'none'},icon);
   }
   b.append(hub,el('span','caption',n.label));$('pins').append(b);
  }
@@ -275,7 +277,7 @@ function start(data){
  observer=new ResizeObserver(draw);observer.observe($('frame'));
  document.fonts.ready.then(draw);
 }
-fetch('./graph.json?v=3').then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(start).catch(()=>{
+fetch('./graph.json?v=4').then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(start).catch(()=>{
  $('workspace').hidden=$('tools').hidden=true;
  $('fallback').hidden=false;
  $('fault').textContent='شبکه بارگیری نشد. نمودار و بازپخش هر فرایند از فهرست زیر در دسترس است.';

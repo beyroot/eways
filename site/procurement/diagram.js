@@ -23,12 +23,12 @@ function bounds(el){
  return ['x','y','width','height'].map(k=>Number(attr(b,k)));
 }
 export async function diagram(host,m,activate){
- const res=await fetch('/procurement/'+m.id+'.bpmn');
+ const res=await fetch('/procurement/'+m.id+'.bpmn?v=3');
  if(!res.ok)throw Error('XML');
  const file=await res.blob();
  const doc=new DOMParser().parseFromString(await file.text(),'application/xml');
  if(!all(doc,'process').length)throw Error('BPMN');
- const svg=draw(host,'svg',{viewBox:'0 0 1300 548',role:'group','aria-label':m.title+'، الگوی پیشنهادی / نیازمند تأیید',class:'buy-svg'});
+ const svg=draw(host,'svg',{viewBox:'0 0 1300 548',role:'group','aria-label':m.title+'، '+m.status,class:'buy-svg'});
  const arrow=draw(draw(svg,'defs'),'marker',{id:'buyArrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:5,markerHeight:5,orient:'auto'});
  draw(arrow,'path',{d:'M0 0L10 5L0 10Z',fill:'#345c75'});
  const byId=new Map(Array.from(doc.querySelectorAll('[id]')).map(n=>[attr(n,'id'),n]));
