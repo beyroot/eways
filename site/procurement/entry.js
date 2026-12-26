@@ -1,13 +1,23 @@
-const net=!!document.getElementById('network');
 const params=new URLSearchParams(location.search);
-if(net?params.get('scope')==='buy':params.get('scenario')?.startsWith('buy-')){
+if(document.getElementById('network')){
+ if(params.get('scope')==='buy'){
+  const section=document.createElement('section');
+  section.id='network';
+  document.getElementById('main').replaceChildren(section);
+  document.title='بوم طبقهٔ سوم | ایویز';
+  const {mount}=await import('./hub.js?v=4');
+  mount(section,'network');
+ }else await import('/network/network.js?v=4');
+}else{
  const main=document.getElementById('main');
- const section=document.createElement('section');
- section.id=net?'network':'motion';
- main.replaceChildren(section);
- document.body.classList.remove('replay');
- document.title=(net?'بوم طبقهٔ سوم':'بازپخش طبقهٔ سوم')+' | ایویز';
- const {mount}=await import('./hub.js?v=3');
- mount(section,net?'network':'operations');
-}else if(net)await import('/network/network.js?v=4');
-else await import('/assets/replay-motion-r09.js?v=r09m5-p3');
+ main.inert=true;
+ main.setAttribute('aria-busy','true');
+ try{
+  await import('/assets/replay-motion-r09.js?v=r09m6');
+ }catch(error){
+  const link=document.createElement('a');
+  link.href='/operations/';link.textContent='بازگشت به فهرست عملیات';
+  main.replaceChildren('بازپخش در دسترس نیست. مسیر و اتصال را بررسی کنید. ',link);
+  console.warn('Playback unavailable',error);
+ }finally{main.inert=false;main.removeAttribute('aria-busy')}
+}

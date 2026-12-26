@@ -1,5 +1,5 @@
-import {teams,supplyVolumes} from '/assets/supply-p3.js?v=2';
-import {diagram,draw,text} from './diagram.js?v=3';
+import {teams} from '/assets/supply-p3.js?v=2';
+import {diagram,draw} from './diagram.js?v=3';
 const qs=new URLSearchParams(location.search);
 const floor='/?warehouse=510&zone=supply-p3';
 const studio='/studio/?flow=',replay='/operations/?scenario=',net='/network/?node=';
@@ -31,25 +31,6 @@ function bar(root,mode,team,model){
  if(mode!=='studio')b.append(link('نمودار خرید',path(model.id,team,'studio')));
  if(mode!=='operations')b.append(link('بازپخش',path(model.id,team,'operations')));
  root.append(b);
-}
-function mapScene(host,team){
- const svg=draw(host,'svg',{viewBox:'-17 -11 34 23',role:'img','aria-label':'پلان سه‌بعدی شماتیک، '+room(team).name});
- const iso=(x,y,z)=>[x*.95-z*.32,(x*.32+z*.95)*.69-y*.74];
- const items=[];
- supplyVolumes((v)=>{if(v.kind!=='glass')items.push(v)},false);
- items.sort((a,b)=>a.y-b.y||a.z-b.z);
- for(const {x,y,z,w,h,d,color,id,kind} of items){
-  const pts=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>iso(x+a*w/2,y+h/2,z+b*d/2));
-  const down=i=>[pts[i][0],pts[i][1]+h*.74];
-  const paint=(ps,fill)=>draw(svg,'polygon',{points:ps.map(p=>p.join(',')).join(' '),fill,opacity:!id||id===team?1:.63});
-  paint([pts[1],pts[2],down(2),down(1)],'#324e63');paint([pts[2],pts[3],down(3),down(2)],'#496a7e');
-  paint(pts,id===team&&kind==='pad'?'#ffc080':color);
- }
- const t=room(team),[x,y]=iso(t.x,1.2,t.z);
- svg.dataset.anchor=x+','+y;
- draw(svg,'path',{d:'M'+x+' '+y+'v-2',stroke:'#ffcd93','stroke-width':.14});
- draw(svg,'rect',{x:x-3.5,y:y-4,width:7,height:2.1,rx:.28,fill:'#ffe2bb'});
- text(svg,x,y-2.95,t.short,13,.99,'#362410');
 }
 function networkView(root,models,team){
  const match=models.filter(m=>m.rooms.includes(team)).sort((a,b)=>Number(b.rooms[0]===team)-Number(a.rooms[0]===team));
@@ -126,10 +107,7 @@ async function show(root,mode){
  board.tabIndex=0;board.setAttribute('aria-label','نمودار قابل پیمایش، از راست به چپ');
  const steps=el('div','buy-steps'),note=el('div','buy-current'),runner=el('div','buy-run');
  note.setAttribute('aria-live','polite');
- const motions=mode==='operations';
- const scene=el('div','buy-scene');
- if(motions){mapScene(scene,team);frame.append(scene);scene.setAttribute('aria-label','رابطهٔ نقش‌ها با فضای انتخاب‌شده')}
- else frame.append(board);
+ frame.append(board);
  frame.append(note);
  root.append(head);
  if(m.evidence)root.append(el('p','',m.evidence));
@@ -156,36 +134,18 @@ async function show(root,mode){
   for(const line of board.querySelectorAll('[data-wire]'))line.classList.toggle('lit',line.dataset.wire===route[index-1]+'_'+key);
   buttons.forEach((b,j)=>{b.textContent=fa(j+1)+' · '+nodes.get(route[j]).name;b.setAttribute('aria-pressed',String(index===j))});
   note.replaceChildren(el('strong','',fa(index+1)+' از ۶ · '+n.lane),el('h2','',n.name),el('p','',n.note||(m.evidence?(index===0?m.evidence:m.steps[branch+3].split('|')[1]):index===0?'مسیر با این رویداد آغاز می‌شود.':branch?'پایان این شاخه به معنی رفع مسئله نیست.':'نتیجهٔ این شاخه برای بازبینی ثبت می‌شود.')),el('small','',m.status));
-  if(motions){
-   scene.querySelector('.buy-lanes')?.remove();
-   const lanes=el('div','buy-lanes');
-   for(const l of m.lanes){const tag=el('span','',l);if(l===n.lane)tag.className='active';lanes.append(tag)}
-   scene.append(lanes);
-   // Role hand-off, not a physical route. No assignment to a specific seat.
-   const plane=scene.querySelector('svg');
-   plane.querySelector('.buy-pointer')?.remove();
-   const p=draw(plane,'g',{class:'buy-pointer'});
-   const [x,y]=plane.dataset.anchor.split(',').map(Number),dest=[10,0,-10][m.lanes.indexOf(n.lane)];
-   const curve=draw(p,'path',{d:'M'+x+','+y+' Q'+x+',9 '+dest+',11',fill:'none',stroke:'#ffca8b','stroke-width':.17,'stroke-dasharray':'.42 .24'});
-   draw(p,'circle',{cx:dest,cy:11,r:.46,fill:'#ffbd6f',stroke:'#333','stroke-width':.09});
-   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    const token=draw(p,'circle',{r:.32,fill:'white'});
-    const motion=draw(token,'animateMotion',{path:curve.getAttribute('d'),dur:'.82s',fill:'freeze',begin:'indefinite'});
-    motion.beginElement?.();
-   }
-  }
   if(board.isConnected&&board.scrollWidth>board.clientWidth){
    const r=n.g.getBoundingClientRect(),b=board.getBoundingClientRect();
    board.scrollBy({left:r.left+r.width/2-b.left-b.width/2,behavior:'instant'});
   }
   const u=new URL(location.href);
   u.searchParams.set('branch',branch);u.searchParams.set('step',index+1);
+  root.querySelector('.buy-nav a[href*="scenario="]').href=path(m.id,team,'operations')+'&branch='+branch+'&step='+(index+1)+(m.id==='buy-demand'&&qs.get('source')==='sales'?'&source=sales':'');
   history.replaceState(null,'',u);
  }
  set(Math.trunc(+qs.get('step'))-1);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  addEventListener('hashchange',stop);addEventListener('pagehide',stop);
- if(motions){root.insertBefore(el('p','','خط‌چین نقش هر گام را به فضای انتخاب‌شده وصل می‌کند. جای افراد و مسیر رفت‌وآمد مشخص نشده است.'),steps);const more=el('details');more.append(el('summary','','نمایش نمودار تصمیم'),board);root.append(more)}
  const [name,url]=ref[m.ref];
  info.append(el('h2','','نیاز به تأیید'),el('p','',m.question),el('p','','شاخص پیشنهادی · '+m.kpi),
   link('مرجع مستند · '+name,url),link('دفتر شناخت','/studio/#docs'));
