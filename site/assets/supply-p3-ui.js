@@ -32,18 +32,33 @@ export function showSupply(panel,id,choose){
  const note=panel.querySelector('.supply-note');
  note.replaceChildren(element('strong',t?.name||'شش فضای کاری و یک راهروی اصلی'),element('p',t?.about||'گوشی و لوازم جانبی اورجینال، جانبی و قاب و گلس سه گروه اصلی‌اند. یک فضا را انتخاب کنید و با انتخاب دوباره به پلان برگردید.'));
  const links=note.parentElement.lastElementChild;
- links.replaceChildren(element('h3','مسیرهای مستند'));
- if(!['b2c','marketing'].includes(key)){
-   for(const [code,name] of [['demand','پایش روزانه و اعلام کمبود فروش'],['quote','قیمت بازار و مقایسهٔ منابع'],['stagnant','رسوب کالا و مزایده']])
-    links.append(link('/studio/?flow=buy-'+code+(key?'&team='+key:'')+'#process',name+' ←'));
- }
+ links.replaceChildren();
+ const catalog=element('div');
+ catalog.className='floor-catalog';
+ links.append(catalog);
+ // This panel is replaced each time a room changes. Never append stale results to a new room.
+ loadCatalog().then(({models})=>{
+   const visible=models.filter(m=>!key||m.rooms.includes(key));
+   for(const reported of [true,false]){
+     const entries=visible.filter(m=>Boolean(m.evidence)===reported);
+     if(!entries.length)continue;
+     catalog.append(element('h3',entries[0].status));
+     for(const m of entries){
+       const row=element('div'),tail=key?'&team='+key:'';
+       const play=link('/operations/?scenario='+m.id+tail,'بازپخش');
+       play.setAttribute('aria-label','بازپخش '+m.title);
+       row.append(link('/studio/?flow='+m.id+tail+'#process',m.title),play);
+       catalog.append(row);
+     }
+   }
+ }).catch(()=>catalog.append(link('/operations/?scenario=buy-demand','تلاش دوباره در بازپخش خرید')));
+ links.append(element('h3','مسیرهای مرتبط'));
  if(key==='b2c')links.append(link('/pickup/?via=ferfere','تحویل حضوری فرفره در همکف ←'),link('https://ferfere.com/','فروشگاه رسمی فرفره ←'));
  else{
    if(key!=='marketing')links.append(link('/studio/?flow=intake#process','مغایرت جدی در ورود کالا ←'),element('p','مورد عادی با مسئول انبار است. موارد جدی یا تعهدآور به کارگروه خرید و تأمین ارجاع می‌شوند.'));
    links.append(link('/studio/?flow=sales-news#process','اطلاع‌رسانی آفرهای فروش ←'));
  }
  links.append(link('/network/?node='+({b2c:'ferfere',marketing:'marketing'}[key]||'procurement'),'ارتباط با واحدها ←'),
- link('/studio/?flow=buy-'+({b2c:'catalog',marketing:'campaign',corporate:'review'}[key]||'source')+(key?'&team='+key:'')+'#process','الگوی پیشنهادی / نیازمند تأیید ←'),
  link('/studio/#docs','دفتر شناخت و پرسش‌ها ←'));
 }
 export function fallbackSupply(panel,id,choose){
@@ -74,4 +89,12 @@ export function fallbackSupply(panel,id,choose){
    }
  }
  for(const group of panel.querySelectorAll('g'))group.setAttribute('aria-pressed',String(group.dataset.supplyTeam===id));
+}
+
+let catalogPromise;
+function loadCatalog(){
+ return catalogPromise??=fetch('/procurement/index.json?v=3').then(r=>{
+   if(!r.ok)throw Error('index');
+   return r.json();
+ }).catch(err=>{catalogPromise=null;throw err});
 }

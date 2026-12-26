@@ -1,0 +1,46 @@
+.replay:not(.purchase) :is(.play-readout,#restart),.purchase :is(.legacy,.scenario-title,#scenarios,.buy-switch){display:none!important}
+.purchase .scope-selectors,.purchase #purchaseInputs{display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+.purchase #purchaseInputs[hidden]{display:none}
+.purchase #main .intro{padding-block:12px}
+.purchase .intro h1{font-size:21px;margin:0 0 8px}
+.purchase .scope-selectors label{display:flex;justify-content:space-between;flex-wrap:wrap;min-width:0}
+.purchase .scope-selectors select{min-height:39px;min-width:0;max-width:100%;flex:1;padding-inline:6px}
+.purchase #salesBranch{flex-basis:100%}
+#purchaseStatus{font-size:14px;color:#884813}
+#purchaseStatus[data-reported=true]{color:#00665e}
+#purchaseLinks{display:flex;gap:18px}
+#purchaseLinks[hidden]{display:none}
+#purchaseLinks a{display:inline-flex;align-items:center;color:#04577f;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:14px}
+.purchase .play-readout{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#101e2a;color:#d9eff6;font-size:14px;padding:6px 16px;flex:none}
+.purchase #clock{white-space:nowrap;font-variant-numeric:tabular-nums}
+.purchase #time{min-width:70px}
+.purchase #purchaseLegend{font-size:13px;text-align:center;padding:4px 14px 10px}
+.purchase #restart{font-size:20px}
+.purchase .trans{padding-inline:12px}
+.purchase .viewbar{flex-wrap:wrap;gap:6px}
+.purchase .viewbar #viewTitle{min-width:120px}
+.purchase :focus-visible{outline:3px solid #cc7620;outline-offset:2px}
+@media(max-width:860px){
+ .purchase #purchaseInputs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .purchase #purchaseInputs label:first-child{grid-column:1/-1}
+ .purchase #purchaseStatus{align-self:center;font-size:12px;text-align:center}
+ .purchase #main .intro{padding:9px 12px}
+ .purchase #main .intro h1{font-size:18px}
+ .purchase .scope-selectors{gap:5px}
+ .purchase .scope-selectors select{font-size:13px}
+ .purchase .trans{display:grid;grid-template-columns:repeat(4,1fr) auto;padding:5px 9px}
+ .purchase #time{grid-column:1/-1;grid-row:1;width:100%;margin:0}
+ .purchase #speed{min-width:70px}
+ .purchase .play-readout{font-size:12px;padding:4px 10px}
+ .purchase .viewport{height:clamp(445px,56svh,590px)}
+ .purchase #purchaseLegend{font-size:11px}
+}
+
+.purchase #purchaseInputs label:last-child{grid-column:1/-1}
+.purchase #purchaseLinks{flex-wrap:wrap;gap:0 14px}
+.purchase #motionFallback text{font-size:20px}
+.purchase-caption{display:none}
+@media(max-width:860px){
+ .purchase-caption{display:block;text-align:center;color:#fff;padding:4px 10px;font-size:14px;line-height:1.6}
+ .purchase .viewport{scroll-margin-top:56px}
+}

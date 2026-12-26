@@ -36,7 +36,7 @@
 #motionFallback .station-box{fill:#30495f;stroke:#adbfcb;stroke-width:1.1}
 #motionFallback .motion-glyph{fill:var(--symbol);stroke:#102335;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 0 4px #10233785)}
 #motionFallback .motion-glyph[data-kind="ticket"]{stroke:#795233}
-</style><link rel="stylesheet" href="/procurement/hub.css"></head>
+</style><link rel="stylesheet" href="/procurement/hub.css"><link rel="stylesheet" href="/procurement/replay.css?v=1"></head>
   <body class="replay">
     <a class="skiplink" href="#main">رفتن به محتوای اصلی</a><header id="global">
   <a class="ew-brand" href="/" aria-label="ایویز، نقشهٔ انبار"
@@ -88,7 +88,12 @@
         <p class="note">مسیرها شماتیک‌اند و داده‌ها زنده نیستند.</p>
         <div class="buy-switch"><span>مسیرهای مستند</span><a href="/operations/?scenario=buy-demand">خرید · روال‌ها و پیشنهادها</a></div><section class="scenario-rack" aria-labelledby="scenario-title">
           <div class="scope-selectors">
-      <label for="scenarioUnit">واحد <select id="scenarioUnit"><option value="warehouse">انبار</option><option value="sales">فروش · طبقهٔ اول ۵۱۰</option></select></label>
+      <label for="scenarioUnit">واحد <select id="scenarioUnit"><option value="warehouse">انبار</option><option value="sales">فروش · طبقهٔ اول ۵۱۰</option><option value="purchase">خرید و هم‌طبقه‌ها</option></select></label>
+      <div id="purchaseInputs" hidden>
+        <label>فرایند<select id="purchaseFlow"></select></label>
+        <label>فضا<select id="purchaseTeam"></select></label>
+        <strong id="purchaseStatus"></strong>
+      </div>
       <label for="salesBranch" hidden>شاخهٔ فرایند <select id="salesBranch"></select></label>
       </div><span class="scenario-title" id="scenario-title">انتخاب سناریو</span>
           <div
@@ -118,9 +123,10 @@
             <p>نمای دوبعدی جایگزین · گام‌ها و حرکت همچنان در دسترس‌اند.</p><div id="motionFallback"></div>
           </div>
         </div>
+        <div class="play-readout"><span id="purchaseRoute" hidden></span><span id="clock"></span></div>
         <div id="motionProgress" aria-hidden="true"></div><div class="trans">
           <button id="play" type="button">پخش</button
-          ><button id="prev" aria-label="گام قبل">قبلی</button
+          ><button type="button" id="restart" aria-label="شروع دوباره" title="شروع دوباره">↺</button><button id="prev" aria-label="گام قبل">قبلی</button
           ><button id="next" aria-label="گام بعد">بعدی</button
           ><input
             id="time"
@@ -134,6 +140,7 @@
             <option value="1.6">سریع</option>
           </select>
         </div>
+        <div class="legend" id="purchaseLegend" hidden></div>
         <div id="warehouseLegend" class="legend" aria-label="راهنمای رنگ">
           <span><i style="--c: #f8a277"></i>انبار ۲</span
           ><span><i style="--c: #89bbed"></i>ساختمان ۵۱۰</span
@@ -158,11 +165,12 @@
           <div class="rule" id="rule"></div>
         </details>
         <a id="benchLink" hidden></a>
+        <nav id="purchaseLinks" hidden><a id="floorLink">پلان طبقهٔ سوم</a><a id="atlasLink">بوم ارتباط‌ها</a></nav>
         <h3 id="steps-label">گام‌های فرایند</h3>
         <ol id="steps"></ol>
         <a class="legacy" href="/pickup/">تکمیل سفارش حضوری پس از کنترل کیفیت</a> <a class="legacy" href="/studio/#process">نمودارهای فرایند</a>
       </aside>
     </main>
-    <script type="module" data-release="eways-r09" src="/procurement/entry.js?v=3"></script><script defer src="/studio/nav.js?v=9s"></script>
+    <script type="module" data-release="eways-r09" src="/procurement/entry.js?v=4"></script><script defer src="/studio/nav.js?v=9s"></script>
   </body>
 </html>

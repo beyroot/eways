@@ -30,11 +30,6 @@
 #main .buy .buy-steps button{font-size:14px;text-align:start;line-height:1.65}
 .buy-info{border-inline-start:4px solid #29837b;background:#edf4f7;padding:10px 18px;margin-block:14px}
 .buy-info a{margin-inline-end:20px}
-.buy-scene{background:radial-gradient(ellipse at 45% 60%,#25465c,#101e2c);display:grid;grid-template-rows:auto auto}
-.buy-scene svg{width:100%;max-height:42vh}
-.buy-lanes{display:flex;direction:rtl;color:#d2e1e9;justify-content:center;padding:10px;gap:5px}
-.buy-lanes span{padding:6px 12px;text-align:center;border-bottom:3px solid transparent;transition:background-color .24s}
-.buy-lanes .active{border-color:#f6af64;background:#29465b;color:white}
 .buy-graph{display:grid;grid-template-columns:1fr 1.3fr 1fr;background:#122739;padding:clamp(12px,2vw,32px);gap:5%;border-radius:10px;margin-top:15px}
 .buy-graph section{display:flex;flex-direction:column;justify-content:center;position:relative;gap:6px}
 .buy-graph section+section:before{position:absolute;content:"";right:-13%;width:10%;top:50%;border-top:2px dashed #ffa757}
@@ -48,10 +43,9 @@ body:has(#main.buy){overflow:auto;height:auto}
  .buy-graph{display:block}.buy-graph section:first-child{display:grid;grid-template-columns:repeat(2,1fr)}
  .buy-graph h2{grid-column:1/-1}.buy-graph section+section{border-top:2px dashed #efb374;margin-top:14px;padding-top:8px}.buy-graph section+section:before{display:none}
  .buy-steps{grid-template-columns:repeat(2,1fr)}.buy-svg{min-width:825px}
- .buy label{width:100%}.buy-lanes span{font-size:13px;padding:5px}
+ .buy label{width:100%}
  .buy-nav,.buy-switch{gap:2px 13px}
 }
-@media(prefers-reduced-motion:reduce){.buy-lanes span{transition:none}}
 
 #network>.buy-switch{padding-inline:3vw}
 #network #workspace{height:calc(100dvh - 215px)}
@@ -68,5 +62,7 @@ body:has(#main.buy){overflow:auto;height:auto}
 .buy-graph{position:relative}
 .buy-connectors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .buy-graph section+section:before{display:none}
-.buy-lanes span{flex:1}
 @media(max-width:760px){.buy-connectors{display:none}}
+#selection .floor-catalog>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid #d6e0e7}
+#selection .floor-catalog>div a{font-size:.86rem;line-height:1.65}
+#selection .floor-catalog h3{margin-block:12px 4px}
